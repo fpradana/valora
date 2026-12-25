@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {seed} from '../src/domain.mjs';
-import {stageCashMovementRequest} from '../src/finance.mjs';
+import {stageCashMovementRequest,previewCashMovementDecision,decideCashMovementRequest} from '../src/finance.mjs';
 import {encodeState,decodeState} from '../src/state-codec.mjs';
 const actor={id:'manager-test',role:'Manager',tenant:'demo',branch:'JKT',location:'L01'};
 const input={synthetic:true,branch:'JKT',location:'L01',direction:'DEPOSIT',amount_idr:'1000',expected_idr:'85000000',reason:'Synthetic test',evidence:'TEST-CP91'};
@@ -36,4 +36,48 @@ test('CP91 invalid staging leaves state unchanged',()=>{
  assert.throws(()=>stageCashMovementRequest(s,u,b));
  assert.deepEqual(s,before);
  }
+});
+
+const checker={...actor,id:'admin-test',role:'Admin'};
+test('CP91 independent approval applies exactly one existing movement and ledger',()=>{
+ const s=seed(),r=stageCashMovementRequest(s,actor,input),before=financial(s);
+ const preview=previewCashMovementDecision(s,checker,r.id,'APPROVE');
+ assert.deepEqual(financial(s),before);
+ assert.equal(preview.after_idr,'85001000');
+ const result=decideCashMovementRequest(s,checker,r.id,'APPROVE',preview);
+ assert.equal(result.status,'APPROVED');
+ assert.equal(result.checker,checker.id);
+ assert.equal(s.cash.find(x=>x.tenant==='demo'&&x.location==='L01').amount,'85001000');
+ assert.equal(s.cash_movements.length,1);
+ assert.equal(s.cash_movements[0].id,result.movement_id);
+ assert.equal(s.ledger_entries.length,1);
+ assert.deepEqual(s.stock,before[1]);
+ assert.deepEqual(s.transactions,before[2]);
+ const after=structuredClone(s);
+ assert.throws(()=>decideCashMovementRequest(s,checker,r.id,'APPROVE',preview));
+ assert.deepEqual(s,after);
+});
+test('CP91 rejection is financially nonmutating and terminal',()=>{
+ const s=seed(),r=stageCashMovementRequest(s,actor,input),before=financial(s);
+ const preview=previewCashMovementDecision(s,checker,r.id,'REJECT');
+ const result=decideCashMovementRequest(s,checker,r.id,'REJECT',preview);
+ assert.equal(result.status,'REJECTED');
+ assert.equal(result.movement_id,null);
+ assert.deepEqual(financial(s),before);
+ assert.throws(()=>previewCashMovementDecision(s,checker,r.id,'APPROVE'));
+});
+test('CP91 decision denies self review, foreign scope, tampered preview and stale balance',()=>{
+ const s=seed(),r=stageCashMovementRequest(s,actor,input);
+ const preview=previewCashMovementDecision(s,checker,r.id,'APPROVE');
+ const before=structuredClone(s);
+ for(const u of [actor,{...checker,tenant:'demo-b'},{...checker,branch:'OTHER'},{...checker,location:'L02'},{...checker,role:'Teller'}]){
+ assert.throws(()=>previewCashMovementDecision(s,u,r.id,'APPROVE'));
+ assert.deepEqual(s,before);
+ }
+ assert.throws(()=>decideCashMovementRequest(s,checker,r.id,'APPROVE',{...preview,after_idr:'1'}));
+ assert.deepEqual(s,before);
+ s.cash.find(x=>x.tenant==='demo'&&x.location==='L01').amount='85000001';
+ const stale=structuredClone(s);
+ assert.throws(()=>decideCashMovementRequest(s,checker,r.id,'APPROVE',preview));
+ assert.deepEqual(s,stale);
 });
