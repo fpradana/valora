@@ -37,6 +37,18 @@ export function stageCashMovementRequest(s,u,b){
  ev(s,request,u,'CASH_MOVEMENT_REQUESTED',{request_id:request.id});
  return structuredClone(request);
 }
+// Read-only review planning; canonical identity and MFA belong to the API boundary.
+export function previewCashMovementDecision(s,u,requestId,decision){
+ role(u,['Manager','Admin']);
+ must(['APPROVE','REJECT'].includes(decision),'INVALID_ENUM','Keputusan tidak valid.',422);
+ const r=(s.cash_movement_requests??[]).find(x=>x.id===requestId&&inScope(u,x));
+ must(r,'NOT_FOUND','Request tidak ditemukan.',404);
+ must(r.synthetic===true&&r.status==='REQUESTED','STALE_VERSION','Request tidak aktif.');
+ must(typeof u.id==='string'&&u.id&&u.id!==r.maker,'SCOPE_DENIED','Pemeriksa harus independen.',403);
+ if(decision==='REJECT')return {request:structuredClone(r),decision};
+ const {c,next}=planCashMovement(s,u,r);
+ return {request:structuredClone(r),decision,before_idr:c.amount,after_idr:money(next)};
+}
 function applyCashMovement(s,u,b){const {c,a,kind,reason,evidence,next}=planCashMovement(s,u,b);let x={id:id(),tenant:c.tenant,branch:c.branch,location:c.location,direction:kind,amount_idr:money(a),before_idr:c.amount,after_idr:money(next),reason,evidence,actor:u.id,at:now()};c.amount=x.after_idr;s.cash_movements.push(x);let e=ev(s,x,u,'CASH_'+kind,{movement_id:x.id,cash_balance:{before_idr:x.before_idr,after_idr:x.after_idr}});ledger(s,x,e,kind==='DEPOSIT'?'CASH_PHYSICAL':'INTERNAL_FUNDING_CLEARING',kind==='DEPOSIT'?'INTERNAL_FUNDING_CLEARING':'CASH_PHYSICAL',x.amount_idr);return x}
 export function financeWrite(s,u,path,b){initFinance(s);let [r,key,op]=path.split('/');if(path==='shifts/open'){if(!canManageAdminShift(s,u,path))role(u,['Teller','Manager']);return openScopedShift(s,u,b)}
 if(r==='shifts'&&op==='close'){if(!canManageAdminShift(s,u,path))role(u,['Teller','Manager']);return closeScopedShift(s,u,key,b)}
