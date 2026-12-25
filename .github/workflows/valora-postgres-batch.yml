@@ -1,0 +1,47 @@
+name: VALORA PostgreSQL batch gate
+on:
+  push:
+    branches: ['work/cp90-cp94']
+permissions:
+  contents: read
+jobs:
+  postgres:
+    if: ${{ contains(github.event.head_commit.message, '[batch-gate]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ['qa:pg:rbac74', 'qa:pg:bank84', 'qa:pg:cp89']
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-disposable-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      VALORA_PG_QA_CONFIRM: CREATE_DISPOSABLE_LOCAL_DATABASE
+      VALORA_PG_QA_ADMIN_URL: postgresql://postgres:ci-disposable-only@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run "${{ matrix.runner }}"
+      - name: Sanitized summaries
+        if: always()
+        run: find . -maxdepth 4 -path './QA_*_PG*/*/SUMMARY.json' -type f -exec cat {} +
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: postgres-summary-${{ strategy.job-index }}
+          path: QA_*/**/SUMMARY.json
+          if-no-files-found: error
