@@ -1,3 +1,10 @@
+## CP81 verified PostgreSQL baseline — 2026-12-25
+
+- Candidate commit `3cc6850fa1cc604e69ac35e91df1066eea056f89`: baseline CI #10 PASS (51775025138), PostgreSQL rehearsal #7 PASS (51775025255), 19/19 historical CP74 scenarios on current source. Migration and cleanup passed in prior diagnostic runs; current workflow succeeded.
+- Runner fixes: expected 19 cases, initialize synthetic auth fixtures before assertions, sanitized assertion location. No production business logic changes.
+- Candidate fingerprint: 1005 files, SHA256 `5b0cfca22ac3e6efbd326a9323338141344e40b2c5e653241850aeb83192563e`.
+- Remaining: production HTTP smoke, CP75–79 BANK-specific PostgreSQL coverage, generalized RBAC audit, browser and Windows QA, full regression gate. Do not treat historical runner pass as complete release acceptance. Manual QA deferred.
+
 # CP80–81 — GitHub engineering and runtime gates (IN PROGRESS)
 
 Dedicated branch work/cp80-cp84 from CP79. AGENTS.md now mandates impact-based QA, concise logs and full regression gates. Baseline CI uses Node 22, npm cache, production build and typecheck; optional full regression. PostgreSQL workflow prepares a disposable PostgreSQL 16 service and existing CP74 RBAC runner, with sanitized summary artifact. No application or financial logic changed. CP79 historical results are not fresh CI evidence. Build run 51771064994 triggered; final result not yet recorded. PostgreSQL workflow prepared, NOT RUN; manual dispatch requires workflow availability on default branch or equivalent authorized trigger. CP74 runner is historical scope, not CP79 BANK-specific runtime coverage; case-count contract requires verification. Smoke, browser, Windows and manual QA remain NOT RUN. No production authorization. Next: inspect CI results, fix actual blockers, verify PG runner and add CP79-specific coverage before claiming CP81 completion.
