@@ -39,7 +39,7 @@ jobs:
       - name: Print sanitized QA summary
         if: always()
         run: |
-          find QA_CP74_PG_RBAC_RESULTS -name SUMMARY.json -type f -exec cat {} \\; || true
+          find QA_CP74_PG_RBAC_RESULTS -name SUMMARY.json -type f -exec cat {} +
       - if: always()
         uses: actions/upload-artifact@v4
         with:
