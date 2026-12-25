@@ -1,3 +1,9 @@
+## CP80 complete / CP82 targeted QA verified
+
+- Baseline CI #15 (51783033594), commit 3dee011228b8b6196fd32461c49ae709eff3f2dc: dependency install, 3 targeted RBAC tests, production build, root HTTP startup smoke, TypeScript all PASS. Full regression skipped intentionally.
+- CP82 initial audit: docs/checkpoint-v20-82-rbac-audit.md. Targeted tests: tests/cp82-rbac-boundaries.test.mjs. No production authorization changes.
+- Next: separate disposable PostgreSQL BANK lifecycle rehearsal for BNS/BNB using existing CP74 harness and CP75 domain tests as references. Preserve original 19-case runner. Verify no cash movement, exact clearing, independent Manager acknowledgment and shift close. Browser, Windows and full regression pending.
+
 ## CP81 verified PostgreSQL baseline — 2026-12-25
 
 - Candidate commit `3cc6850fa1cc604e69ac35e91df1066eea056f89`: baseline CI #10 PASS (51775025138), PostgreSQL rehearsal #7 PASS (51775025255), 19/19 historical CP74 scenarios on current source. Migration and cleanup passed in prior diagnostic runs; current workflow succeeded.
