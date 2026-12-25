@@ -1,0 +1,16 @@
+@media screen {
+html[data-valora-theme=aura] .au-register24 {padding:0;background:transparent;border:0;min-width:0}
+html[data-valora-theme=aura] .au-register-caption24 {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 10px 9px;font-size:10px;letter-spacing:.09em;color:#736c70}
+html[data-valora-theme=aura] .au-register-caption24>span:last-child {letter-spacing:0;font-size:11px}
+html[data-valora-theme=aura] .au-register24 .au-table-wrap {margin:0!important;border-radius:0!important}
+html[data-valora-theme=aura] .au-register24 .au-register-grid24 {border-collapse:separate;border-spacing:0 6px}
+html[data-valora-theme=aura] .au-register24 .au-register-grid24 th {background:transparent!important;color:#665f65!important;font-size:11px!important;font-weight:550;padding:7px 14px!important;border:0!important}
+html[data-valora-theme=aura] .au-register24 .au-register-grid24 td {background:#f4f1ee!important;padding:11px 14px!important;border:0!important;line-height:1.5}
+html[data-valora-theme=aura] .au-register24 .au-register-grid24 tr td:first-child {border-radius:14px 0 0 14px!important}
+html[data-valora-theme=aura] .au-register24 .au-register-grid24 tr td:last-child {border-radius:0 14px 14px 0!important}
+html[data-valora-theme=aura] .au-register24 .au-register-cell24 {min-width:0;overflow-wrap:break-word}
+html[data-valora-theme=aura] .au-register24 .au-register-lead24 {font-weight:650}
+html[data-valora-theme=aura] .au-register24 tbody tr:hover td {background:#eee6e3!important}
+html[data-valora-theme=aura] .au-register24 .au-pagination {padding:8px 10px!important;margin:8px 0 0!important}
+html[data-valora-theme=aura] .au-register-scroll24 {margin:0 10px 5px!important}
+}

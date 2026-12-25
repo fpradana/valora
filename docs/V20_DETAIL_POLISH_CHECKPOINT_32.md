@@ -1,0 +1,9 @@
+# CP32 — Transaction detail and settlement presentation (iterations 93–95)
+
+Baseline CP31; build identity 0.99.139-ui.22 retained. No API, database, RBAC, server financial calculation, or seed changes.
+
+- **93 — Settlement snapshot:** shared read-only summary presents allocated, recorded realization, and remaining allocation using exact BigInt arithmetic. Detail tables show remaining allocation per method. Plan differences are explicitly not an outstanding payment. Empty plans and invalid/duplicate allocations are distinct states; recorded realization does not certify verification.
+- **94 — Settlement entry consistency:** both active transaction details (Classic V2 adapter and Purity/Aura) use the existing dedicated settlement eligibility checks for role, scope, version and remaining amount, in addition to busy/recovery checks. Invalid allocation data prevents settlement entry and prompts reload. Existing server authorization and mutation paths unchanged. The handover workflow is unchanged.
+- **95 — Detail responsive polish:** settlement metric grid adapts to available width; amounts, long metadata, and action keyboard focus receive scoped CSS rules. Existing edition tokens retained. 145px minimum metric size is an implementation choice, not a Figma measurement.
+
+Six new tests include actual scoped rich-seed domain reads with no mutations. One legacy source assertion updated to test the new entry guard while preserving its payload assertion. Targeted 47/47; expanded related regression 214/214. All 235 test files executed in four non-overlapping shards, 257+366+310+321=1254, exit 0 each; no failures or skips. Syntax 695/695, CSS parse PASS, 37 frozen Classic files identical. No new Figma contexts; Next.js build, Playwright, PostgreSQL and rendered visual parity/UAT not verified (runtime dependencies unavailable). Sharded suite does not replace single-invocation release gate. Evidence in docs/checkpoint-v20-32-evidence/.

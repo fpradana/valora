@@ -1,0 +1,110 @@
+[
+  {
+    "key": "teller-purity-rich",
+    "callbacks": [
+      "start:BNS",
+      "start:BNB"
+    ]
+  },
+  {
+    "key": "teller-purity-empty",
+    "callbacks": [
+      "start:BNS",
+      "start:BNB"
+    ]
+  },
+  {
+    "key": "manager-purity-rich",
+    "callbacks": []
+  },
+  {
+    "key": "manager-purity-empty",
+    "callbacks": []
+  },
+  {
+    "key": "owner-purity-rich",
+    "callbacks": []
+  },
+  {
+    "key": "owner-purity-empty",
+    "callbacks": []
+  },
+  {
+    "key": "compliance-purity-rich",
+    "callbacks": [
+      "go:review",
+      "go:kyc-review",
+      "go:compliance"
+    ]
+  },
+  {
+    "key": "compliance-purity-empty",
+    "callbacks": [
+      "go:review",
+      "go:kyc-review",
+      "go:compliance"
+    ]
+  },
+  {
+    "key": "admin-purity-rich",
+    "callbacks": [
+      "go:settings",
+      "go:settings",
+      "go:settings"
+    ]
+  },
+  {
+    "key": "admin-purity-empty",
+    "callbacks": [
+      "go:settings",
+      "go:settings",
+      "go:settings"
+    ]
+  },
+  {
+    "key": "teller-aura-rich",
+    "callbacks": [
+      "start:BNS",
+      "start:BNB"
+    ]
+  },
+  {
+    "key": "teller-aura-empty",
+    "callbacks": [
+      "start:BNS",
+      "start:BNB"
+    ]
+  },
+  {
+    "key": "manager-aura-rich",
+    "callbacks": []
+  },
+  {
+    "key": "manager-aura-empty",
+    "callbacks": []
+  },
+  {
+    "key": "owner-aura-rich",
+    "callbacks": []
+  },
+  {
+    "key": "owner-aura-empty",
+    "callbacks": []
+  },
+  {
+    "key": "compliance-aura-rich",
+    "callbacks": []
+  },
+  {
+    "key": "compliance-aura-empty",
+    "callbacks": []
+  },
+  {
+    "key": "admin-aura-rich",
+    "callbacks": []
+  },
+  {
+    "key": "admin-aura-empty",
+    "callbacks": []
+  }
+]

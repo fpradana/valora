@@ -1,0 +1,9 @@
+# CP28 — Table, modal and overlay polish (iterations 81–83)
+
+Baseline: CP27. Build identity remains 0.99.139-ui.22. No changes to API, financial algorithms, schema or RBAC.
+
+- **81 — Table schema safety:** local positional sort is valid only when ordered column labels match the stored schema, position and direction are valid, and the current column is sortable. Remote sort remains controlled by the original server-backed callbacks. Clear local sort on schema change rather than silently sorting a different column.
+- **82 — Shared dialog safeguards:** synchronous preview lock (including close, change and submit paths); reuse the existing dedicated CIF preview contract for legacy shared merge preview; stale-version inputs locked; focus the first reachable validation error or summary. This changes the active shared FormDialog, not frozen Classic dialog code. Existing controller remains responsible for mutation serialization.
+- **83 — Overlay responsive polish:** narrowly scoped shared-dialog CSS, wrapping long titles/actions, contained scroll and single-column field grids at <=600 px, full-width small-screen shared drawers, reduced-motion override for animated Purity/Aura directory placeholders. Existing theme-specific styles retained. 600 px is an implementation choice, not a new Figma measurement.
+
+Verification: 52/52 targeted tests (6 new, including source-contract assertions), 688/688 syntax, CSS parse pass, 37/37 frozen baseline files unchanged. Shard 1 completed 390/390 exit 0; shard 2 timed out after 306 passing TAP results with no failures recorded, no final summary or exit code; shard 3 not run. Do not report full regression passed. Inventory 1230 tests. No new Figma context; no Next.js build, browser, PostgreSQL, rendered parity, or UAT verified. CSS and focus behavior require runtime checking. No new packages.

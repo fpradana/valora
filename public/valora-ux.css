@@ -1,0 +1,97 @@
+/* VALORA UX 0.1 — screen-only presentation contract, separate from RC139.
+ * Shared primitives first; retain domain layout, responsive rules and print.
+ * Do not extend this with version-specific !important overrides. */
+@media screen {
+  :root {
+    --ux-1:4px; --ux-label:6px; --ux-2:8px; --ux-3:12px;
+    --ux-4:16px; --ux-5:20px; --ux-6:24px; --ux-8:32px;
+    --ux-gutter:28px; --ux-panel-pad:20px; --ux-control:44px;
+    --ux-line:#dce3df; --ux-muted:#53645a; --ux-radius:8px;
+  }
+  .v2-shell { --canvas:#f4f6f5; --paper:#fff; --shadow:none; }
+  .v2-shell .topbar { padding-inline:var(--ux-gutter); }
+  .v2-main { padding:var(--ux-6) var(--ux-gutter) var(--ux-8); gap:var(--ux-6); }
+  .v2-main>.heading { gap:var(--ux-4); padding:0; margin:0; align-items:flex-start; }
+  .v2-main>.heading h1 { font-size:clamp(24px,2.2vw,30px); font-weight:650; letter-spacing:-.035em; }
+  .v2-main>.heading p { margin-top:var(--ux-1); line-height:1.55; }
+  .v2-shell:not(.v9-collapsed) .sidebar .nav { gap:var(--ux-1); }
+  .v2-shell:not(.v9-collapsed) .sidebar .nav button { gap:var(--ux-3); padding-inline:var(--ux-3); }
+  .v2-shell:not(.v9-collapsed) .sidebar .nav .v6-group { margin:var(--ux-4) var(--ux-2) var(--ux-1); }
+  .v2-shell:not(.v9-collapsed) .sidebar .v6-menu-search { margin:var(--ux-4) 0 var(--ux-2); }
+  .v2-shell:not(.v9-collapsed) .sidebar .account { gap:var(--ux-3); padding:var(--ux-3); }
+  .v2-main .panel { padding:var(--ux-panel-pad); border-radius:var(--ux-radius); }
+  .v2-main .panel-head { gap:var(--ux-3) var(--ux-4); padding-bottom:var(--ux-3); margin-bottom:var(--ux-4); }
+  :is(.v2-main,.v2-dialog) .v2-panel-head>div:first-child { min-width:0; }
+  :is(.v2-main,.v2-dialog) .v2-panel-head h2 { line-height:1.35; overflow-wrap:anywhere; }
+  .v2-main .panel-head p { margin-top:var(--ux-1); line-height:1.5; }
+  :is(.v2-main,.v2-dialog) .formgrid { gap:var(--ux-4); align-items:start; }
+  :is(.v2-main,.v2-dialog) .field:not(:has(>input:is([type=checkbox],[type=radio]))) { gap:var(--ux-label); min-width:0; }
+  :is(.v2-main,.v2-dialog) .field>span:not(.v993-sr-only) { line-height:1.4; overflow-wrap:anywhere; }
+  :is(.v2-main,.v2-dialog) .field :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea) { min-width:0; max-width:100%; }
+  :is(.v2-main,.v2-dialog) .field>small { margin:0; line-height:1.45; }
+  :is(.v2-main,.v2-dialog) .v993-check-field { gap:var(--ux-1); }
+  :is(.v2-main,.v2-dialog) .v993-check { gap:var(--ux-3); }
+  :is(.v2-main,.v2-dialog) .v993-check-field>:is(.v993-helper,.v993-field-error) { padding-inline-start:30px; }
+  :is(.v2-main,.v2-dialog) .v993-validation-summary { padding:var(--ux-3) var(--ux-4); margin-bottom:var(--ux-4); }
+  :is(.v2-main,.v2-dialog) .notice { gap:var(--ux-3); padding:var(--ux-3) var(--ux-4); }
+  :is(.v2-main,.v2-dialog) .notice>div { min-width:0; overflow-wrap:anywhere; }
+  :is(.v2-main,.v2-dialog) .actions { gap:var(--ux-2); }
+  :is(.v2-main,.v2-dialog) .panel-head>.actions { margin-block:0; }
+  :is(.v2-main,.v2-dialog) .formgrid+.actions { margin-top:var(--ux-6); }
+  .v2-main .toolbar { gap:var(--ux-3) var(--ux-4); }
+  .v2-main .toolbar>.field { margin:0; }
+  .v2-main .stack,.v2-main .cols { gap:var(--ux-5); }
+  .v2-main .v5-tabs { gap:var(--ux-2); }
+  :is(.v2-main,.v2-dialog) .v7-pagination { padding:var(--ux-3); gap:var(--ux-3); }
+  :is(.v2-main,.v2-dialog) .v7-pagination>div { gap:var(--ux-2); flex-wrap:wrap; min-width:0; }
+  :is(.v2-main,.v2-dialog) .v7-pagination label { gap:var(--ux-2); }
+  :is(.v2-main,.v2-dialog) .v7-pagination select { width:auto; min-width:78px; background-position:right 12px center; }
+  :is(.v2-main,.v2-dialog) .v7-pagination button { min-width:44px; min-height:44px; }
+  :is(.v2-main,.v2-dialog) .table-wrap { max-width:100%; }
+  :is(.v2-main,.v2-dialog) .table-wrap td { padding:10px 12px; line-height:1.45; }
+  :is(.v2-main,.v2-dialog) .table-wrap th:not(.v17-sortable) { padding:12px; }
+  :is(.v2-main,.v2-dialog) .table-wrap th.v17-sortable .v17-sort-button { padding:10px 12px; gap:var(--ux-3); }
+  :is(.v2-main,.v2-dialog) .table-wrap td .v8-row-actions { gap:var(--ux-2); }
+  .v9938-upload .v7-dropzone { gap:var(--ux-4); padding:var(--ux-4); }
+  .v9938-upload-copy { gap:var(--ux-1); }
+  .v2-main .v11-upload-actions { gap:var(--ux-3); margin-top:var(--ux-4); }
+  .v2-main .v7-dashboard { gap:var(--ux-5); }
+  .v2-main .v7-dashboard>div>.panel { padding:var(--ux-panel-pad); }
+  .v2-main .exchange-cards { gap:var(--ux-4); }
+  .v2-main .exchange-card,.v2-main .exchange-card.alt { padding:var(--ux-4); gap:var(--ux-2); }
+  .v2-main .v9940-wizard { gap:var(--ux-4); }
+  .v2-main .v9940-wizard .v86-wizard-layout { gap:var(--ux-5); }
+  .v2-main .v9940-wizard .v86-wizard-layout>.panel { padding:var(--ux-panel-pad); }
+  .v2-main .v9940-wizard .v86-wizard-layout .v2-editor-row { gap:var(--ux-3); padding:var(--ux-4); }
+  .v2-main .v9940-wizard .v9940-picker-toolbar { gap:var(--ux-2); align-items:end; }
+  .v2-main .v9940-wizard .v9940-picker-toolbar>.btn { margin:0; align-self:end; }
+  .v2-main .v9940-wizard .v9940-picker-toolbar>.v9975-add-customer { grid-column:1/-1; justify-self:end; }
+  .v2-dialog:not(.v9-drawer) { padding:var(--ux-6); border-radius:12px; }
+  .v2-dialog>.v86-dialog-head { gap:var(--ux-4); margin-bottom:var(--ux-4); padding-bottom:var(--ux-3); }
+  .v2-dialog>.actions,.v2-dialog>form>.actions { gap:var(--ux-2); padding-top:var(--ux-4); }
+}
+/* The field spans the label, control and validation rows; the two actions
+ * align with the actual input row even when the label wraps or errors appear. */
+@supports (grid-template-rows:subgrid) {
+  @media screen and (min-width:601px) {
+    .v2-main .v9940-wizard .v9940-picker-toolbar { grid-template-rows:auto auto auto auto; row-gap:var(--ux-label); }
+    .v2-main .v9940-wizard .v9940-picker-toolbar>.field { grid-column:1; grid-row:1/4; grid-template-rows:subgrid; align-self:stretch; }
+    .v2-main .v9940-wizard .v9940-picker-toolbar>.btn:not(.v9975-add-customer) { grid-row:2; align-self:stretch; }
+    .v2-main .v9940-wizard .v9940-picker-toolbar>.btn:nth-child(2) { grid-column:2; }
+    .v2-main .v9940-wizard .v9940-picker-toolbar>.btn:nth-child(3) { grid-column:3; }
+    .v2-main .v9940-wizard .v9940-picker-toolbar>.v9975-add-customer { grid-row:4; }
+  }
+}
+@media screen and (max-width:1366px) { :root { --ux-gutter:24px; } }
+@media screen and (max-width:900px) { :root { --ux-gutter:16px; } }
+@media screen and (max-width:760px) { :root { --ux-panel-pad:16px; } .v2-shell .topbar { padding-inline:12px; } }
+@media screen and (max-width:600px) {
+  .v2-main { gap:var(--ux-5); padding-block:var(--ux-4) var(--ux-6); }
+  .v2-main .stack,.v2-main .cols,.v2-main .v9940-wizard .v86-wizard-layout { gap:var(--ux-4); }
+  .v2-main .v9940-wizard .v9940-picker-toolbar { align-items:stretch; }
+  .v2-main .v9940-wizard .v9940-picker-toolbar>.v9975-add-customer { justify-self:stretch; }
+  .v2-dialog:not(.v9-drawer) { padding:var(--ux-4); }
+  .v2-dialog>.v86-dialog-head { top:-16px; }
+  .v2-dialog>.actions,.v2-dialog>form>.actions { bottom:-16px; }
+  .v9938-upload .v7-dropzone { gap:var(--ux-3); padding:var(--ux-3); }
+}

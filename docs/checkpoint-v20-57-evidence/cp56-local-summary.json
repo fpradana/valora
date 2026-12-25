@@ -1,0 +1,311 @@
+{
+  "preflight/SUMMARY.json": {
+    "version": "0.99.139-ui.22",
+    "mode": "SYNTHETIC_PREFLIGHT_ONLY",
+    "status": "PREFLIGHT_PASS",
+    "results": [
+      {
+        "name": "unit",
+        "status": "PASS",
+        "detail": "",
+        "started_at": "2026-12-14T17:47:47.905Z",
+        "elapsed_ms": 22994
+      },
+      {
+        "name": "performance",
+        "status": "PASS",
+        "detail": "",
+        "started_at": "2026-12-14T17:48:10.901Z",
+        "elapsed_ms": 305
+      },
+      {
+        "name": "seed-standard",
+        "status": "PASS",
+        "detail": "",
+        "started_at": "2026-12-14T17:48:11.206Z",
+        "elapsed_ms": 157
+      },
+      {
+        "name": "standard-integrity",
+        "status": "PASS",
+        "detail": "",
+        "started_at": "2026-12-14T17:48:11.364Z",
+        "elapsed_ms": 117
+      },
+      {
+        "name": "seed-rich",
+        "status": "PASS",
+        "detail": "",
+        "started_at": "2026-12-14T17:48:11.537Z",
+        "elapsed_ms": 605
+      },
+      {
+        "name": "rich-integrity",
+        "status": "PASS",
+        "detail": "",
+        "started_at": "2026-12-14T17:48:12.143Z",
+        "elapsed_ms": 117
+      },
+      {
+        "name": "cleanup",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "dependency-next",
+        "status": "MISSING",
+        "detail": "Presence only; not runtime verification"
+      },
+      {
+        "name": "dependency-typescript",
+        "status": "MISSING",
+        "detail": "Presence only; not runtime verification"
+      },
+      {
+        "name": "dependency-playwright",
+        "status": "MISSING",
+        "detail": "Presence only; not runtime verification"
+      }
+    ],
+    "production_build": "NOT_RUN_BY_PREFLIGHT",
+    "browser": "NOT_RUN_BY_PREFLIGHT",
+    "postgresql": "NOT_RUN_BY_PREFLIGHT",
+    "formal_uat": "NOT_RUN",
+    "release_accepted": false
+  },
+  "QA_PG_APP_RESULTS/2026-12-14T17-49-58-217Z/SUMMARY.json": {
+    "version": "0.99.139-ui.22",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "files": 888,
+      "digest": "fa6b96aca9b49f3fe2525dbcaacf96734847d081faefc5ff5d7ccef3bb20f8e1"
+    },
+    "run_id": "13e9923f4b7149b79798ca3a38b274d5",
+    "mode": "DISPOSABLE_LOCAL_ONLY",
+    "results": [
+      {
+        "stage": "Create database",
+        "status": "PASS",
+        "database": "valora_qa99_db7b961bd92910d3"
+      },
+      {
+        "stage": "Create database",
+        "status": "PASS",
+        "database": "valora_qa99_d82ed9b843429677"
+      },
+      {
+        "stage": "Full-stack runner",
+        "status": "PASS",
+        "detail": "See QA_RESULTS with storage postgresql"
+      },
+      {
+        "stage": "Create scale database",
+        "status": "PASS",
+        "database": "valora_qa99_a1d5b612995d7f63"
+      },
+      {
+        "stage": "Scale migration",
+        "status": "PASS"
+      },
+      {
+        "stage": "10000 drafts + 120 completed mixed benchmark",
+        "status": "PASS",
+        "detail": "pg-scale.log"
+      },
+      {
+        "stage": "Remove database",
+        "status": "PASS",
+        "database": "valora_qa99_db7b961bd92910d3"
+      },
+      {
+        "stage": "Remove database",
+        "status": "PASS",
+        "database": "valora_qa99_d82ed9b843429677"
+      },
+      {
+        "stage": "Remove database",
+        "status": "PASS",
+        "database": "valora_qa99_a1d5b612995d7f63"
+      }
+    ]
+  },
+  "QA_PG_RESULTS/2026-12-14T17-49-40-765Z/SUMMARY.json": {
+    "version": "0.99.139-ui.22",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "files": 888,
+      "digest": "fa6b96aca9b49f3fe2525dbcaacf96734847d081faefc5ff5d7ccef3bb20f8e1"
+    },
+    "run_id": "13e9923f4b7149b79798ca3a38b274d5",
+    "mode": "DISPOSABLE_LOCAL_ONLY",
+    "results": [
+      {
+        "stage": "Create isolated database",
+        "status": "PASS",
+        "detail": "valora_qa99_7b0d36cd7a0ed9cc"
+      },
+      {
+        "stage": "Migrations and backfill",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "stage": "PostgreSQL integration",
+        "status": "FAIL",
+        "detail": ""
+      },
+      {
+        "stage": "Remove created disposable database",
+        "status": "PASS",
+        "detail": "valora_qa99_7b0d36cd7a0ed9cc"
+      }
+    ]
+  },
+  "QA_RESULTS/2026-12-14T17-49-58-632Z/browser-results.json": {
+    "counts": {
+      "PASS": 261
+    },
+    "errors": 0,
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "files": 888,
+      "digest": "fa6b96aca9b49f3fe2525dbcaacf96734847d081faefc5ff5d7ccef3bb20f8e1"
+    }
+  },
+  "QA_RESULTS/2026-12-14T17-49-58-632Z/candidate-source.json": {
+    "algorithm": "sha256",
+    "files": 888,
+    "digest": "fa6b96aca9b49f3fe2525dbcaacf96734847d081faefc5ff5d7ccef3bb20f8e1"
+  },
+  "QA_RESULTS/2026-12-14T17-49-58-632Z/rich-browser-results.json": {
+    "counts": {
+      "PASS": 7
+    },
+    "errors": 0,
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "files": 888,
+      "digest": "fa6b96aca9b49f3fe2525dbcaacf96734847d081faefc5ff5d7ccef3bb20f8e1"
+    }
+  },
+  "QA_RESULTS/2026-12-14T17-49-58-632Z/SUMMARY.json": {
+    "version": "0.99.139-ui.22",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "files": 888,
+      "digest": "fa6b96aca9b49f3fe2525dbcaacf96734847d081faefc5ff5d7ccef3bb20f8e1"
+    },
+    "run_id": "13e9923f4b7149b79798ca3a38b274d5",
+    "created_at": "2026-12-14T17:54:44.410Z",
+    "mode": "ISOLATED_SYNTHETIC",
+    "storage": "postgresql",
+    "results": [
+      {
+        "name": "Copy dependencies (same drive, physical)",
+        "status": "PASS",
+        "detail": "Temporary source and actual dependencies on same volume"
+      },
+      {
+        "name": "Unit / HTTP regression",
+        "status": "PASS",
+        "detail": "unit-tests.log"
+      },
+      {
+        "name": "In-memory performance benchmark",
+        "status": "PASS",
+        "detail": "performance.log (synthetic in-memory only)"
+      },
+      {
+        "name": "PG standard migration",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "Seed isolated",
+        "status": "PASS",
+        "detail": "seed.log"
+      },
+      {
+        "name": "PG rich migration",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "name": "Rich seed integrity",
+        "status": "PASS",
+        "detail": "rich-seed.log; rich-integrity.log"
+      },
+      {
+        "name": "PostgreSQL adapter benchmark",
+        "status": "PASS",
+        "detail": "pg-performance.log"
+      },
+      {
+        "name": "Next.js build",
+        "status": "PASS",
+        "detail": "build.log"
+      },
+      {
+        "name": "TypeScript",
+        "status": "PASS",
+        "detail": "typescript.log"
+      },
+      {
+        "name": "Isolated Next.js HTTP health",
+        "status": "PASS",
+        "detail": "http://127.0.0.1:50310"
+      },
+      {
+        "name": "Playwright browser suite",
+        "status": "PASS",
+        "detail": "browser.log; browser-progress.jsonl"
+      },
+      {
+        "name": "PG standard canonical/projection integrity",
+        "status": "PASS",
+        "detail": "pg-standard-integrity.log"
+      },
+      {
+        "name": "Rich browser dashboard suite",
+        "status": "PASS",
+        "detail": "rich-browser.log; rich-browser-results.json; rich-screenshots"
+      },
+      {
+        "name": "PG rich canonical/projection integrity",
+        "status": "PASS",
+        "detail": "pg-rich-integrity.log"
+      },
+      {
+        "name": "PostgreSQL integration",
+        "status": "NOT_RUN",
+        "detail": "Separate integration suite: npm.cmd run qa:pg"
+      },
+      {
+        "name": "Temporary QA cleanup",
+        "status": "PASS",
+        "detail": ""
+      }
+    ]
+  },
+  "CP56_SUMMARY.json": {
+    "checkpoint": 56,
+    "run_id": "13e9923f4b7149b79798ca3a38b274d5",
+    "mode": "SYNTHETIC_QA_ONLY",
+    "requested_suite": "POSTGRESQL_ONLY",
+    "stages": {
+      "dependencies": "PASS",
+      "preflight": "PASS",
+      "json": "NOT_RUN",
+      "postgresql": "FAIL",
+      "evidence": "PASS"
+    },
+    "exit_code": 1,
+    "formal_uat": "NOT_RUN",
+    "release_accepted": false
+  },
+  "integration_counts": {
+    "tests": 51,
+    "pass": 47,
+    "fail": 4
+  }
+}

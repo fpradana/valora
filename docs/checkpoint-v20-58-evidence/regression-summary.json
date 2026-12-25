@@ -1,0 +1,58 @@
+{
+  "checkpoint": 58,
+  "baseline": 57,
+  "node": "v22.16.0",
+  "expected_unit_tests": 1415,
+  "full_regression": "INCOMPLETE_EXECUTION_TIMEOUT",
+  "completed_shards": [
+    {
+      "shard": 2,
+      "tests": 364,
+      "pass": 364,
+      "fail": 0
+    },
+    {
+      "shard": 4,
+      "tests": 359,
+      "pass": 359,
+      "fail": 0
+    }
+  ],
+  "incomplete_shards": [
+    {
+      "shard": 1,
+      "observed_tap_ok": 293,
+      "observed_tap_not_ok": 0,
+      "status": "ABORTED_TIMEOUT"
+    },
+    {
+      "shard": 3,
+      "observed_tap_ok": 257,
+      "observed_tap_not_ok": 0,
+      "status": "ABORTED_TIMEOUT"
+    }
+  ],
+  "targeted": {
+    "tests": 26,
+    "pass": 26
+  },
+  "session_regression": {
+    "tests": 24,
+    "pass": 24
+  },
+  "syntax": {
+    "files": 747,
+    "passed": 747,
+    "failed": 0
+  },
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "files": 896,
+    "digest": "2b294c6d02d88134184b20100fea91a4f0df26130f32a0e19e6bb52cde68e318"
+  },
+  "postgresql_security": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "production_build": "NOT_RUN",
+  "windows_runner": "NOT_RUN",
+  "release_accepted": false
+}

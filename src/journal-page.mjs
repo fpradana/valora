@@ -1,0 +1,7 @@
+import {transactionSummary127} from './transaction-summary127.mjs';
+import {DomainError} from './domain.mjs';import {paginate,pageParams} from './pagination.mjs';
+const sorts=new Set(['newest','oldest','total_asc','total_desc','customer_asc','customer_desc','direction_asc','direction_desc']);
+export function journalPage(rows,q,project){const order=q.sort||'newest';if(!sorts.has(order))throw new DomainError('INVALID_SORT','Urutan jurnal tidak valid.',422);if(q.summary!==undefined&&!['0','1',''].includes(q.summary))throw new DomainError('INVALID_QUERY','Summary harus 0 atau 1.',422);
+ let list=[...rows];if(order==='oldest')list.reverse();else if(order!=='newest'){const [key,dir]=order.split('_'),factor=dir==='asc'?1:-1;const cmp=(a,b)=>{if(key==='total'){let x=BigInt(a.total_idr),y=BigInt(b.total_idr);return x===y?0:x<y?-1:1}let field=key==='customer'?'customer_label':'direction';return String(a[field]||'').localeCompare(String(b[field]||''),'id',{numeric:true,sensitivity:'base'})};list.sort((a,b)=>factor*cmp(a,b));}
+ if(q.summary!=='1')return paginate(list,q,project);const p=pageParams(q)||{page:1,limit:12};const page=Math.min(p.page,Math.max(1,Math.ceil(list.length/p.limit)));const result=paginate(list,{page:String(page),limit:String(p.limit)},project);return {...result,sort:order,summary:{...transactionSummary127(list),count:list.length,review:list.filter(t=>t.review==='PENDING').length,unpaid:list.filter(t=>t.workflow==='SUBMITTED'&&t.payment!=='VERIFIED').length,total_idr:String(list.reduce((a,t)=>a+BigInt(t.total_idr),0n))}};
+}

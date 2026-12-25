@@ -1,0 +1,8 @@
+# DEV 0.80 — administrative shadow and history
+Baseline DEV 0.79; Windows verified baseline remains DEV 0.50. SIMULATION_ONLY.
+
+- Exact record comparison for three additional existing typed collections (`bank_references`, `legal_profiles`, `invoice_templates`). Explicit local CLI `npm run db:shadow-masters` (QA disposable DB `-- --qa`). Single writer lock, canonical key/tenant/order checks, exact dates/UTC timestamp, field shape, version and duplicate checks; scoped administrative view equivalence. No repair or cutover, JSONB remains authoritative. Document catalogue shadow still separate. Real PG test prepared, NOT_RUN.
+- Admin workspace exposes 20 newest stored template versions (read-only, tenant-only, total shown). Existing issued invoices and receipt counters unchanged; no restoring old versions in place. Bank references gain search and status/usage filters; browser scenario extended, NOT_RUN.
+- Updated synthetic name-only inventory: 37 canonical collections, 38 projections, 17 collections populated, 20 no sample. Names alone do not prove semantic completeness. No schema migration/financial write change.
+
+Evidence: 265/265 local Node tests; JSX syntax 8/8; 102 rich transactions, 44 shifts, 97 ledger entries, debit and credit each 462798500, invariants PASS. 31 PG integration tests prepared (actual PG NOT_RUN); full build, TypeScript, browser and UAT NOT_RUN. No dependency changes, no production gate opening. Formal 188-step parity unchanged. UAT 199 documented, not run. Outstanding: complete field mapping/backfill/dual-write, all report SQL parity, actual PG/browser/build, master lifecycle, field-by-field audit, visual and accessibility acceptance, independent security review. Do not treat as final QA-ready release.

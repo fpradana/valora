@@ -1,0 +1,2 @@
+# DEV 0.21 — Enterprise Workspace Redesign
+Continues DEV20. Inventory tabs for positions, opening (Manager/Admin only), physical count, transfers and detailed movements. Hidden panels remain mounted during local tab changes to preserve inputs. Monitoring separate Manager/Admin navigation; role-scoped endpoint unchanged. Review queue search/direction filter; no policy mutation. Full-width sortable headers retained. 173/173 backend local PASS; 8/8 JSX parsed. One new browser scenario plus navigation adjustments to existing checks; actual browser, PostgreSQL, build NOT_RUN.

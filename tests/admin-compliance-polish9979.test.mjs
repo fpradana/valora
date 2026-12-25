@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {adminRows,adminResultText,accountActionContext,reviewTargetContext,auditSearchContext} from '../src/admin-compliance-polish9979.mjs';
+const rows=[{username:'Teller-01',role:'Teller',branch:'JKT',location:'L01',active:true},{username:'Manager-02',role:'Manager',branch:'BDG',active:false}];
+test('admin filters preserve case-insensitive search and intersect role/status',()=>{assert.deepEqual(adminRows(rows,{query:' teller ',role:'Teller',status:'active'}),[rows[0]]);assert.deepEqual(adminRows(rows,{query:'teller',status:'inactive'}),[]);assert.equal(rows.length,2)});
+test('admin document origin and status are independent filters',()=>{const docs=[{code:'A',builtin:true,active:true},{code:'B',builtin:false,active:false}];assert.deepEqual(adminRows(docs,{origin:'custom',status:'inactive'}),[docs[1]]);assert.deepEqual(adminRows(docs,{origin:'builtin',status:'inactive'}),[])});
+test('admin result context distinguishes zero and grouped results',()=>assert.equal(adminResultText([['cabang',0,3],['loket',1,8]]),'0 dari 3 cabang · 1 dari 8 loket'));
+test('account confirmation contains target and scope but not credential data',()=>{assert.equal(accountActionContext({...rows[0],password:'secret'}),'Akun sasaran: Teller-01 · Teller · JKT / L01.');assert.match(accountActionContext({username:'admin',role:'Admin'}),/Tenant/)});
+test('review target identifies merge direction and avoids unrelated sensitive fields',()=>{assert.match(reviewTargetContext({target_cif:'C1',source_cif:'C2',id:'M1',secret:'secret'}),/Target C1 · Sumber C2 · Referensi M1/);assert.ok(!reviewTargetContext({cif:'C1',secret:'secret'}).includes('secret'))});
+test('audit context distinguishes applied from draft, zero from unknown and trimmed equality',()=>{assert.equal(auditSearchContext(' new ','old',0),'Pencarian diterapkan: old · 0 event · Perubahan pencarian belum diterapkan.');assert.equal(auditSearchContext('  ','',undefined),'Pencarian diterapkan: semua event');assert.ok(!auditSearchContext(' a ','a',3).includes('belum diterapkan'))});

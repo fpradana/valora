@@ -1,0 +1,18 @@
+[
+  "README.md",
+  "docs/BACKLOG_DEV_0.94.csv",
+  "docs/CHANGED_FILES_DEV_0.94.json",
+  "docs/DEV_0.94_STATUS.md",
+  "docs/SINTA_FEATURE_PARITY_DEV_0.94.csv",
+  "docs/UAT_MATRIX_DEV_0.94.csv",
+  "docs/jsx-syntax-dev94.txt",
+  "docs/seed-validation-dev94.txt",
+  "docs/test-results-dev94.txt",
+  "package.json",
+  "scripts/demo-server.mjs",
+  "scripts/qa-browser.mjs",
+  "src/api.mjs",
+  "src/request-security.mjs",
+  "src/version.mjs",
+  "tests/security94.test.mjs"
+]

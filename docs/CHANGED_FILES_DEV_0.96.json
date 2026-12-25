@@ -1,0 +1,21 @@
+[
+  "README.md",
+  "docs/BACKLOG_DEV_0.96.csv",
+  "docs/CHANGED_FILES_DEV_0.96.json",
+  "docs/DEV_0.96_STATUS.md",
+  "docs/SINTA_FEATURE_PARITY_DEV_0.96.csv",
+  "docs/UAT_MATRIX_DEV_0.96.csv",
+  "docs/benchmark-batch-dev96.txt",
+  "docs/http-benchmark-dev96.txt",
+  "docs/jsx-syntax-dev96.txt",
+  "docs/seed-validation-dev96.txt",
+  "docs/test-results-dev96.txt",
+  "package.json",
+  "scripts/benchmark-batch96.mjs",
+  "src/canonical-batch96.mjs",
+  "src/pg-store.mjs",
+  "src/sql-read20.mjs",
+  "src/version.mjs",
+  "tests/performance96.test.mjs",
+  "tests/postgres.integration.mjs"
+]

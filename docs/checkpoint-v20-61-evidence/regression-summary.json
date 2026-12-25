@@ -1,0 +1,35 @@
+{
+  "target": 1434,
+  "full_regression_complete": false,
+  "shards": [
+    {
+      "shard": 1,
+      "completed": false,
+      "observed_passes": 301,
+      "observed_failures": 0
+    },
+    {
+      "shard": 2,
+      "completed": true,
+      "observed_passes": 362,
+      "observed_failures": 0
+    },
+    {
+      "shard": 3,
+      "completed": false,
+      "observed_passes": 201,
+      "observed_failures": 0
+    },
+    {
+      "shard": 4,
+      "completed": false,
+      "observed_passes": 304,
+      "observed_failures": 0
+    }
+  ],
+  "observed_passes": 1168,
+  "targeted_pass": 31,
+  "permission_selection_pass": 118,
+  "syntax_pass": 756,
+  "note": "Targeted and broader selections overlap with each other and shard logs; do not sum."
+}

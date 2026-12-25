@@ -1,0 +1,59 @@
+{
+  "shards": [
+    {
+      "shard": "unit-shard-1.log",
+      "tests": 329,
+      "pass": 329,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": "unit-shard-2.log",
+      "tests": 366,
+      "pass": 366,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": "unit-shard-3.log",
+      "tests": 356,
+      "pass": 356,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": "unit-shard-4.log",
+      "tests": 350,
+      "pass": 350,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "totals": {
+    "tests": 1401,
+    "pass": 1401,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "files": 884,
+    "digest": "db3164f4ea3da26a75e46e461d2a7ac5e8f05bac72fd33b4e07fa5473ae91fb0"
+  },
+  "node": "22.16.0",
+  "syntax": {
+    "passed": 743,
+    "total": 743
+  },
+  "runtime_cp54": "NOT_RUN"
+}

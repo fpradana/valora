@@ -1,0 +1,14 @@
+# UI 2.9 — Monitoring, Audit & Guidance
+Build 0.99.139-ui.21. Cumulative from UI 2.8. Original UI 2.5.1 live QA screenshots were reviewed to guide remaining work; no new live Next.js screenshots are claimed.
+
+## Changes
+- Branch monitoring: independent Purity icon tiles and paired analytical bars; Aura cash emphasis card, integrated register and stacked proportion track. Both retain existing totals, same shared scale and raw counts, no change to source data, scope, filtering, history, or fetch behavior.
+- Audit: dedicated Purity horizontal search and icon/event cell; Aura search composition and editorial event cell. Existing query, Enter, reset, pagination, sort and scope callbacks are kept. Audit renderer is used only in alternate workspace branch; Classic branch retains original code.
+- Guide: dedicated geometric numbered steps vs editorial numbered list, original role-specific wording retained. This is the guide section, not redesign of entire help page.
+- Local spacing and context text colors; separate CSS scoped to root theme. New checks in DEV QA for actual computed styling of the new elements. No changes to Classic CSS bundle or frozen modules; no changes to API, RBAC, database, or financial logic. Existing monitor history charts, some feature-specific layout/slots and shared field/button controllers are not independently redesigned in this pass.
+
+## Verification
+- 602/602 source files pass syntax scan; 31 selected unit tests pass. 37/37 frozen Classic manifest hashes verified; Classic CSS bundle byte-identical to UI 2.8. Eight existing files modified plus new renderer and documentation; package had no lockfile at baseline, none added.
+- Eight static source/component snapshots: BranchMonitor full/empty, BetaGuide Teller, representative audit panel with actual new components for each alternative theme. Static harness runs JSX with stubbed hooks and representative shell; audit callback test passes for two supplied actions on each theme; it does NOT test actual data loads, hydration or real audit handlers.
+- 32/32 targeted visual checks at 375, 768, 1024, 1366 px: no document overflow, selected new component overflow, minimum audit control widths/heights, and existence of new components. Eight screenshots at 1366. Does not prove optical alignment or full aesthetic acceptance. No full Next runtime or build performed; updated DEV script has syntax checks only. All prior version evidence is historical, not current QA.
+- Reproduce: `node docs/UI29_QA/render.cjs <absolute-project-directory> <absolute-output-dir>` with TypeScript installed; `python docs/UI29_QA/check.py <absolute-output-dir> <absolute-evidence-dir>` requires Python Playwright and Chromium at /usr/bin/chromium. `npm run qa:syntax`. Use `npm run qa:theme:dev` with actual local DEV server running for runtime verification, synthetic data only.

@@ -1,0 +1,57 @@
+/* UI 2.1 · Aura editorial art direction. Independent from Purity and Classic. */
+@media screen {
+html[data-valora-theme=aura]{--au-focus:#765ca0;--au-ink:#28262b;--au-quiet:#655d67;--au-line:#e6dfde}
+html[data-valora-theme=aura] :is(.workspace,.sidebar,.v2-dialog){font-family:"Aptos",system-ui,sans-serif;line-height:1.55;font-variant-numeric:tabular-nums}
+html[data-valora-theme=aura] :is(.heading h1,.aura-dashboard h1){font-family:inherit;font-weight:540;letter-spacing:-.055em;line-height:1.09}
+html[data-valora-theme=aura] :is(.au-panel-heading h2,.aura-dashboard h2){font-weight:560;letter-spacing:-.035em;line-height:1.25}
+html[data-valora-theme=aura] :is(.au-field-label,.au-table th){font-weight:520;letter-spacing:0}
+html[data-valora-theme=aura] .au-icon{flex:none;vertical-align:middle}
+html[data-valora-theme=aura] .au-button{transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+html[data-valora-theme=aura] .au-button:not(.secondary):not(:disabled):not([aria-disabled=true]):hover{background:#45404a;color:#fff;filter:none;box-shadow:0 4px 12px #352d4020}
+html[data-valora-theme=aura] .au-button.secondary:not(:disabled):not([aria-disabled=true]):hover{background:#eee7ef;border-color:#c4b2d2;color:#42334c;filter:none}
+html[data-valora-theme=aura] :is(.au-button,.au-report-card19,.au-admin-tab19):not(:disabled):active{box-shadow:inset 0 2px 4px #30213f22}
+html[data-valora-theme=aura] :is(.au-field input,.au-field select,.au-field textarea):not(:disabled):not([aria-invalid=true]):hover{border-color:#ab99b5;background:#faf7fb}
+html[data-valora-theme=aura] :is(.au-field input,.au-field select,.au-field textarea):not(:disabled):not([aria-invalid=true]):focus{border-color:var(--au-focus);box-shadow:0 0 0 3px #9c80bf24;background:#fff}
+html[data-valora-theme=aura] :is(.au-field input,.au-field select,.au-field textarea)[aria-invalid=true]{border-color:#a74e5c;background:#fff6f5}
+html[data-valora-theme=aura] :is(.au-field input,.au-field select,.au-field textarea):disabled{background:#eeebe9;color:#706a70;border-color:#ded7d7;opacity:1;cursor:not-allowed}
+html[data-valora-theme=aura] :is(.au-button,.au-report-card19,.au-admin-tab19):disabled{opacity:.58;box-shadow:none;cursor:not-allowed}
+html[data-valora-theme=aura] :is(button,input,select,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--au-focus);outline-offset:3px}
+html[data-valora-theme=aura] .au-table tbody tr:focus-within{background:#f0e9f3}
+html[data-valora-theme=aura] .au-table tbody tr:hover{background:#f7f2ee}
+html[data-valora-theme=aura] .au-chart>svg{max-height:none;min-width:0;border-radius:0}
+html[data-valora-theme=aura] .au-chart>svg .v5-daily-row:focus-visible{outline:none}
+html[data-valora-theme=aura] .au-chart>svg .v5-daily-row:is(:focus-visible,:hover)>rect:first-child{fill:#9279a719;stroke:#987da9;stroke-width:.8}
+html[data-valora-theme=aura] .au-chart .v5-daily-row[data-active=true]>rect:first-child{fill:#9e7db010}
+html[data-valora-theme=aura] .au-chart-legend{border:1px solid #e7e0e0;border-radius:24px;padding:3px;gap:3px;background:#f8f5f3}
+html[data-valora-theme=aura] .au-chart-legend button{border:0;min-height:28px;border-radius:20px;padding:5px 10px;color:#4a414a;background:transparent}
+html[data-valora-theme=aura] .au-chart-legend button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #32253314}
+html[data-valora-theme=aura] .au-chart-legend button[aria-pressed=false]{opacity:1;color:#746974;text-decoration:line-through}
+html[data-valora-theme=aura] .au-chart-legend button[aria-pressed=false] i{opacity:.35}
+html[data-valora-theme=aura] .au-chart-legend i{border-radius:100px}
+html[data-valora-theme=aura] .au-readout21{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px!important;background:transparent!important;border-top:1px solid #e5dfdf;border-radius:0;padding:15px 0 0!important}
+html[data-valora-theme=aura] .au-readout-date{display:flex;align-items:center;gap:10px;min-width:0}
+html[data-valora-theme=aura] .au-readout-day{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#f0e5dd;color:#51413f;font-size:23px;font-weight:530;letter-spacing:-.045em}
+html[data-valora-theme=aura] .au-readout-date>div{display:grid;gap:1px}
+html[data-valora-theme=aura] .au-readout-date small{font-size:10px;color:#655d67}
+html[data-valora-theme=aura] .au-readout-date strong{font-size:12px;color:#29262c;font-weight:620}
+html[data-valora-theme=aura] .au-readout-series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:0;min-width:0;flex:1;max-width:330px}
+html[data-valora-theme=aura] .au-readout-series>div{display:grid;gap:4px;min-width:0}
+html[data-valora-theme=aura] .au-readout-series dt{display:flex;align-items:center;gap:6px;font-size:11px;color:#655d67}
+html[data-valora-theme=aura] .au-readout-series dd{margin:0;font-size:13px;font-weight:620;letter-spacing:-.025em;color:#29262c;overflow-wrap:anywhere}
+html[data-valora-theme=aura] .au-readout-series i{width:8px;height:8px;border-radius:50%;background:#a75840;flex:none}
+html[data-valora-theme=aura] .au-readout-series i.bnb{background:#8066b1}
+}
+@media screen and (max-width:600px){html[data-valora-theme=aura] .au-readout-series{flex:1 1 100%;max-width:none;padding:8px 0 0 0;border-top:1px solid #eee7e4}}
+@media screen and (prefers-reduced-motion:reduce){html[data-valora-theme=aura] .au-button{transition:none}}
+/* Correct legacy high-specificity form rules; keep invalid styling above hover. */
+@media screen {
+html[data-valora-theme=aura] .v2-main .au-editor.v2-editor-row{background:#f7f4f1!important;border-color:#e9e1df!important}
+html[data-valora-theme=aura] .au-upload .v9938-upload-icon svg{color:#6c527c!important}
+html[data-valora-theme=aura] .au-pagination select{border-color:#d8cedd!important;color:#514454!important;background-color:#fbf9f7!important;border-radius:13px!important}
+html[data-valora-theme=aura] .au-field :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=file]):not(:disabled):not([aria-invalid=true]):hover{border-color:#ab99b5!important;background:#faf7fb!important}
+html[data-valora-theme=aura] .au-field :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=file]):not(:disabled):not([aria-invalid=true]):focus{border-color:#765ca0!important;background:#fff!important}
+html[data-valora-theme=aura] .au-field :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=file])[aria-invalid=true]{border-color:#a74e5c!important;background:#fff6f5!important}
+html[data-valora-theme=aura] .au-field :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=file]):disabled{background:#eeebe9!important;color:#706a70!important;border-color:#ded7d7!important}
+html[data-valora-theme=aura] :is(.ad-exchange-options button,.au-launch-card):hover:not(:disabled){box-shadow:0 4px 16px #4a364c22;filter:saturate(1.08)}
+html[data-valora-theme=aura] :is(.ad-exchange-options button,.au-launch-card):active:not(:disabled){box-shadow:inset 0 1px 8px #382f431c}
+}

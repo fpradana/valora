@@ -1,0 +1,179 @@
+[
+  {
+    "fixture": "dashboard9975",
+    "width": 375,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "dashboard9975",
+    "width": 1024,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "dashboard9975",
+    "width": 1366,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "customer9976",
+    "width": 375,
+    "identical": false,
+    "diff": [
+      33,
+      803,
+      36,
+      888
+    ]
+  },
+  {
+    "fixture": "customer9976",
+    "width": 1024,
+    "identical": false,
+    "diff": [
+      976,
+      525,
+      979,
+      575
+    ]
+  },
+  {
+    "fixture": "customer9976",
+    "width": 1366,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "journal9941",
+    "width": 375,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "journal9941",
+    "width": 1024,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "journal9941",
+    "width": 1366,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "wizard9975",
+    "width": 375,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "wizard9975",
+    "width": 1024,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "wizard9975",
+    "width": 1366,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "admin9944",
+    "width": 375,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "admin9944",
+    "width": 1024,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "admin9944",
+    "width": 1366,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "compliance9945",
+    "width": 375,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "compliance9945",
+    "width": 1024,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "compliance9945",
+    "width": 1366,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "report9946",
+    "width": 375,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "report9946",
+    "width": 1024,
+    "identical": false,
+    "diff": [
+      283,
+      840,
+      963,
+      882
+    ]
+  },
+  {
+    "fixture": "report9946",
+    "width": 1366,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "operational9943",
+    "width": 375,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "operational9943",
+    "width": 1024,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "operational9943",
+    "width": 1366,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "shared-ui9938",
+    "width": 375,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "shared-ui9938",
+    "width": 1024,
+    "identical": true,
+    "diff": null
+  },
+  {
+    "fixture": "shared-ui9938",
+    "width": 1366,
+    "identical": true,
+    "diff": null
+  }
+]

@@ -1,0 +1,9 @@
+# DEV 0.30 — Enterprise Product Consolidation
+Baseline DEV25: 342/342 Windows PASS. Current cumulative work:
+- DEV26: reviewed 188 existing register entries, unique IDs, module/source/test traces. Manual text reread pp12–17 and 124–129; remainder register-only, not field-by-field manual verification. No parity status promotion.
+- DEV27: persist draft archive reason, actor, timestamp, business day and prior state; archive date filter and restricted owner scope. Legacy missing metadata is not invented. Corrections record transaction version and financial-state snapshot, reject duplicate open cases and stale approvals. No reversal.
+- DEV28: versioned synthetic company main profile, validated sample contact and identifiers; admin scope. No official map/legal verification. Migration 0014 metadata projection, no new projection table.
+- DEV29: serialized local concurrency tests for competing BNB cash, settlement retry and handover. PostgreSQL two-pool race tests prepared. Scale benchmark adds 120 settled, physically handed-over synthetic BNS/BNB to 10,000 empty drafts. Not 10,000 settled transactions, not production SLA.
+- DEV30: readable audit labels retaining exact raw codes, account action dropdown and role/status filter, branch current workload visualization (not historic trend). New browser checks for archive metadata and company profile. Full-header sorting retained.
+- Local backend 190/190 PASS. Browser ~143, PG integration 19 planned. Actual PostgreSQL, browser, full Next build and project typecheck NOT_RUN here. JSX transpilation is only syntax verification. No dependency additions.
+- 188 register entries: 18 AVAILABLE_SIM, 23 DIFFERENT_CONTROL, 114 PARTIAL, 33 POLICY_BLOCKED. UAT matrix 145 rows, all formal NOT_RUN; automation evidence only. D-01–D-20 unchanged, JSONB remains transitional canonical storage. No production approval. Do not use real data.

@@ -1,0 +1,93 @@
+{
+  "checkpoint": 74,
+  "test_files": 287,
+  "shards": [
+    {
+      "shard": 1,
+      "tests": 165,
+      "pass": 165,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 2,
+      "tests": 166,
+      "pass": 166,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 3,
+      "tests": 219,
+      "pass": 219,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 4,
+      "tests": 209,
+      "pass": 209,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 5,
+      "tests": 194,
+      "pass": 194,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 6,
+      "tests": 215,
+      "pass": 215,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 7,
+      "tests": 185,
+      "pass": 185,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 8,
+      "tests": 175,
+      "pass": 175,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "totals": {
+    "tests": 1528,
+    "pass": 1528,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "targeted": 26,
+  "syntax": 831,
+  "fingerprint_unchanged": true,
+  "runtime_pg": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "build": "NOT_RUN",
+  "windows": "NOT_RUN"
+}

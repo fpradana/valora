@@ -1,0 +1,58 @@
+{
+  "version": "0.99.139-ui.22",
+  "mode": "JSON_HTTP_REHEARSAL_ONLY",
+  "cases": [
+    {
+      "name": "strict binding and native directory",
+      "status": "PASS"
+    },
+    {
+      "name": "idle extension and passive reads",
+      "status": "PASS"
+    },
+    {
+      "name": "session-bound enrollment cancellation",
+      "status": "PASS"
+    },
+    {
+      "name": "enrollment revokes prior sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "password-only login denied and TOTP replay",
+      "status": "PASS"
+    },
+    {
+      "name": "concurrent single-use recovery code",
+      "status": "PASS"
+    },
+    {
+      "name": "maker-checker role and tenant isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "independent approval and session revocation",
+      "status": "PASS"
+    },
+    {
+      "name": "recovery setup and concurrent completion",
+      "status": "PASS"
+    },
+    {
+      "name": "regeneration and old code revocation",
+      "status": "PASS"
+    },
+    {
+      "name": "MFA disable revokes sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "idle expiry denies native reads and renewal",
+      "status": "PASS"
+    }
+  ],
+  "cleanup": "PASS",
+  "browser": "NOT_RUN",
+  "postgresql": "NOT_RUN",
+  "release_accepted": false
+}

@@ -1,0 +1,415 @@
+[
+  {
+    "pattern": "/workspace",
+    "sample": "/workspace",
+    "canonical": "/workspace/dashboard",
+    "capability": "dashboard",
+    "breadcrumb": "Workspace / Ringkasan"
+  },
+  {
+    "pattern": "/workspace/dashboard",
+    "sample": "/workspace/dashboard",
+    "canonical": "/workspace/dashboard",
+    "capability": "dashboard",
+    "breadcrumb": "Workspace / Ringkasan"
+  },
+  {
+    "pattern": "/workspace/exchange",
+    "sample": "/workspace/exchange",
+    "canonical": "/workspace/exchange",
+    "capability": "exchange",
+    "breadcrumb": "Workspace / Penukaran valas"
+  },
+  {
+    "pattern": "/workspace/imports",
+    "sample": "/workspace/imports",
+    "canonical": "/workspace/imports",
+    "capability": "imports",
+    "breadcrumb": "Workspace / Import transaksi"
+  },
+  {
+    "pattern": "/workspace/journal",
+    "sample": "/workspace/journal",
+    "canonical": "/workspace/journal",
+    "capability": "journal",
+    "breadcrumb": "Workspace / Jurnal transaksi"
+  },
+  {
+    "pattern": "/workspace/rates",
+    "sample": "/workspace/rates",
+    "canonical": "/workspace/rates",
+    "capability": "rates",
+    "breadcrumb": "Workspace / Kurs & harga"
+  },
+  {
+    "pattern": "/workspace/stock",
+    "sample": "/workspace/stock",
+    "canonical": "/workspace/stock",
+    "capability": "stock",
+    "breadcrumb": "Workspace / Inventaris"
+  },
+  {
+    "pattern": "/workspace/cash",
+    "sample": "/workspace/cash",
+    "canonical": "/workspace/cash",
+    "capability": "cash",
+    "breadcrumb": "Workspace / Kas & shift"
+  },
+  {
+    "pattern": "/workspace/accounting",
+    "sample": "/workspace/accounting",
+    "canonical": "/workspace/accounting",
+    "capability": "accounting",
+    "breadcrumb": "Workspace / Akuntansi"
+  },
+  {
+    "pattern": "/workspace/customers",
+    "sample": "/workspace/customers",
+    "canonical": "/workspace/customers",
+    "capability": "customers",
+    "breadcrumb": "Workspace / Nasabah"
+  },
+  {
+    "pattern": "/workspace/review",
+    "sample": "/workspace/review",
+    "canonical": "/workspace/review",
+    "capability": "review",
+    "breadcrumb": "Workspace / Worklist review"
+  },
+  {
+    "pattern": "/workspace/kyc-review",
+    "sample": "/workspace/kyc-review",
+    "canonical": "/workspace/kyc-review",
+    "capability": "kyc-review",
+    "breadcrumb": "Workspace / Review KYC"
+  },
+  {
+    "pattern": "/workspace/compliance",
+    "sample": "/workspace/compliance",
+    "canonical": "/workspace/compliance",
+    "capability": "compliance",
+    "breadcrumb": "Workspace / Kepatuhan"
+  },
+  {
+    "pattern": "/workspace/reports",
+    "sample": "/workspace/reports",
+    "canonical": "/workspace/reports",
+    "capability": "reports",
+    "breadcrumb": "Workspace / Laporan & analitik"
+  },
+  {
+    "pattern": "/workspace/audit",
+    "sample": "/workspace/audit",
+    "canonical": "/workspace/audit",
+    "capability": "audit",
+    "breadcrumb": "Workspace / Jejak audit"
+  },
+  {
+    "pattern": "/workspace/monitoring",
+    "sample": "/workspace/monitoring",
+    "canonical": "/workspace/monitoring",
+    "capability": "monitoring",
+    "breadcrumb": "Workspace / Monitoring cabang"
+  },
+  {
+    "pattern": "/workspace/settings",
+    "sample": "/workspace/settings",
+    "canonical": "/workspace/settings",
+    "capability": "settings",
+    "breadcrumb": "Workspace / Pengaturan"
+  },
+  {
+    "pattern": "/workspace/help",
+    "sample": "/workspace/help",
+    "canonical": "/workspace/help",
+    "capability": "help",
+    "breadcrumb": "Workspace / Pusat bantuan"
+  },
+  {
+    "pattern": "/workspace/stock/position",
+    "sample": "/workspace/stock/position",
+    "canonical": "/workspace/stock/position",
+    "capability": "stock",
+    "breadcrumb": "Workspace / Inventaris / Posisi stok"
+  },
+  {
+    "pattern": "/workspace/stock/opening",
+    "sample": "/workspace/stock/opening",
+    "canonical": "/workspace/stock/opening",
+    "capability": "stock",
+    "breadcrumb": "Workspace / Inventaris / Stok awal"
+  },
+  {
+    "pattern": "/workspace/stock/count",
+    "sample": "/workspace/stock/count",
+    "canonical": "/workspace/stock/count",
+    "capability": "stock",
+    "breadcrumb": "Workspace / Inventaris / Hitung fisik"
+  },
+  {
+    "pattern": "/workspace/stock/transfer",
+    "sample": "/workspace/stock/transfer",
+    "canonical": "/workspace/stock/transfer",
+    "capability": "stock",
+    "breadcrumb": "Workspace / Inventaris / Transfer stok"
+  },
+  {
+    "pattern": "/workspace/stock/history",
+    "sample": "/workspace/stock/history",
+    "canonical": "/workspace/stock/history",
+    "capability": "stock",
+    "breadcrumb": "Workspace / Inventaris / Riwayat stok"
+  },
+  {
+    "pattern": "/workspace/cash/position",
+    "sample": "/workspace/cash/position",
+    "canonical": "/workspace/cash/position",
+    "capability": "cash",
+    "breadcrumb": "Workspace / Kas & shift / Posisi kas"
+  },
+  {
+    "pattern": "/workspace/cash/movements",
+    "sample": "/workspace/cash/movements",
+    "canonical": "/workspace/cash/movements",
+    "capability": "cash",
+    "breadcrumb": "Workspace / Kas & shift / Mutasi kas"
+  },
+  {
+    "pattern": "/workspace/cash/shifts",
+    "sample": "/workspace/cash/shifts",
+    "canonical": "/workspace/cash/shifts",
+    "capability": "cash",
+    "breadcrumb": "Workspace / Kas & shift / Shift"
+  },
+  {
+    "pattern": "/workspace/cash/reconciliation",
+    "sample": "/workspace/cash/reconciliation",
+    "canonical": "/workspace/cash/reconciliation",
+    "capability": "cash",
+    "breadcrumb": "Workspace / Kas & shift / Rekonsiliasi"
+  },
+  {
+    "pattern": "/workspace/cash/pending",
+    "sample": "/workspace/cash/pending",
+    "canonical": "/workspace/cash/pending",
+    "capability": "cash",
+    "breadcrumb": "Workspace / Kas & shift / Settlement tertunda"
+  },
+  {
+    "pattern": "/workspace/settings/accounts",
+    "sample": "/workspace/settings/accounts",
+    "canonical": "/workspace/settings/accounts",
+    "capability": "settings",
+    "breadcrumb": "Workspace / Pengaturan / Pengguna & akses"
+  },
+  {
+    "pattern": "/workspace/settings/org",
+    "sample": "/workspace/settings/org",
+    "canonical": "/workspace/settings/org",
+    "capability": "settings",
+    "breadcrumb": "Workspace / Pengaturan / Organisasi"
+  },
+  {
+    "pattern": "/workspace/settings/master",
+    "sample": "/workspace/settings/master",
+    "canonical": "/workspace/settings/master",
+    "capability": "settings",
+    "breadcrumb": "Workspace / Pengaturan / Master data"
+  },
+  {
+    "pattern": "/workspace/settings/config",
+    "sample": "/workspace/settings/config",
+    "canonical": "/workspace/settings/config",
+    "capability": "settings",
+    "breadcrumb": "Workspace / Pengaturan / Konfigurasi"
+  },
+  {
+    "pattern": "/workspace/settings/invoice",
+    "sample": "/workspace/settings/invoice",
+    "canonical": "/workspace/settings/invoice",
+    "capability": "settings",
+    "breadcrumb": "Workspace / Pengaturan / Template nota"
+  },
+  {
+    "pattern": "/workspace/settings/documents",
+    "sample": "/workspace/settings/documents",
+    "canonical": "/workspace/settings/documents",
+    "capability": "settings",
+    "breadcrumb": "Workspace / Pengaturan / Jenis dokumen"
+  },
+  {
+    "pattern": "/workspace/settings/legal",
+    "sample": "/workspace/settings/legal",
+    "canonical": "/workspace/settings/legal",
+    "capability": "settings",
+    "breadcrumb": "Workspace / Pengaturan / Perizinan & bank"
+  },
+  {
+    "pattern": "/workspace/compliance/screenings",
+    "sample": "/workspace/compliance/screenings",
+    "canonical": "/workspace/compliance/screenings",
+    "capability": "compliance",
+    "breadcrumb": "Workspace / Kepatuhan / Screening"
+  },
+  {
+    "pattern": "/workspace/compliance/watchlist",
+    "sample": "/workspace/compliance/watchlist",
+    "canonical": "/workspace/compliance/watchlist",
+    "capability": "compliance",
+    "breadcrumb": "Workspace / Kepatuhan / Watchlist"
+  },
+  {
+    "pattern": "/workspace/compliance/cases",
+    "sample": "/workspace/compliance/cases",
+    "canonical": "/workspace/compliance/cases",
+    "capability": "compliance",
+    "breadcrumb": "Workspace / Kepatuhan / Case AML"
+  },
+  {
+    "pattern": "/workspace/compliance/rules",
+    "sample": "/workspace/compliance/rules",
+    "canonical": "/workspace/compliance/rules",
+    "capability": "compliance",
+    "breadcrumb": "Workspace / Kepatuhan / Aturan"
+  },
+  {
+    "pattern": "/workspace/rates/board",
+    "sample": "/workspace/rates/board",
+    "canonical": "/workspace/rates/board",
+    "capability": "rates",
+    "breadcrumb": "Workspace / Kurs & harga / Papan kurs"
+  },
+  {
+    "pattern": "/workspace/journal/archives",
+    "sample": "/workspace/journal/archives",
+    "canonical": "/workspace/journal/archives",
+    "capability": "journal",
+    "breadcrumb": "Workspace / Jurnal transaksi / Arsip transaksi"
+  },
+  {
+    "pattern": "/workspace/exchange/draft/[id]/nasabah",
+    "sample": "/workspace/exchange/draft/demo-id/nasabah",
+    "canonical": "/workspace/exchange/draft/demo-id/nasabah",
+    "capability": "exchange",
+    "breadcrumb": "Workspace / Penukaran valas / Draft / Nasabah"
+  },
+  {
+    "pattern": "/workspace/exchange/draft/[id]/rincian-valas",
+    "sample": "/workspace/exchange/draft/demo-id/rincian-valas",
+    "canonical": "/workspace/exchange/draft/demo-id/rincian-valas",
+    "capability": "exchange",
+    "breadcrumb": "Workspace / Penukaran valas / Draft / Rincian valas"
+  },
+  {
+    "pattern": "/workspace/exchange/draft/[id]/pembayaran",
+    "sample": "/workspace/exchange/draft/demo-id/pembayaran",
+    "canonical": "/workspace/exchange/draft/demo-id/pembayaran",
+    "capability": "exchange",
+    "breadcrumb": "Workspace / Penukaran valas / Draft / Pembayaran"
+  },
+  {
+    "pattern": "/workspace/exchange/draft/[id]/informasi-dokumen",
+    "sample": "/workspace/exchange/draft/demo-id/informasi-dokumen",
+    "canonical": "/workspace/exchange/draft/demo-id/informasi-dokumen",
+    "capability": "exchange",
+    "breadcrumb": "Workspace / Penukaran valas / Draft / Informasi & dokumen"
+  },
+  {
+    "pattern": "/workspace/exchange/draft/[id]/konfirmasi",
+    "sample": "/workspace/exchange/draft/demo-id/konfirmasi",
+    "canonical": "/workspace/exchange/draft/demo-id/konfirmasi",
+    "capability": "exchange",
+    "breadcrumb": "Workspace / Penukaran valas / Draft / Konfirmasi"
+  },
+  {
+    "pattern": "/workspace/journal/[id]/detail",
+    "sample": "/workspace/journal/demo-id/detail",
+    "canonical": "/workspace/journal/demo-id/detail",
+    "capability": "journal",
+    "breadcrumb": "Workspace / Jurnal transaksi / Detail transaksi"
+  },
+  {
+    "pattern": "/workspace/journal/[id]/invoice",
+    "sample": "/workspace/journal/demo-id/invoice",
+    "canonical": "/workspace/journal/demo-id/invoice",
+    "capability": "journal",
+    "breadcrumb": "Workspace / Jurnal transaksi / Nota transaksi"
+  },
+  {
+    "pattern": "/workspace/review/[id]/detail",
+    "sample": "/workspace/review/demo-id/detail",
+    "canonical": "/workspace/review/demo-id/detail",
+    "capability": "review",
+    "breadcrumb": "Workspace / Worklist review / Detail transaksi"
+  },
+  {
+    "pattern": "/workspace/review/[id]/invoice",
+    "sample": "/workspace/review/demo-id/invoice",
+    "canonical": "/workspace/review/demo-id/invoice",
+    "capability": "review",
+    "breadcrumb": "Workspace / Worklist review / Nota transaksi"
+  },
+  {
+    "pattern": "/workspace/customers/[id]/kyc",
+    "sample": "/workspace/customers/demo-id/kyc",
+    "canonical": "/workspace/customers/demo-id/kyc",
+    "capability": "customers",
+    "breadcrumb": "Workspace / Nasabah / Detail nasabah / Profil KYC"
+  },
+  {
+    "pattern": "/workspace/customers/[id]/identity",
+    "sample": "/workspace/customers/demo-id/identity",
+    "canonical": "/workspace/customers/demo-id/identity",
+    "capability": "customers",
+    "breadcrumb": "Workspace / Nasabah / Detail nasabah / Identitas"
+  },
+  {
+    "pattern": "/workspace/customers/[id]/history",
+    "sample": "/workspace/customers/demo-id/history",
+    "canonical": "/workspace/customers/demo-id/history",
+    "capability": "customers",
+    "breadcrumb": "Workspace / Nasabah / Detail nasabah / Riwayat transaksi"
+  },
+  {
+    "pattern": "/workspace/imports/batch/[id]",
+    "sample": "/workspace/imports/batch/demo-id",
+    "canonical": "/workspace/imports/batch/demo-id",
+    "capability": "imports",
+    "breadcrumb": "Workspace / Import transaksi / Detail batch"
+  },
+  {
+    "pattern": "/workspace/reports/[reportCode]",
+    "sample": "/workspace/reports/SUMMARY",
+    "canonical": "/workspace/reports/SUMMARY",
+    "capability": "reports",
+    "breadcrumb": "Workspace / Laporan & analitik / Preview laporan"
+  },
+  {
+    "pattern": "/workspace/reports/snapshot/[id]",
+    "sample": "/workspace/reports/snapshot/demo-id",
+    "canonical": "/workspace/reports/snapshot/demo-id",
+    "capability": "reports",
+    "breadcrumb": "Workspace / Laporan & analitik / Snapshot laporan"
+  },
+  {
+    "pattern": "/workspace/kyc-review/request/[id]",
+    "sample": "/workspace/kyc-review/request/demo-id",
+    "canonical": "/workspace/kyc-review/request/demo-id",
+    "capability": "kyc-review",
+    "breadcrumb": "Workspace / Review KYC / Pengajuan KYC"
+  },
+  {
+    "pattern": "/workspace/compliance/screenings/[id]",
+    "sample": "/workspace/compliance/screenings/demo-id",
+    "canonical": "/workspace/compliance/screenings/demo-id",
+    "capability": "compliance",
+    "breadcrumb": "Workspace / Kepatuhan / Screening / Detail screening"
+  },
+  {
+    "pattern": "/workspace/compliance/cases/[id]",
+    "sample": "/workspace/compliance/cases/demo-id",
+    "canonical": "/workspace/compliance/cases/demo-id",
+    "capability": "compliance",
+    "breadcrumb": "Workspace / Kepatuhan / Case AML / Detail case"
+  }
+]

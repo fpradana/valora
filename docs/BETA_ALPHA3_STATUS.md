@@ -1,0 +1,6 @@
+# Alpha 3 — Local beta provisioning
+Internal version 0.99.102; baseline Alpha 2 (0.99.101). Stable Windows baseline 0.99.99 (1160 tests). Adds local tester provisioning and reset-by-new-ID, private handoff, verified offline snapshots and loopback launcher. Does not implement public hosting or final SINTA parity.
+
+Evidence: 5/5 targeted provisioning tests; 6/6 release gate tests; API handler smoke passed four security checks plus offline snapshot (seed 18 transactions, 8 distinct credentials). Full regression attempt interrupted after 644 reported passes and zero recorded failures; **incomplete**, not 862/862. Next build/TypeScript/browser/PG not run. New target: 862 unit, 249 browser, 7 rich, 44 PG, 16 security = 1178; provisioning smoke outside aggregate. No new browser/PG test count; runner remains unchanged except unit target and version. No changes to financial engine, SQL schema, dependency, or public origin policy.
+
+Decisions: local JSON per tester instance for early evaluation, one launcher per source, 30 minute idle timeout, no destructive reset, no default demo credentials for provisioned sandbox, MFA available but not enforced. No centralized feedback transfer. Hosting still blocked and no public link. Password handoff and manifest must be private; no generated sandbox files included in release.

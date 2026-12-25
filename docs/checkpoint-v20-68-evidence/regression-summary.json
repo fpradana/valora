@@ -1,0 +1,83 @@
+{
+  "checkpoint": 68,
+  "tests_files": 276,
+  "shards": [
+    {
+      "file": "shard-1.log",
+      "tests": 178,
+      "pass": 178,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "file": "shard-2.log",
+      "tests": 167,
+      "pass": 167,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "file": "shard-3.log",
+      "tests": 207,
+      "pass": 207,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "file": "shard-4.log",
+      "tests": 191,
+      "pass": 191,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "file": "shard-5.log",
+      "tests": 199,
+      "pass": 199,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "file": "shard-6.log",
+      "tests": 206,
+      "pass": 206,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "file": "shard-7-retry.log",
+      "tests": 174,
+      "pass": 174,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "file": "shard-8-retry.log",
+      "tests": 163,
+      "pass": 163,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "total": {
+    "tests": 1485,
+    "pass": 1485,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "source_fingerprint_unchanged": true,
+  "runtime_postgresql_rbac": "NOT_RUN",
+  "production_build": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "windows_runner": "NOT_RUN",
+  "release_accepted": false
+}

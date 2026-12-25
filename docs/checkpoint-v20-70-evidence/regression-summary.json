@@ -1,0 +1,93 @@
+{
+  "checkpoint": 70,
+  "test_files": 280,
+  "shards": [
+    {
+      "shard": 1,
+      "tests": 171,
+      "pass": 171,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 2,
+      "tests": 173,
+      "pass": 173,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 3,
+      "tests": 203,
+      "pass": 203,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 4,
+      "tests": 192,
+      "pass": 192,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 5,
+      "tests": 207,
+      "pass": 207,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 6,
+      "tests": 200,
+      "pass": 200,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 7,
+      "tests": 186,
+      "pass": 186,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 8,
+      "tests": 170,
+      "pass": 170,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "total": 1502,
+  "passed": 1502,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "syntax": {
+    "files": 806,
+    "passed": 806
+  },
+  "targeted": 11,
+  "postgresql_runtime": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "production_build": "NOT_RUN",
+  "windows_runner": "NOT_RUN",
+  "security_runtime": "NOT_RUN"
+}

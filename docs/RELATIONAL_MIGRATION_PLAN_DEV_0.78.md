@@ -1,0 +1,14 @@
+# Relational canonical migration — execution gates, not implemented
+
+Current source: PgStore.execute locks state_lock, decodes canonical records plus metadata, runs the existing domain engine, applies record diffs and verifies canonical readback, synchronizes 38 typed projections in the same transaction. Typed projections do not capture the entire canonical payload (e.g. full KYC profile, account credential/session records, idempotency metadata, payment/line metadata, historical audit relationships). Do not reconstruct or overwrite canonical state using these partial projections. No direct production writes or data migration in this checkpoint.
+
+## Migration sequence and stop criteria
+1. Inventory every collection/key from state-codec and every field from projectionRows/specs. Classify canonical-only, projected, derived and private fields. Version the mapping and document null/absent distinction, ordering and bigint representation. Gate: lossless roundtrip on empty, rich and mixed synthetic datasets.
+2. Introduce typed tables in a **new disposable database** for one bounded collection at a time, including missing immutable fields or explicit secured extension payloads; preserve composite tenant keys and foreign keys. Keep credentials/sessions isolated; no raw PII. Gate: counts, exact values, stable canonical hashes and tenant-isolation negative tests.
+3. Backfill inside one transaction under revision lock; validate projected vs canonical data including balances, reservations, ledger debit/credit, audit chains and foreign keys. Reject mismatch, rollback all changes; never silently repair. Test migration repeat, interruption, backup/restore to a fresh DB and version mismatch.
+4. Shadow-read typed representation and compare every public domain response and hash, including report and journal pagination, approval and archive. No change to API shape. Measure HTTP latency on identical synthetic workload; keep current JSONB source authoritative until parity proven.
+5. Prototype one nonfinancial collection write under explicit feature flag, maintaining atomic dual-write and optimistic versions. Test simultaneous writes, restart, stale version, permission denial, idempotency and partial failure. Gate: zero differences; do not enable by default.
+6. Financial write migration only after reviewed mapping of all state transitions. Test independent connections and contention over cash and stock, payment legs, settlements, reversals remain policy-blocked, handover, maker-checker, ledger uniqueness, rollback, restart and backup. Require independent review and UAT.
+7. Cutover only in synthetic environment with restore drill and verified rollback path; retain old representation until reviewed acceptance, no destructive cleanup. Production remains blocked.
+
+DEV78 changes report reads only. No schema changes; PostgreSQL execution of new aggregation is NOT_RUN. This plan is not evidence of canonical migration completion.

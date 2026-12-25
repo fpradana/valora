@@ -1,0 +1,94 @@
+{
+  "checkpoint": 71,
+  "test_files": 282,
+  "shards": [
+    {
+      "shard": 1,
+      "tests": 176,
+      "pass": 176,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 2,
+      "tests": 175,
+      "pass": 175,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 3,
+      "tests": 207,
+      "pass": 207,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 4,
+      "tests": 199,
+      "pass": 199,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 5,
+      "tests": 193,
+      "pass": 193,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 6,
+      "tests": 204,
+      "pass": 204,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 7,
+      "tests": 185,
+      "pass": 185,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 8,
+      "tests": 170,
+      "pass": 170,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "total": 1509,
+  "passed": 1509,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "syntax": {
+    "files": 812,
+    "passed": 812
+  },
+  "targeted": 34,
+  "postgresql_runtime": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "production_build": "NOT_RUN",
+  "windows_runner": "NOT_RUN",
+  "security_runtime": "NOT_RUN",
+  "initial_failure": "Review directory response accidentally included realized_idr; restored legacy response and reran all shards."
+}

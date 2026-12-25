@@ -1,0 +1,21 @@
+{
+  "target": 1427,
+  "first_process": "TIMED_OUT_NO_FINAL_TAP_SUMMARY",
+  "first_observed_pass": 1318,
+  "tail_process": "COMPLETE",
+  "tail_pass": 116,
+  "overlap": 7,
+  "unique_pass_observed": 1427,
+  "baseline_cases_missing": 0,
+  "new_cases": [
+    "CP60 operational overview is tenant-scoped, exact aggregate and non-mutating",
+    "CP60 rejects ordinary, inactive, cross-tenant and assigned root identity",
+    "CP60 rejects inherited root and invalid collection rather than exposing records",
+    "CP60 client validates tenant, count consistency and exact response shape",
+    "CP60 overview client uses GET and bound session, refuses unknown inherited action"
+  ],
+  "failed_or_skipped_observed": 0,
+  "single_full_process_completed": false,
+  "runtime_postgresql_rbac": "NOT_RUN",
+  "browser": "NOT_RUN"
+}

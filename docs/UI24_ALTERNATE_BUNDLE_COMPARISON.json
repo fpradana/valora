@@ -1,0 +1,86 @@
+[
+  {
+    "fixture": "dashboard9975",
+    "theme": "purity",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  },
+  {
+    "fixture": "dashboard9975",
+    "theme": "aura",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  },
+  {
+    "fixture": "customer9976",
+    "theme": "purity",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  },
+  {
+    "fixture": "customer9976",
+    "theme": "aura",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  },
+  {
+    "fixture": "journal9941",
+    "theme": "purity",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  },
+  {
+    "fixture": "journal9941",
+    "theme": "aura",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  },
+  {
+    "fixture": "wizard9975",
+    "theme": "purity",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  },
+  {
+    "fixture": "wizard9975",
+    "theme": "aura",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  },
+  {
+    "fixture": "report9946",
+    "theme": "purity",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  },
+  {
+    "fixture": "report9946",
+    "theme": "aura",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  },
+  {
+    "fixture": "shared-ui9938",
+    "theme": "purity",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  },
+  {
+    "fixture": "shared-ui9938",
+    "theme": "aura",
+    "identical": true,
+    "diff": null,
+    "stats_equal": true
+  }
+]

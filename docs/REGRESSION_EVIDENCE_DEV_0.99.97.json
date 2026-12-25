@@ -1,0 +1,31 @@
+{
+  "version": "0.99.97",
+  "scope": "split local test evidence; no full-stack acceptance",
+  "first_run": {
+    "status": "INTERRUPTED",
+    "passed_named_cases": 620,
+    "log": "test-results-dev9997.txt"
+  },
+  "remainder": {
+    "status": "PASS",
+    "passed_named_cases": 218,
+    "log": "test-results-dev9997-remainder.txt"
+  },
+  "unique_passed": 838,
+  "previous_names_retained": 833,
+  "new_names": [
+    "DEV9997 advance is monotonic, audited, replay safe, and cannot alter previous transaction",
+    "DEV9997 collision and corrupted counter reject submit before stock reservation or sequence mutation",
+    "DEV9997 configured series produces both preview and issued number without rewriting historical invoices",
+    "DEV9997 invalid counters and unauthorized advancement leave state untouched",
+    "DEV9997 series is versioned, tenant scoped, validated and persisted in canonical and projection rows"
+  ],
+  "final_targeted_gate_shadow_and_numbering": {
+    "status": "PASS",
+    "passed": 13,
+    "log": "gate-dev9997.txt"
+  },
+  "actual_browser": "NOT_RUN",
+  "actual_postgresql": "NOT_RUN",
+  "formal_uat": "NOT_RUN"
+}

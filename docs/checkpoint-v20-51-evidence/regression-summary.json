@@ -1,0 +1,55 @@
+{
+  "shards": [
+    {
+      "tests": 343,
+      "pass": 343,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 344,
+      "pass": 344,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 369,
+      "pass": 369,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 332,
+      "pass": 332,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "tests": 1388,
+  "passed": 1388,
+  "failed": 0,
+  "method": "four disjoint shards on frozen final candidate",
+  "initial": {
+    "tests": 1388,
+    "passed": 1387,
+    "failed": 1,
+    "note": "source changed during candidate-copy fingerprint check; final rerun with no source changes passed"
+  },
+  "syntax": {
+    "files": 740,
+    "passed": 740
+  },
+  "postgresql": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "windows": "NOT_RUN",
+  "production_build": "NOT_RUN",
+  "formal_uat": "NOT_RUN"
+}

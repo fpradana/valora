@@ -1,0 +1,25 @@
+import type { Metadata } from 'next';
+import '../public/valora-bundle-classic.css';
+import '../public/valora-bundle-purity.css';
+import '../public/valora-bundle-aura.css';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/geist-mono';
+import './editions/classic.css';
+import './editions/purity.css';
+import './editions/aura.css';
+import './editions/v20-responsive.css';
+import './editions/v20-journal-dashboard.css';
+import "./editions/v20-desktop-role.css";
+import "./editions/v20-finance.css";
+import "./editions/v20-navigation-lifecycle.css";
+import "./editions/v20-operations.css";
+import "./editions/v20-compliance.css";
+import "./editions/v20-admin.css";
+import "./editions/v20-overlay-polish.css";
+import "./editions/v20-surface-polish.css";
+import "./editions/v20-dashboard-polish.css";
+export const metadata: Metadata = { title: 'VALORA / FX — Simulasi', description: 'Workspace KUPVA BB — development sandbox' };
+export default function RootLayout({children}:{children:React.ReactNode}) {return <html lang="id"><body>{children}</body></html>}

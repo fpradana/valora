@@ -1,0 +1,9 @@
+# DEV 0.87 — Payment and denomination report filters
+
+Baseline DEV 0.84 HF1: 458/458 Windows automated QA PASS; cumulative DEV 0.85–0.86 visual work retained. Reopened original SINTA manual p176 (method filter), p185 (currency/denomination filter). Existing period, direction, payment/workflow status remain. Grade is a VALORA extension.
+
+- Analytic PAYMENT: exact CASH/BANK filter on legs, separate selected allocated/realized IDR metrics. Whole transaction submitted and realized totals remain explicitly labeled by report note. No QRIS payment leg added.
+- Analytic DENOMINATION: currency, face and grade must match the same line. Report contains matching groups only; selected subtotal metric is distinct from whole matching transaction totals. Existing ALL currency filter still includes the whole matching transaction.
+- Preview, snapshot, drilldown, export rows, PDF metadata and HTML source updated consistently. Reject filter in legacy modes or unsupported reports; out-of-filter drilldown denied. Existing unfiltered analytical report definitions retained. No mutation of balances, stocks, settlements, or prior snapshots. SQL read adapter continues retrieving scoped transaction rows and applying the domain filters; not new SQL-native aggregation.
+- Evidence: 274/274 local tests PASS, including 2 new report tests with mixed lines and legs; query-double parity, stale fingerprint, immutable snapshot, invalid filters and isolation. 8/8 JSX syntax only, rich seed PASS. Browser + PG integration scenario added (147 standard browser, 34 PG integration planned, 7 rich; target total 462). Full application browser, PG, build, TypeScript full, formal UAT NOT_RUN for DEV87. HTML actual rendering and XLSX application export not newly tested.
+- Register 188 steps retained, 6 entries receive acceptance evidence; all formal statuses unchanged. UAT matrix 209 scenarios, NOT_RUN. No new dependency, migration, production gate or policy change.

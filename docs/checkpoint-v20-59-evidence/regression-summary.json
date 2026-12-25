@@ -1,0 +1,31 @@
+{
+  "checkpoint": 59,
+  "baseline": 58,
+  "node": "v22.16.0",
+  "unit_http": {
+    "tests": 1422,
+    "pass": 1422,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "targeted": {
+    "tests": 22,
+    "pass": 22
+  },
+  "syntax": {
+    "files": 751,
+    "passed": 751,
+    "failed": 0
+  },
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "files": 900,
+    "digest": "6fdc5ff9c27411a48fffa627252f023dea04f7c8ffaaa11f4de9554e13e20f80"
+  },
+  "postgresql_rbac_runtime": "NOT_RUN",
+  "postgresql_security": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "production_build": "NOT_RUN",
+  "release_accepted": false
+}

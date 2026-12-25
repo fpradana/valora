@@ -1,0 +1,73 @@
+{
+  "checkpoint": 36,
+  "version": "0.99.139-ui.22",
+  "candidate": {
+    "algorithm": "sha256",
+    "files": 844,
+    "digest": "07da790582f8055f2e8d566635015eb7571ef04294c3d4faf85f212ba5a63ef6"
+  },
+  "status": "SOURCE_CANDIDATE_RUNTIME_BLOCKED",
+  "release_accepted": false,
+  "unit": {
+    "status": "PASS",
+    "count": 1277,
+    "exit": 0,
+    "single_execution": true,
+    "isolated_copy": true
+  },
+  "security_json_rehearsal": {
+    "status": "PASS",
+    "count": 12,
+    "exit": 0,
+    "cleanup": "PASS",
+    "browser": "NOT_RUN",
+    "postgresql": "NOT_RUN",
+    "note": "Runtime/security rehearsal source unchanged from CP35; run started before release-tool edits."
+  },
+  "targeted": {
+    "status": "PASS",
+    "count": 21
+  },
+  "syntax": {
+    "status": "PASS",
+    "count": 705
+  },
+  "classic": {
+    "status": "PASS",
+    "count": 37
+  },
+  "copy_cleanup": "PASS",
+  "dependency_install": {
+    "status": "BLOCKED",
+    "exit": 1,
+    "reason": "Offline cache ENOTCACHED xtend"
+  },
+  "production_build": {
+    "status": "NOT_RUN",
+    "reason": "Missing locked dependencies; beta:build rejects before invoking Next"
+  },
+  "browser": {
+    "status": "NOT_RUN",
+    "required": 261,
+    "rich_required": 7
+  },
+  "postgresql": {
+    "status": "NOT_RUN",
+    "required": 48
+  },
+  "full_security_gate": {
+    "status": "NOT_RUN"
+  },
+  "manual_acceptance": {
+    "status": "NOT_RUN",
+    "required": 188
+  },
+  "uat": {
+    "status": "NOT_RUN",
+    "required": 218
+  },
+  "hosting": {
+    "status": "NOT_RUN",
+    "required": 10
+  }
+}

@@ -1,0 +1,614 @@
+[
+  {
+    "viewport": 375,
+    "fixture": "monitor",
+    "status": "PASS",
+    "stats": {
+      "grid": true,
+      "note": true,
+      "actions": true,
+      "fit": true,
+      "controls": true,
+      "separate": true
+    },
+    "metrics": [
+      {
+        "label": "Cabang terpantau",
+        "value": "1",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Shift terbuka",
+        "value": "2",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Review tertunda",
+        "value": "3",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Serah fisik tertunda",
+        "value": "4",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  },
+  {
+    "viewport": 375,
+    "fixture": "dashboard",
+    "status": "PASS",
+    "metrics": [
+      {
+        "label": "Pending operasional",
+        "value": "8",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Kas fisik simulasi",
+        "value": "Rp85.000.000",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Jumlah transaksi",
+        "value": "42",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Volume diajukan",
+        "value": "Rp123.456.789",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  },
+  {
+    "viewport": 600,
+    "fixture": "monitor",
+    "status": "PASS",
+    "stats": {
+      "grid": true,
+      "note": true,
+      "actions": true,
+      "fit": true,
+      "controls": true,
+      "separate": true
+    },
+    "metrics": [
+      {
+        "label": "Cabang terpantau",
+        "value": "1",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Shift terbuka",
+        "value": "2",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Review tertunda",
+        "value": "3",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Serah fisik tertunda",
+        "value": "4",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  },
+  {
+    "viewport": 600,
+    "fixture": "dashboard",
+    "status": "PASS",
+    "metrics": [
+      {
+        "label": "Pending operasional",
+        "value": "8",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Kas fisik simulasi",
+        "value": "Rp85.000.000",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Jumlah transaksi",
+        "value": "42",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Volume diajukan",
+        "value": "Rp123.456.789",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  },
+  {
+    "viewport": 768,
+    "fixture": "monitor",
+    "status": "PASS",
+    "stats": {
+      "grid": true,
+      "note": true,
+      "actions": true,
+      "fit": true,
+      "controls": true,
+      "separate": true
+    },
+    "metrics": [
+      {
+        "label": "Cabang terpantau",
+        "value": "1",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Shift terbuka",
+        "value": "2",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Review tertunda",
+        "value": "3",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Serah fisik tertunda",
+        "value": "4",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  },
+  {
+    "viewport": 768,
+    "fixture": "dashboard",
+    "status": "PASS",
+    "metrics": [
+      {
+        "label": "Pending operasional",
+        "value": "8",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Kas fisik simulasi",
+        "value": "Rp85.000.000",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Jumlah transaksi",
+        "value": "42",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Volume diajukan",
+        "value": "Rp123.456.789",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  },
+  {
+    "viewport": 900,
+    "fixture": "monitor",
+    "status": "PASS",
+    "stats": {
+      "grid": true,
+      "note": true,
+      "actions": true,
+      "fit": true,
+      "controls": true,
+      "separate": true
+    },
+    "metrics": [
+      {
+        "label": "Cabang terpantau",
+        "value": "1",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Shift terbuka",
+        "value": "2",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Review tertunda",
+        "value": "3",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Serah fisik tertunda",
+        "value": "4",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  },
+  {
+    "viewport": 900,
+    "fixture": "dashboard",
+    "status": "PASS",
+    "metrics": [
+      {
+        "label": "Pending operasional",
+        "value": "8",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Kas fisik simulasi",
+        "value": "Rp85.000.000",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Jumlah transaksi",
+        "value": "42",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Volume diajukan",
+        "value": "Rp123.456.789",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  },
+  {
+    "viewport": 1366,
+    "fixture": "monitor",
+    "status": "PASS",
+    "stats": {
+      "grid": true,
+      "note": true,
+      "actions": true,
+      "fit": true,
+      "controls": true,
+      "separate": true
+    },
+    "metrics": [
+      {
+        "label": "Cabang terpantau",
+        "value": "1",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Shift terbuka",
+        "value": "2",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Review tertunda",
+        "value": "3",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Serah fisik tertunda",
+        "value": "4",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  },
+  {
+    "viewport": 1366,
+    "fixture": "dashboard",
+    "status": "PASS",
+    "metrics": [
+      {
+        "label": "Pending operasional",
+        "value": "8",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Kas fisik simulasi",
+        "value": "Rp85.000.000",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Jumlah transaksi",
+        "value": "42",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Volume diajukan",
+        "value": "Rp123.456.789",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  },
+  {
+    "viewport": 1680,
+    "fixture": "monitor",
+    "status": "PASS",
+    "stats": {
+      "grid": true,
+      "note": true,
+      "actions": true,
+      "fit": true,
+      "controls": true,
+      "separate": true
+    },
+    "metrics": [
+      {
+        "label": "Cabang terpantau",
+        "value": "1",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Shift terbuka",
+        "value": "2",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Review tertunda",
+        "value": "3",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Serah fisik tertunda",
+        "value": "4",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  },
+  {
+    "viewport": 1680,
+    "fixture": "dashboard",
+    "status": "PASS",
+    "metrics": [
+      {
+        "label": "Pending operasional",
+        "value": "8",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Kas fisik simulasi",
+        "value": "Rp85.000.000",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Jumlah transaksi",
+        "value": "42",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      },
+      {
+        "label": "Volume diajukan",
+        "value": "Rp123.456.789",
+        "iconHidden": true,
+        "labelVisible": true,
+        "valueVisible": true,
+        "contained": true,
+        "ordered": true,
+        "contrast": 6.157667379338415
+      }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "checkpoint": 63,
+  "version": "0.99.139-ui.22",
+  "run_id": "6867e08cddc2455e155eb681c8c16bce",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "files": 914,
+    "digest": "c3e90a81ad8fe88fb0290650b1f1d61ac3a3f8188bdc384775831779a288bbaa"
+  },
+  "mode": "rbac-security",
+  "stages": [
+    {
+      "name": "pg-rbac",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "security",
+      "status": "NOT_RUN"
+    }
+  ],
+  "exit_code": 1,
+  "formal_uat": "NOT_RUN",
+  "release_accepted": false,
+  "error_type": "Error"
+}

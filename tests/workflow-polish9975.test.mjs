@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {dashboardMetrics,dashboardActions,wizardFooterHint} from '../src/workflow-polish9975.mjs';
+const metrics=[['Volume diajukan','Rp900'],['Jumlah transaksi',2],['Pending operasional',1],['Kas fisik simulasi','Rp100']];
+test('DEV9975 Teller prioritizes pending operations and cash without altering metric data',()=>{const result=dashboardMetrics('Teller',metrics);assert.deepEqual(result,[metrics[2],metrics[3],metrics[1],metrics[0]]);assert.equal(metrics[0][0],'Volume diajukan')});
+test('DEV9975 Manager and Owner retain distinct metric priorities',()=>{assert.deepEqual(dashboardMetrics('Manager',metrics),[metrics[2],metrics[1],metrics[0],metrics[3]]);assert.deepEqual(dashboardMetrics('Owner',metrics),metrics)});
+test('DEV9975 unknown metrics remain present in stable order',()=>{const x=[['Other',0],['Review transaksi',3],['Extra',4]];assert.deepEqual(dashboardMetrics('Compliance',x),[x[1],x[0],x[2]]);assert.deepEqual(dashboardMetrics('Unknown',x),x)});
+test('DEV9975 operational shortcuts relocate without adding permissions or duplicating review',()=>{const a=[['review','Review'],['stock','Stock']];assert.deepEqual(dashboardActions('Teller',a),{primary:a,footer:[]});assert.deepEqual(dashboardActions('Manager',a),{primary:[],footer:[a[1]]});assert.deepEqual(dashboardActions('Owner',a),{primary:[],footer:a})});
+test('DEV9975 wizard footer hints distinguish saved steps and submission, reject invalid step',()=>{const names=['Nasabah','Rincian valas','Pembayaran','Informasi & dokumen','Konfirmasi'];for(let i=0;i<4;i++)assert.ok(wizardFooterHint(i,names).includes(names[i+1]));assert.match(wizardFooterHint(4,names),/dialog pengajuan/);for(const i of [-1,5,1.5,NaN])assert.equal(wizardFooterHint(i,names),'')});

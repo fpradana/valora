@@ -1,0 +1,30 @@
+/* Active shared dialog only; frozen Classic source and bundles remain intact. */
+@media screen {
+ html[data-valora-theme] .v20-adaptive-dialog {box-sizing:border-box;overscroll-behavior:contain;overflow-wrap:anywhere}
+ html[data-valora-theme] .v20-adaptive-dialog .v86-dialog-head {min-width:0;align-items:flex-start}
+ html[data-valora-theme] .v20-adaptive-dialog .v86-dialog-head h2 {min-width:0;overflow-wrap:anywhere}
+ html[data-valora-theme] .v20-adaptive-dialog :is(.pu30-fields,.au30-fields,.v20-settlement-layout,.stack,.field,.actions) {min-width:0}
+ html[data-valora-theme] .v20-adaptive-dialog .table-wrap {max-width:100%;overflow-x:auto}
+ html[data-valora-theme] .v20-adaptive-dialog .actions {flex-wrap:wrap}
+ html[data-valora-theme] .v20-adaptive-dialog .actions .btn {max-width:100%;white-space:normal}
+}
+@media screen and (max-width:600px) {
+ html[data-valora-theme] .v20-adaptive-dialog:not(.v9-drawer) {width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;padding:16px!important;max-height:calc(100dvh - 24px)}
+ html[data-valora-theme] .v20-adaptive-dialog.v9-drawer {width:100vw!important;max-width:100vw!important;padding:16px!important;border-radius:0!important}
+ html[data-valora-theme] .v20-adaptive-dialog :is(.pu30-fields-wide,.au30-fields-wide,.v20-settlement-layout,.v8-wide-form) {grid-template-columns:minmax(0,1fr)!important}
+ html[data-valora-theme] .v20-adaptive-dialog .actions .btn {min-height:44px}
+}
+@media (prefers-reduced-motion:reduce) {
+ html[data-valora-theme] :is(.pu-directory-loading,.au-directory-loading) :is(.pu-loading-tile,.au-loading-orb,.pu-loading-rows i,.au-loading-rows i) {animation:none!important}
+}
+
+/* Active directory feedback: loading and errors must fit the register, not the viewport. */
+@media screen {
+ html[data-valora-theme] .v20-directory-feedback {min-width:0;overflow-wrap:anywhere}
+ html[data-valora-theme] .v20-directory-feedback :is(.notice,.pu-directory-loading,.au-directory-loading) {min-width:0;max-width:100%;box-sizing:border-box}
+ html[data-valora-theme] .v20-directory-feedback :is(.pu-directory-loading,.au-directory-loading) {flex:1 1 100%}
+ html[data-valora-theme] .v20-directory-feedback .btn {max-width:100%;white-space:normal}
+}
+@media screen and (max-width:600px) {
+ html[data-valora-theme] .v20-directory-feedback .btn {min-height:44px;width:100%}
+}

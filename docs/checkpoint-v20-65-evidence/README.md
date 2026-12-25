@@ -1,0 +1,9 @@
+# CP65 — Super Admin dedicated rate operations (development hold)
+
+Source: CP64. Super Admin can now list active tenant rates, preview one price change and commit it through dedicated governance endpoints with fresh password/TOTP. Existing single-rate validation and audit mutation shared with the legacy Admin/Manager path. No role impersonation, no change to existing transactions, cash, stock or ledger. Policy revision, rate version and exact preview fingerprint are checked; stale or modified previews fail closed. Other ordinary operational endpoints remain blocked for governance sessions. No migration, static demo or financial formula changes.
+
+Three endpoints: GET permissions/admin/rates, POST permissions/admin/rate-preview, PUT permissions/admin/rate. The shared governance workspace includes a Kelola kurs tab for Classic, Purity and Aura. Browser and actual PostgreSQL tests not run here. The PostgreSQL dedicated suite now has eleven prepared scenarios, including rate mutation, fresh MFA, second-connection persistence and financial-state invariance. Native SQL remains blocked in RBAC rehearsal.
+
+QA: initial targeted 8/8; V2.0 and release-gate regression 387/387; source syntax 775/775. Full regression target 1461, 270 test files. Shard 2 completed 370/370 (366 top-level plus 4 nested); remaining shards recorded 255, 201 and 237 top-level passes respectively before execution limit. No failure recorded; full regression NOT COMPLETE. Logs in docs/checkpoint-v20-65-evidence. Earlier runtime evidence is not proof for CP65.
+
+Windows: RUN_CP65_QA.cmd (full) or -Mode json, postgresql, rbac-security. Only synthetic local disposable databases. Evidence folder QA_CP65_RESULTS. Full Super Admin operational access, remaining role grants, production RBAC, accounting policy and formal UAT remain pending. No immediate manual QA requested.

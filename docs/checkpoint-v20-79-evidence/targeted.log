@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: CP75 BNS BANK simulation, handover, Manager reconciliation and shift release
+ok 1 - CP75 BNS BANK simulation, handover, Manager reconciliation and shift release
+  ---
+  duration_ms: 51.54744
+  type: 'test'
+  ...
+# Subtest: CP75 BNB BANK simulation, handover, Manager reconciliation and shift release
+ok 2 - CP75 BNB BANK simulation, handover, Manager reconciliation and shift release
+  ---
+  duration_ms: 19.491325
+  type: 'test'
+  ...
+# Subtest: CP77 BANK rejects invalid reference, cash details, extra fields, stale preview, self approval and wrong context without mutation
+ok 3 - CP77 BANK rejects invalid reference, cash details, extra fields, stale preview, self approval and wrong context without mutation
+  ---
+  duration_ms: 21.25752
+  type: 'test'
+  ...
+# Subtest: CP77 corrupt settlement event or clearing evidence prevents physical handover
+ok 4 - CP77 corrupt settlement event or clearing evidence prevents physical handover
+  ---
+  duration_ms: 50.111296
+  type: 'test'
+  ...
+# Subtest: CP77 corrupt BANK proof after handover blocks Manager acknowledgment and shift close
+ok 5 - CP77 corrupt BANK proof after handover blocks Manager acknowledgment and shift close
+  ---
+  duration_ms: 13.878358
+  type: 'test'
+  ...
+# Subtest: CP71 BNS full cash and handover, clearing only
+ok 6 - CP71 BNS full cash and handover, clearing only
+  ---
+  duration_ms: 43.794209
+  type: 'test'
+  ...
+# Subtest: CP71 BNB full cash and handover, clearing only
+ok 7 - CP71 BNB full cash and handover, clearing only
+  ---
+  duration_ms: 21.010875
+  type: 'test'
+  ...
+# Subtest: CP71 requires independent approval event and payment before handover
+ok 8 - CP71 requires independent approval event and payment before handover
+  ---
+  duration_ms: 11.521027
+  type: 'test'
+  ...
+# Subtest: CP71 rejects BANK with CASH fields, mismatch, extra fields, foreign maker and cash shortage rejected
+ok 9 - CP71 rejects BANK with CASH fields, mismatch, extra fields, foreign maker and cash shortage rejected
+  ---
+  duration_ms: 21.779202
+  type: 'test'
+  ...
+# Subtest: CP71 stale cash or stock and duplicated positions reject preview without mutation
+ok 10 - CP71 stale cash or stock and duplicated positions reject preview without mutation
+  ---
+  duration_ms: 7.090453
+  type: 'test'
+  ...
+# Subtest: CP72 BNS independent acknowledgment permits close and release without final posting
+ok 11 - CP72 BNS independent acknowledgment permits close and release without final posting
+  ---
+  duration_ms: 52.608037
+  type: 'test'
+  ...
+# Subtest: CP72 BNB independent acknowledgment permits close and release without final posting
+ok 12 - CP72 BNB independent acknowledgment permits close and release without final posting
+  ---
+  duration_ms: 19.911519
+  type: 'test'
+  ...
+# Subtest: CP72 stale evidence and invalid cash/stock/ledger fail closed
+ok 13 - CP72 stale evidence and invalid cash/stock/ledger fail closed
+  ---
+  duration_ms: 52.872526
+  type: 'test'
+  ...
+# Subtest: CP72 rejects unauthorized actor and permission revocation
+ok 14 - CP72 rejects unauthorized actor and permission revocation
+  ---
+  duration_ms: 9.673674
+  type: 'test'
+  ...
+# Subtest: CP72 duplicate and post-acknowledgment mutation block shift
+ok 15 - CP72 duplicate and post-acknowledgment mutation block shift
+  ---
+  duration_ms: 10.970788
+  type: 'test'
+  ...
+# Subtest: CP72 refuses stale acknowledgment after transaction changes
+ok 16 - CP72 refuses stale acknowledgment after transaction changes
+  ---
+  duration_ms: 9.412391
+  type: 'test'
+  ...
+# Subtest: CP73 BNS re-reconciliation preserves history and unblocks own shift
+ok 17 - CP73 BNS re-reconciliation preserves history and unblocks own shift
+  ---
+  duration_ms: 14.805435
+  type: 'test'
+  ...
+# Subtest: CP73 BNB re-reconciliation preserves history and unblocks own shift
+ok 18 - CP73 BNB re-reconciliation preserves history and unblocks own shift
+  ---
+  duration_ms: 11.833058
+  type: 'test'
+  ...
+# Subtest: CP73 invalid proof, outstanding correction and revoked permission block re-acknowledgment
+ok 19 - CP73 invalid proof, outstanding correction and revoked permission block re-acknowledgment
+  ---
+  duration_ms: 9.82404
+  type: 'test'
+  ...
+# Subtest: CP73 stale predecessor and stale fingerprint are independently rejected
+ok 20 - CP73 stale predecessor and stale fingerprint are independently rejected
+  ---
+  duration_ms: 12.941818
+  type: 'test'
+  ...
+# Subtest: CP73 rejects fork, orphan, rollback, duplicate root and corrupt scope
+ok 21 - CP73 rejects fork, orphan, rollback, duplicate root and corrupt scope
+  ---
+  duration_ms: 49.883933
+  type: 'test'
+  ...
+# Subtest: CP74 stock count record is exact and Editor only for authorized roles
+ok 22 - CP74 stock count record is exact and Editor only for authorized roles
+  ---
+  duration_ms: 68.0757
+  type: 'test'
+  ...
+# Subtest: CP74 registration and merger role ceilings agree with UI and API under all levels
+ok 23 - CP74 registration and merger role ceilings agree with UI and API under all levels
+  ---
+  duration_ms: 82.368924
+  type: 'test'
+  ...
+# Subtest: CP74 count domain preserves maker-checker and financial balances
+ok 24 - CP74 count domain preserves maker-checker and financial balances
+  ---
+  duration_ms: 7.472278
+  type: 'test'
+  ...
+# Subtest: CP74 HTTP count record, permission downgrade and independent review
+ok 25 - CP74 HTTP count record, permission downgrade and independent review
+  ---
+  duration_ms: 558.513893
+  type: 'test'
+  ...
+# Subtest: CP76 operational acknowledgment routes preserve Manager ceiling at every access level
+ok 26 - CP76 operational acknowledgment routes preserve Manager ceiling at every access level
+  ---
+  duration_ms: 16.250933
+  type: 'test'
+  ...
+# Subtest: governance flags deny default, production and PostgreSQL
+ok 27 - governance flags deny default, production and PostgreSQL
+  ---
+  duration_ms: 1.172646
+  type: 'test'
+  ...
+# Subtest: offline activation requires confirmed MFA and fresh code
+ok 28 - offline activation requires confirmed MFA and fresh code
+  ---
+  duration_ms: 246.21553
+  type: 'test'
+  ...
+# Subtest: HTTP governance isolated, reauth, revision, revocation, audit and persistence
+ok 29 - HTTP governance isolated, reauth, revision, revocation, audit and persistence
+  ---
+  duration_ms: 4220.673184
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4764.646491

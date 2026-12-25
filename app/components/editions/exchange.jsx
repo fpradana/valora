@@ -1,0 +1,7 @@
+import React from 'react';
+
+const types=[{code:'BNS',label:'Jual valas',desc:'Nasabah menyerahkan rupiah dan menerima valas.'},{code:'BNB',label:'Beli valas',desc:'Nasabah menyerahkan valas dan menerima rupiah.'}];
+export function EditionExchange({start,theme}){if(theme==='purity')return <div className="pu-launch">{types.map(({code,label,desc},i)=><button key={code} type="button" aria-label={code+' · '+label+' — Mulai '+code} className={'pu-launch-card pu-launch-'+i} onClick={()=>start(code)}><div><small>{code}</small><strong>{label}</strong><p>{desc}</p><b className="pu-direction17">{code==="BNS"?"IDR → Valas":"Valas → IDR"}</b></div><span className="pu-launch-cta">Mulai {code} <span aria-hidden="true">→</span></span></button>)}</div>;return <div className="au-exchange17"><div className="au-launch">{types.map(({code,label,desc},i)=><button key={code} type="button" aria-label={code+' · '+label+' — Mulai '+code} className={'au-launch-card au-launch-'+i} onClick={()=>start(code)}><div><small>{code}</small><strong>{label}</strong><p>{desc}</p></div><span className="au-launch-cta">Mulai {code}<span aria-hidden="true"> →</span></span></button>)}</div>
+ <aside className="au-preflight17"><h2>Sebelum mulai</h2>
+ <ol>{['Pilih profil nasabah','Siapkan rincian valuta','Alokasikan pembayaran','Periksa dokumen','Konfirmasi draft'].map(step=><li key={step}>{step}</li>)}</ol>
+ <small>Data sintetis · tidak ada transaksi nyata.</small></aside></div>}

@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {seed,run,profiles} from '../src/domain.mjs';
+import {validMonitoringHistory} from '../src/monitor-read9948.mjs';
+import {readBranchHistory77} from '../src/sql-monitor77.mjs';
+import {validReportDetail} from '../src/report-stock-read9928.mjs';
+import {validStoredReport} from '../src/report-integrity9954.mjs';
+import {fingerprintReport15} from '../src/report15.mjs';
+const [,,M]=profiles;const q={from:'2026-01-01',to:'2026-01-01',branch:M.branch,direction:''};
+const row={day:q.from,branch:M.branch,count:'1',bns:'1',bnb:'0',handed_over:'1',submitted_idr:'9007199254740993',bns_submitted_idr:'9007199254740993',bnb_submitted_idr:'0',realized_idr:'9007199254740993'};
+const client=rows=>({query:async(sql,args)=>({rows:args[0]==='org_branches'?[{payload:{tenant:M.tenant,branch:M.branch,name:'Demo'}}]:rows})});
+test('RC136 SQL monitoring accepts exact high amounts and reconciles days and branches',async()=>{const d=await readBranchHistory77(client([row]),M,q);assert.equal(d.summary.realized_idr,row.realized_idr);assert.ok(validMonitoringHistory(d,q));});
+test('RC136 SQL monitoring rejects duplicate and foreign group rows',async()=>{for(const rows of [[row,row],[{...row,branch:'OTHER'}],[{...row,day:'2026-01-02'}]])await assert.rejects(readBranchHistory77(client(rows),M,q),/scope or duplicate/);});
+test('RC136 SQL monitoring rejects inconsistent counts, money and realized above submitted',async()=>{for(const patch of [{count:'1e0'},{bnb:'1'},{handed_over:'2'},{realized_idr:'9007199254740994'},{bnb_submitted_idr:'-1'},{submitted_idr:'09007199254740993'},{bns_submitted_idr:'0'}])await assert.rejects(readBranchHistory77(client([{...row,...patch}]),M,q),/Invalid monitor/);});
+test('RC136 monitor client rejects internally balanced but impossible amounts',async()=>{const d=await readBranchHistory77(client([row]),M,q);for(const r of [d.rows[0],d.branch_rows[0],d.summary])r.realized_idr='9007199254740994';assert.equal(validMonitoringHistory(d,q),false);});
+test('RC136 report preview rejects duplicate columns, unsafe numeric cells and non-scalar cells',()=>{const p=run(seed(),M,'GET','reports/preview/ALL',{}, {view:'ANALYTIC'});assert.ok(validReportDetail(p,{code:'ALL'}));for(const d of [{...p,columns:['A','A'],rows:[]},{...p,columns:[],rows:[]},...([{},null,1.5,Number.MAX_SAFE_INTEGER+1].map(v=>({...p,rows:[p.columns.map(()=>v)]})))])assert.equal(validReportDetail(d,{code:'ALL'}),false);});
+test('RC136 stored report rejects impossible metrics even with matching content hash',()=>{const p=run(seed(),M,'GET','reports/preview/PAYMENT',{}, {view:'ANALYTIC',method:'CASH'});const snap={...p,id:'demo-snapshot',status:'INTERNAL_SNAPSHOT'};assert.ok(validStoredReport(snap));for(const metrics of [{...snap.metrics,realized_idr:String(BigInt(snap.metrics.submitted_idr)+1n)},{...snap.metrics,selected_allocated_idr:String(BigInt(snap.metrics.submitted_idr)+1n)},{...snap.metrics,selected_realized_idr:String(BigInt(snap.metrics.selected_allocated_idr)+1n)}])assert.equal(validStoredReport(fingerprintReport15(snap,metrics)),false);});

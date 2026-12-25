@@ -1,0 +1,394 @@
+[
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [
+      {
+        "width": 285,
+        "height": 42
+      },
+      {
+        "width": 68.453125,
+        "height": 40.796875
+      },
+      {
+        "width": 93.109375,
+        "height": 40.796875
+      }
+    ],
+    "matched": 11,
+    "file": "audit-aura",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [
+      {
+        "width": 652,
+        "height": 42
+      },
+      {
+        "width": 68.453125,
+        "height": 40.796875
+      },
+      {
+        "width": 93.109375,
+        "height": 40.796875
+      }
+    ],
+    "matched": 11,
+    "file": "audit-aura",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [
+      {
+        "width": 457.8125,
+        "height": 42
+      },
+      {
+        "width": 68.453125,
+        "height": 40.796875
+      },
+      {
+        "width": 93.109375,
+        "height": 40.796875
+      }
+    ],
+    "matched": 11,
+    "file": "audit-aura",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [
+      {
+        "width": 660.8125,
+        "height": 42
+      },
+      {
+        "width": 68.453125,
+        "height": 40.796875
+      },
+      {
+        "width": 93.109375,
+        "height": 40.796875
+      }
+    ],
+    "matched": 11,
+    "file": "audit-aura",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [
+      {
+        "width": 287,
+        "height": 40
+      },
+      {
+        "width": 65.28125,
+        "height": 36.796875
+      },
+      {
+        "width": 90.71875,
+        "height": 36.796875
+      }
+    ],
+    "matched": 16,
+    "file": "audit-purity",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [
+      {
+        "width": 480,
+        "height": 40
+      },
+      {
+        "width": 65.28125,
+        "height": 36.796875
+      },
+      {
+        "width": 90.71875,
+        "height": 36.796875
+      }
+    ],
+    "matched": 16,
+    "file": "audit-purity",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [
+      {
+        "width": 514,
+        "height": 40
+      },
+      {
+        "width": 65.28125,
+        "height": 36.796875
+      },
+      {
+        "width": 90.71875,
+        "height": 36.796875
+      }
+    ],
+    "matched": 16,
+    "file": "audit-purity",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [
+      {
+        "width": 828,
+        "height": 40
+      },
+      {
+        "width": 65.28125,
+        "height": 36.796875
+      },
+      {
+        "width": 90.71875,
+        "height": 36.796875
+      }
+    ],
+    "matched": 16,
+    "file": "audit-purity",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 1,
+    "file": "guide-aura",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 1,
+    "file": "guide-aura",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 1,
+    "file": "guide-aura",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 1,
+    "file": "guide-aura",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 4,
+    "file": "guide-purity",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 4,
+    "file": "guide-purity",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 4,
+    "file": "guide-purity",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 4,
+    "file": "guide-purity",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 2,
+    "file": "monitor-aura-empty",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 2,
+    "file": "monitor-aura-empty",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 2,
+    "file": "monitor-aura-empty",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 2,
+    "file": "monitor-aura-empty",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 19,
+    "file": "monitor-aura-rich",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 19,
+    "file": "monitor-aura-rich",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 19,
+    "file": "monitor-aura-rich",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 19,
+    "file": "monitor-aura-rich",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 4,
+    "file": "monitor-purity-empty",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 4,
+    "file": "monitor-purity-empty",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 4,
+    "file": "monitor-purity-empty",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 4,
+    "file": "monitor-purity-empty",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 17,
+    "file": "monitor-purity-rich",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 17,
+    "file": "monitor-purity-rich",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 17,
+    "file": "monitor-purity-rich",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "checks": [],
+    "controls": [],
+    "matched": 17,
+    "file": "monitor-purity-rich",
+    "width": 1366,
+    "pass": true
+  }
+]

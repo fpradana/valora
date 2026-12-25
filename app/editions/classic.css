@@ -1,0 +1,32 @@
+/* 83:2578 — preserve the existing enterprise layout. */
+@media screen {
+ html[data-valora-theme=classic] {
+  --classic-ring:#21654e;
+  & .field :is(input[type=checkbox],input[type=radio]) {accent-color:var(--classic-ring)}
+  & .v2-dialog :is(input,select,textarea):focus-visible,
+  & .v7-table .v17-sort-button:focus-visible {outline:2px solid var(--classic-ring);outline-offset:2px}
+  & .v2-dialog .field [aria-invalid=true] {border-color:#a13939}
+  & .v9-toast {overflow-wrap:anywhere;max-width:min(420px,calc(100vw - 32px))}
+ }
+}
+
+/* V2.0 · Teller 1024 × 768 */
+@media screen and (min-width:1000px) and (max-width:1050px){
+ html[data-valora-theme=classic] .v2-main .v7-dashboard-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ html[data-valora-theme=classic] .v2-main .v7-dashboard.v7-role-teller{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
+ html[data-valora-theme=classic] .v7-role-teller :is(.v7-primary,.v7-secondary,.panel,.table-wrap){min-width:0}
+}
+
+@media screen and (min-width:1000px) and (max-width:1050px){
+ html[data-valora-theme=classic] .v2-shell.v9-collapsed {grid-template-columns:64px minmax(0,1fr)}
+ html[data-valora-theme=classic] .v2-shell .sidebar .v9-collapse {display:flex}
+ html[data-valora-theme=classic] .v2-shell.v9-collapsed .sidebar {width:auto;min-width:0;padding:10px 7px}
+ html[data-valora-theme=classic] .v2-shell.v9-collapsed .sidebar :is(.brand>span:nth-child(2),.brand>div:last-child,.side-label,.scope,.pu-scope17,.v6-menu-search,.account>div,.v9-collapse>span){display:none}
+ html[data-valora-theme=classic] .v2-shell.v9-collapsed .sidebar .brand {padding:0;justify-content:center}
+ html[data-valora-theme=classic] .v2-shell.v9-collapsed .sidebar .nav button {justify-content:center;padding:8px;min-height:42px}
+ html[data-valora-theme=classic] .v2-shell.v9-collapsed .sidebar .nav button>span:not(.pu-nav-tile){display:none}
+ html[data-valora-theme=classic] .v2-shell.v9-collapsed .sidebar .account {flex-wrap:wrap;justify-content:center;padding:4px}
+ html[data-valora-theme=classic] .v2-shell.v9-collapsed .sidebar .v2-side-help>span:not(.pu-help-symbol){display:none}
+ html[data-valora-theme=classic] .v2-shell.v9-collapsed .sidebar .v9-collapse {margin-inline:auto;justify-content:center}
+ html[data-valora-theme=classic] .v2-shell.v9-collapsed .sidebar .pu-shell-brand20 {flex-wrap:wrap;justify-content:center}
+}

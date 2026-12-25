@@ -1,0 +1,1118 @@
+{
+  "scope": "synthetic sample; names only; name match is not semantic or lossless proof",
+  "collections": [
+    {
+      "collection": "transactions",
+      "records": 84,
+      "typed_table": "transactions",
+      "observed_fields": [
+        "branch",
+        "business_date",
+        "created_at",
+        "creator",
+        "customer_id",
+        "customer_label",
+        "direction",
+        "documents",
+        "id",
+        "invoice_no",
+        "invoice_template",
+        "journal",
+        "legs",
+        "lines",
+        "location",
+        "payment",
+        "physical",
+        "purpose",
+        "representation",
+        "representative",
+        "review",
+        "scenario",
+        "shift_id",
+        "source_funds",
+        "tenant",
+        "tkm_active",
+        "tkm_indicators",
+        "total_idr",
+        "updated_at",
+        "version",
+        "workflow"
+      ],
+      "observed_name_matches": [
+        "branch",
+        "business_date",
+        "created_at",
+        "customer_id",
+        "direction",
+        "documents",
+        "id",
+        "invoice_no",
+        "invoice_template",
+        "journal",
+        "location",
+        "payment",
+        "physical",
+        "review",
+        "shift_id",
+        "tenant",
+        "total_idr",
+        "version",
+        "workflow"
+      ],
+      "observed_unmatched": [
+        "creator",
+        "customer_label",
+        "legs",
+        "lines",
+        "purpose",
+        "representation",
+        "representative",
+        "scenario",
+        "source_funds",
+        "tkm_active",
+        "tkm_indicators",
+        "updated_at"
+      ],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "location",
+        "shift_id",
+        "customer_id",
+        "invoice_no",
+        "direction",
+        "version",
+        "total_idr",
+        "workflow",
+        "review",
+        "documents",
+        "physical",
+        "payment",
+        "journal",
+        "business_date",
+        "created_at",
+        "invoice_template",
+        "archive"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "customers",
+      "records": 8,
+      "typed_table": "customers",
+      "observed_fields": [
+        "branch",
+        "cif",
+        "created_at",
+        "id",
+        "identity",
+        "label",
+        "synthetic",
+        "tenant",
+        "type"
+      ],
+      "observed_name_matches": [
+        "branch",
+        "cif",
+        "id",
+        "label",
+        "tenant"
+      ],
+      "observed_unmatched": [
+        "created_at",
+        "identity",
+        "synthetic",
+        "type"
+      ],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "cif",
+        "label",
+        "external_ref"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "rates",
+      "records": 20,
+      "typed_table": "rates",
+      "observed_fields": [
+        "active",
+        "as_of",
+        "branch",
+        "buy",
+        "currency",
+        "face",
+        "grade",
+        "id",
+        "quote_unit",
+        "sell",
+        "tenant",
+        "version"
+      ],
+      "observed_name_matches": [
+        "active",
+        "branch",
+        "buy",
+        "currency",
+        "face",
+        "grade",
+        "id",
+        "sell",
+        "tenant",
+        "version"
+      ],
+      "observed_unmatched": [
+        "as_of",
+        "quote_unit"
+      ],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "currency",
+        "face",
+        "grade",
+        "buy",
+        "sell",
+        "version",
+        "active"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "stock",
+      "records": 30,
+      "typed_table": "stock",
+      "observed_fields": [
+        "branch",
+        "currency",
+        "face",
+        "grade",
+        "id",
+        "location",
+        "minimum",
+        "physical",
+        "rate_id",
+        "reserved",
+        "tenant"
+      ],
+      "observed_name_matches": [
+        "branch",
+        "id",
+        "location",
+        "minimum",
+        "physical",
+        "rate_id",
+        "reserved",
+        "tenant"
+      ],
+      "observed_unmatched": [
+        "currency",
+        "face",
+        "grade"
+      ],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "location",
+        "rate_id",
+        "physical",
+        "reserved",
+        "minimum"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "cash",
+      "records": 6,
+      "typed_table": "cash",
+      "observed_fields": [
+        "amount",
+        "branch",
+        "location",
+        "tenant"
+      ],
+      "observed_name_matches": [
+        "amount",
+        "branch",
+        "location",
+        "tenant"
+      ],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "branch",
+        "location",
+        "amount"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "events",
+      "records": 462,
+      "typed_table": "events",
+      "observed_fields": [
+        "actor",
+        "at",
+        "branch",
+        "data",
+        "id",
+        "kind",
+        "location",
+        "tenant",
+        "transaction_id"
+      ],
+      "observed_name_matches": [
+        "actor",
+        "at",
+        "branch",
+        "data",
+        "id",
+        "kind",
+        "location",
+        "tenant",
+        "transaction_id"
+      ],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "location",
+        "transaction_id",
+        "actor",
+        "kind",
+        "at",
+        "data"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "reconciliations",
+      "records": 0,
+      "typed_table": "reconciliations",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "location",
+        "expected_idr",
+        "actual_idr",
+        "variance_idr",
+        "at"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "shifts",
+      "records": 42,
+      "typed_table": "shifts",
+      "observed_fields": [
+        "branch",
+        "closed_at",
+        "closing_idr",
+        "id",
+        "location",
+        "opened_at",
+        "opening_idr",
+        "operator",
+        "status",
+        "tenant"
+      ],
+      "observed_name_matches": [
+        "branch",
+        "closed_at",
+        "closing_idr",
+        "id",
+        "location",
+        "opened_at",
+        "opening_idr",
+        "operator",
+        "status",
+        "tenant"
+      ],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "location",
+        "operator",
+        "status",
+        "opened_at",
+        "closed_at",
+        "opening_idr",
+        "closing_idr"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "cash_movements",
+      "records": 2,
+      "typed_table": "cash_movements",
+      "observed_fields": [
+        "actor",
+        "after_idr",
+        "amount_idr",
+        "at",
+        "before_idr",
+        "branch",
+        "direction",
+        "evidence",
+        "id",
+        "location",
+        "reason",
+        "tenant"
+      ],
+      "observed_name_matches": [
+        "actor",
+        "after_idr",
+        "amount_idr",
+        "at",
+        "before_idr",
+        "branch",
+        "direction",
+        "evidence",
+        "id",
+        "location",
+        "reason",
+        "tenant"
+      ],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "location",
+        "direction",
+        "amount_idr",
+        "before_idr",
+        "after_idr",
+        "actor",
+        "reason",
+        "evidence",
+        "at"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "stock_transfers",
+      "records": 0,
+      "typed_table": "stock_transfers",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "location",
+        "to_location",
+        "source_stock_id",
+        "target_stock_id",
+        "pieces",
+        "status",
+        "maker",
+        "receiver",
+        "at",
+        "received_at",
+        "reason",
+        "evidence"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "ledger_entries",
+      "records": 86,
+      "typed_table": "ledger_entries",
+      "observed_fields": [
+        "at",
+        "branch",
+        "event_id",
+        "id",
+        "kind",
+        "lines",
+        "location",
+        "policy",
+        "tenant",
+        "transaction_id"
+      ],
+      "observed_name_matches": [
+        "at",
+        "branch",
+        "event_id",
+        "id",
+        "kind",
+        "location",
+        "policy",
+        "tenant",
+        "transaction_id"
+      ],
+      "observed_unmatched": [
+        "lines"
+      ],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "location",
+        "event_id",
+        "transaction_id",
+        "kind",
+        "policy",
+        "at"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "correction_cases",
+      "records": 0,
+      "typed_table": "correction_cases",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "location",
+        "transaction_id",
+        "reason",
+        "evidence",
+        "maker",
+        "reviewer",
+        "status",
+        "at",
+        "review_reason",
+        "transaction_version",
+        "transaction_snapshot",
+        "reviewed_at"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "kyc_profiles",
+      "records": 0,
+      "typed_table": "kyc_profiles",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "customer_id",
+        "version",
+        "verified_at",
+        "reviewer"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "kyc_requests",
+      "records": 0,
+      "typed_table": "kyc_requests",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "customer_id",
+        "version",
+        "status",
+        "maker",
+        "reviewer",
+        "created_at"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "kyc_documents",
+      "records": 0,
+      "typed_table": "kyc_documents",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "customer_id",
+        "version",
+        "status",
+        "maker",
+        "reviewer",
+        "created_at",
+        "type"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "screening_cases",
+      "records": 0,
+      "typed_table": "screening_cases",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "customer_id",
+        "watchlist_id",
+        "version",
+        "status",
+        "maker",
+        "reviewer",
+        "created_at"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "watchlist_entries",
+      "records": 0,
+      "typed_table": "watchlist_entries",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "version",
+        "status",
+        "category",
+        "created_at"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "aml_cases",
+      "records": 0,
+      "typed_table": "aml_cases",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "customer_id",
+        "transaction_id",
+        "version",
+        "type",
+        "status",
+        "maker",
+        "reviewer",
+        "created_at"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "merge_requests",
+      "records": 0,
+      "typed_table": "merge_requests",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "source_id",
+        "target_id",
+        "version",
+        "status",
+        "maker",
+        "reviewer",
+        "created_at"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "import_batches",
+      "records": 0,
+      "typed_table": "import_batches",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "location",
+        "actor",
+        "filename",
+        "status",
+        "version",
+        "at"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "import_groups",
+      "records": 0,
+      "typed_table": "import_groups",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "batch_id",
+        "external_code",
+        "fingerprint",
+        "status",
+        "version",
+        "transaction_id",
+        "error"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "report_snapshots",
+      "records": 0,
+      "typed_table": "report_snapshots",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "actor",
+        "scope",
+        "code",
+        "definition_version",
+        "filter",
+        "columns",
+        "rows",
+        "at",
+        "status"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "org_branches",
+      "records": 4,
+      "typed_table": "branches",
+      "observed_fields": [
+        "active",
+        "branch",
+        "id",
+        "name",
+        "tenant"
+      ],
+      "observed_name_matches": [
+        "active",
+        "branch",
+        "name",
+        "tenant"
+      ],
+      "observed_unmatched": [
+        "id"
+      ],
+      "typed_columns": [
+        "tenant",
+        "branch",
+        "name",
+        "active"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "org_locations",
+      "records": 6,
+      "typed_table": "locations",
+      "observed_fields": [
+        "active",
+        "branch",
+        "id",
+        "location",
+        "name",
+        "tenant"
+      ],
+      "observed_name_matches": [
+        "active",
+        "branch",
+        "location",
+        "name",
+        "tenant"
+      ],
+      "observed_unmatched": [
+        "id"
+      ],
+      "typed_columns": [
+        "tenant",
+        "branch",
+        "location",
+        "name",
+        "active"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "tenant_settings",
+      "records": 0,
+      "typed_table": "tenant_settings",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "version",
+        "company_name",
+        "id_pjk",
+        "goaml_org_id",
+        "lku_code",
+        "official",
+        "company_profile"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "invoice_templates",
+      "records": 1,
+      "typed_table": "invoice_templates",
+      "observed_fields": [
+        "at",
+        "footer",
+        "id",
+        "tenant",
+        "title",
+        "version"
+      ],
+      "observed_name_matches": [
+        "at",
+        "footer",
+        "id",
+        "tenant",
+        "title",
+        "version"
+      ],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "version",
+        "title",
+        "footer",
+        "at"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "document_types",
+      "records": 1,
+      "typed_table": "document_types",
+      "observed_fields": [
+        "active",
+        "at",
+        "code",
+        "id",
+        "label",
+        "tenant",
+        "version"
+      ],
+      "observed_name_matches": [
+        "active",
+        "at",
+        "code",
+        "id",
+        "label",
+        "tenant",
+        "version"
+      ],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "code",
+        "label",
+        "active",
+        "version",
+        "at"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "currency_favorites",
+      "records": 0,
+      "typed_table": "currency_favorites",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "actor",
+        "currency",
+        "active",
+        "version",
+        "at"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "customer_imports",
+      "records": 0,
+      "typed_table": "customer_imports",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "actor",
+        "version",
+        "status",
+        "at",
+        "rows"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "document_payloads",
+      "records": 0,
+      "typed_table": "document_payloads",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "customer_id",
+        "document_id",
+        "sha256",
+        "byte_length",
+        "at"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "legal_profiles",
+      "records": 1,
+      "typed_table": "legal_profiles",
+      "observed_fields": [
+        "application_date",
+        "application_ref",
+        "at",
+        "expiry_date",
+        "id",
+        "kpmiu_date",
+        "kpmiu_ref",
+        "license_letter_date",
+        "license_letter_ref",
+        "national_license_ref",
+        "official",
+        "operation_date",
+        "qr_ref",
+        "tenant",
+        "version"
+      ],
+      "observed_name_matches": [
+        "application_date",
+        "application_ref",
+        "at",
+        "expiry_date",
+        "id",
+        "kpmiu_date",
+        "kpmiu_ref",
+        "license_letter_date",
+        "license_letter_ref",
+        "national_license_ref",
+        "official",
+        "operation_date",
+        "qr_ref",
+        "tenant",
+        "version"
+      ],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "version",
+        "at",
+        "application_ref",
+        "qr_ref",
+        "kpmiu_ref",
+        "license_letter_ref",
+        "national_license_ref",
+        "application_date",
+        "kpmiu_date",
+        "license_letter_date",
+        "operation_date",
+        "expiry_date",
+        "official"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "bank_references",
+      "records": 1,
+      "typed_table": "bank_references",
+      "observed_fields": [
+        "account_ref",
+        "active",
+        "at",
+        "bank",
+        "holder",
+        "id",
+        "official",
+        "tenant",
+        "usage",
+        "version"
+      ],
+      "observed_name_matches": [
+        "account_ref",
+        "active",
+        "at",
+        "bank",
+        "holder",
+        "id",
+        "official",
+        "tenant",
+        "usage",
+        "version"
+      ],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "account_ref",
+        "bank",
+        "holder",
+        "usage",
+        "active",
+        "version",
+        "at",
+        "official"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "opening_stock_batches",
+      "records": 0,
+      "typed_table": "opening_stock_batches",
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "branch",
+        "location",
+        "actor",
+        "at",
+        "rows",
+        "evidence",
+        "status"
+      ],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "commands",
+      "records": 800,
+      "typed_table": null,
+      "observed_fields": [
+        "hash",
+        "resource_id",
+        "result",
+        "scope",
+        "tenant"
+      ],
+      "observed_name_matches": [],
+      "observed_unmatched": [
+        "hash",
+        "resource_id",
+        "result",
+        "scope",
+        "tenant"
+      ],
+      "typed_columns": [],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "accounts",
+      "records": 10,
+      "typed_table": "app_accounts",
+      "observed_fields": [
+        "active",
+        "branch",
+        "hash",
+        "id",
+        "location",
+        "name",
+        "role",
+        "salt",
+        "tenant",
+        "username"
+      ],
+      "observed_name_matches": [
+        "active",
+        "branch",
+        "id",
+        "location",
+        "name",
+        "role",
+        "tenant",
+        "username"
+      ],
+      "observed_unmatched": [
+        "hash",
+        "salt"
+      ],
+      "typed_columns": [
+        "tenant",
+        "id",
+        "username",
+        "name",
+        "role",
+        "branch",
+        "location",
+        "active",
+        "assignment_version"
+      ],
+      "coverage": "SAMPLE_ONLY"
+    },
+    {
+      "collection": "sessions",
+      "records": 0,
+      "typed_table": null,
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [],
+      "coverage": "NO_SAMPLE"
+    },
+    {
+      "collection": "login_limits",
+      "records": 0,
+      "typed_table": null,
+      "observed_fields": [],
+      "observed_name_matches": [],
+      "observed_unmatched": [],
+      "typed_columns": [],
+      "coverage": "NO_SAMPLE"
+    }
+  ],
+  "derived_tables": [
+    "tenants",
+    "fx_lines",
+    "payment_legs",
+    "ledger_lines"
+  ],
+  "typed_table_count": 38
+}

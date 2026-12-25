@@ -1,0 +1,64 @@
+{
+  "totals": {
+    "tests": 1407,
+    "pass": 1407,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "shards": [
+    {
+      "tests": 333,
+      "pass": 333,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 358,
+      "pass": 358,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 363,
+      "pass": 363,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 353,
+      "pass": 353,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "files": 889,
+    "digest": "60a588649e8202487454432e84a3080223d359482398ab924826dea4b80bda24"
+  },
+  "node": "v22.16.0",
+  "syntax": {
+    "files": 744,
+    "passed": 744,
+    "failed": 0
+  },
+  "targeted_final": {
+    "tests": 32,
+    "pass": 32
+  },
+  "postgresql": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "production_build": "NOT_RUN",
+  "windows_runner": "NOT_RUN",
+  "release_accepted": false
+}

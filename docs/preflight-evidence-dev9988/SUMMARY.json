@@ -1,0 +1,56 @@
+{
+  "version": "0.99.88",
+  "mode": "SYNTHETIC_PREFLIGHT_ONLY",
+  "status": "PREFLIGHT_PASS",
+  "results": [
+    {
+      "name": "unit",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "performance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "seed-standard",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "seed-rich",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "rich-integrity",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "dependency-next",
+      "status": "MISSING",
+      "detail": "Presence only; not runtime verification"
+    },
+    {
+      "name": "dependency-typescript",
+      "status": "MISSING",
+      "detail": "Presence only; not runtime verification"
+    },
+    {
+      "name": "dependency-playwright",
+      "status": "MISSING",
+      "detail": "Presence only; not runtime verification"
+    },
+    {
+      "name": "cleanup",
+      "status": "PASS"
+    }
+  ],
+  "production_build": "NOT_RUN_BY_PREFLIGHT",
+  "browser": "NOT_RUN_BY_PREFLIGHT",
+  "postgresql": "NOT_RUN_BY_PREFLIGHT",
+  "formal_uat": "NOT_RUN",
+  "release_accepted": false
+}

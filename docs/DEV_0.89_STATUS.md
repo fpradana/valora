@@ -1,0 +1,7 @@
+# DEV 0.89 — Monitoring calendar presets and branch rankings
+
+Baseline DEV 0.84 HF1: 458/458 Windows verified. Source cumulative from DEV 0.88.
+
+- Reopened manual p205 and p209. Added seven calendar presets plus Custom, explicit WIB reference date, Monday-based weeks, inclusive dates and manual date override. Default remains Custom with empty range. No query/API contract changes. Presets use browser current time converted to WIB; reference date adjustable. This week/month ends at anchor date; previous week is complete. Last 7/30 includes anchor.
+- Added two top-10 charts based only on the existing filtered `branch_rows` response: count and submitted IDR. BigInt comparison and scaled integer ratio keep precision; deterministic ties; empty/zero excluded. Nominal is submitted, not revenue or historical cash flow. Threshold/TKT indicators and daily nominal trend by direction remain open.
+- Added 2 node tests, 278/278 local PASS. JSX syntax 8/8, rich seed 102 transactions / 44 shifts / 97 ledger entries, debit/credit 462798500. Expanded existing DEV71 browser scenario, not executed. No new PostgreSQL scenario (API/SQL unchanged). Expected 278 backend +148 standard browser +7 rich browser +35 PG = 468 checks, not actual. Full build/TS/browser/PG NOT_RUN. No new dependency, migration, financial write, policy or production gate. 188 parity statuses unchanged, 2 rows have new supporting evidence, 211 UAT scenarios NOT_RUN.

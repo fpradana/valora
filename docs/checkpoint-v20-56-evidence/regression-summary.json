@@ -1,0 +1,27 @@
+{
+  "totals": {
+    "tests": 1406,
+    "pass": 1406,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "files": 888,
+    "digest": "fa6b96aca9b49f3fe2525dbcaacf96734847d081faefc5ff5d7ccef3bb20f8e1"
+  },
+  "node": "v22.16.0",
+  "syntax": {
+    "files": 744,
+    "passed": 744,
+    "failed": 0
+  },
+  "tested_from_isolated_copy": true,
+  "postgresql": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "production_build": "NOT_RUN",
+  "windows_runner": "NOT_RUN",
+  "release_accepted": false
+}

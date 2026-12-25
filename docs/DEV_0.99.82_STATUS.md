@@ -1,0 +1,20 @@
+# DEV 0.99.82 — Local Session Binding Policy Rehearsal
+
+Baseline: exact DEV 0.99.81 source archive. Last verified Windows full-stack baseline remains DEV 0.99.73 (999/999). No 0.99.81 Windows evidence received. This is a security rehearsal, not production architecture or release acceptance.
+
+## Implemented
+- New exact configuration `VALORA_SESSION_BINDING_MODE=compatibility|required` (unset defaults to compatibility). Invalid configuration returns HTTP 503 SESSION_POLICY_INVALID, including health, rather than falling back.
+- In required mode, protected routes reject an absent/empty binding before parsing body or accessing either storage path (HTTP 428 SESSION_BINDING_REQUIRED). Method-specific bootstrap exemptions: GET health, GET demo/profiles, POST auth/login, POST demo/login (still subject to persona policy), GET me (still requires authenticated session and validates any supplied proof).
+- Existing authenticated binding verification remains active for supplied proofs, including native SQL reads and mutation snapshots. Incorrect/stale proof returns 409 SESSION_SCOPE_CHANGED; invalid/revoked session with a supplied proof remains subject to existing authentication rules.
+- Health reports effective session_binding_mode. Regular synthetic full-stack QA and preflight explicitly select compatibility; full-stack runner health checks that mode. No production access, remote database access, or authorization expansion. Existing session binding is not MFA, device identity, or protection from a party with a stolen cookie that can bootstrap GET me.
+- Existing 242 browser cases and all previous regression cases retained. New six automated tests cover exact config and method-specific exemptions, auth bootstrap and unchanged production/host guards, no mutation on missing proof, malformed/stale proof with session rotation and valid logout, compatibility, and invalid-config fail-closed. Tests dispatch actual Request objects through API with a disposable JSON store and compare persisted file bytes for rejected requests. They are not network browser or PostgreSQL integration tests.
+
+## Executed evidence
+- Independent preflight: 754/754 local tests PASS, zero fail/cancelled/skipped/todo. Benchmark, standard seed, rich seed, rich integrity, cleanup PASS. Targeted strict policy tests 6/6 PASS. No dependencies available for Next.js, TypeScript or Playwright; no production build, full typecheck, full-stack browser or PostgreSQL rerun. Visual acceptance not performed.
+- Standard automated target: 754 + 242 + 7 + 42 = 1045. Strict mode needs a distinct actual PostgreSQL/browser acceptance run and migration of remaining legacy clients. Formal UAT 0/218; release_accepted=false.
+
+## Local rehearsal (synthetic data only)
+Run `node --test tests/session-policy9982.test.mjs` in a fresh extracted folder. This test creates and removes its own temporary JSON store; do not point at real data. For an isolated local app rehearsal, set `VALORA_SESSION_BINDING_MODE=required` in a fresh disposable sandbox before starting the server. Verify health reports required, bootstrap via login or authenticated GET me, and provide X-Valora-Session-Binding for protected requests. Restart after configuration changes. Do not run with real users/data. Legacy clients and scripts without proof will be rejected by design. Do not log or copy binding proofs into QA evidence. The standard Windows runner deliberately uses compatibility; its result does not certify strict mode.
+
+## Windows retest
+Use fresh DEV 0.99.82 folder; `npm.cmd install`, `npm.cmd pkg get version` (0.99.82), `RUN_PG_ALL_QA.cmd`. Do not reuse earlier evidence. Send the run ZIP, matching PostgreSQL summaries and logs, excluding credentials or .env.local. Existing DEV 0.99.81 remains available as previous candidate. No additional feature development recommended before this evidence. Separate strict browser/PostgreSQL acceptance, visual review, security policy/MFA, real-data governance, regulator definition acceptance and formal UAT remain open.

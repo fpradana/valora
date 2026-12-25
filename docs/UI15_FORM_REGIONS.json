@@ -1,0 +1,62 @@
+[
+  {
+    "file": "compliance.jsx",
+    "counts": {
+      "stack": 1
+    }
+  },
+  {
+    "file": "customer-context.jsx",
+    "counts": {
+      "toolbar": 1
+    }
+  },
+  {
+    "file": "customer-workspace.jsx",
+    "counts": {
+      "toolbar": 1
+    }
+  },
+  {
+    "file": "exchange-wizard.jsx",
+    "counts": {
+      "stack": 1
+    }
+  },
+  {
+    "file": "journal-worklist.jsx",
+    "counts": {
+      "toolbar": 2
+    }
+  },
+  {
+    "file": "mfa-recovery-governance.jsx",
+    "counts": {
+      "stack": 1
+    }
+  },
+  {
+    "file": "mfa-security.jsx",
+    "counts": {
+      "stack": 1
+    }
+  },
+  {
+    "file": "operations18.jsx",
+    "counts": {
+      "toolbar": 2
+    }
+  },
+  {
+    "file": "product10.jsx",
+    "counts": {
+      "toolbar": 1
+    }
+  },
+  {
+    "file": "underlying.jsx",
+    "counts": {
+      "toolbar": 1
+    }
+  }
+]

@@ -1,0 +1,21 @@
+[
+  "README.md",
+  "app/components/operations.jsx",
+  "app/components/product10.jsx",
+  "app/components/product11.jsx",
+  "docs/BACKLOG_DEV_0.95.csv",
+  "docs/CHANGED_FILES_DEV_0.95.json",
+  "docs/DEV_0.95_STATUS.md",
+  "docs/SINTA_FEATURE_PARITY_DEV_0.95.csv",
+  "docs/UAT_MATRIX_DEV_0.95.csv",
+  "docs/jsx-syntax-dev95.txt",
+  "docs/seed-validation-dev95.txt",
+  "docs/test-results-dev95.txt",
+  "package.json",
+  "src/auth.mjs",
+  "src/csv-safety72.mjs",
+  "src/import-security95.mjs",
+  "src/version.mjs",
+  "tests/postgres.integration.mjs",
+  "tests/security95.test.mjs"
+]

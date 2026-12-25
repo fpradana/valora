@@ -1,0 +1,9 @@
+{
+  "baseline": "VALORA_V20_CHATGPT_CHECKPOINT_20.zip",
+  "classic_frozen_count": 37,
+  "classic_frozen_unchanged": true,
+  "targeted_tests": 229,
+  "syntax": 666,
+  "expected_unit_inventory": 1184,
+  "full_suite_run": false
+}

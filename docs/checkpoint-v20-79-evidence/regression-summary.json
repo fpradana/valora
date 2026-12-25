@@ -1,0 +1,41 @@
+{
+  "targeted": {
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "regression": {
+    "tests": 1534,
+    "pass": 1534,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "test_files": 288
+  },
+  "source_syntax": {
+    "js_modules_passed": 646,
+    "js_modules_failed": 0,
+    "jsx_ts_not_checked": 187
+  },
+  "fingerprint": {
+    "algorithm": "sha256",
+    "files": 1005,
+    "digest": "1077311574aedc48d1219454a72af25e94fbbb47e07e63267e48fee5fa6d9751"
+  },
+  "manual_qa": "NOT_RUN",
+  "postgresql": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "production_build": "NOT_RUN",
+  "windows": "NOT_RUN",
+  "security_json": {
+    "tests": 12,
+    "pass": 12,
+    "cleanup": "PASS",
+    "exit_code": 0,
+    "release_accepted": false
+  }
+}

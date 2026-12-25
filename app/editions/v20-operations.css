@@ -1,0 +1,35 @@
+/* V2.0 settlement review, catalog layout and scoped currency register. */
+@media screen {
+ html[data-valora-theme] dialog.v20-settlement-dialog {width:min(1060px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:auto}
+ .v20-settlement-layout {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+ .v20-settlement-fields {min-width:0}
+ .v20-payment-plan,.v20-master-list,.v20-master-detail {min-width:0;border:1px solid var(--v20-edge);border-radius:var(--v20-radius);background:white;padding:20px;color:var(--v20-ink)}
+ .v20-payment-plan h2,.v20-master-register h2 {font-size:18px;margin:0 0 6px}
+ .v20-payment-plan p,.v20-master-register p {font-size:12px;line-height:1.5;color:var(--v20-muted);margin:6px 0 14px}
+ .v20-payment-hero {display:grid;gap:8px;background:var(--v20-soft);border-radius:var(--v20-radius);padding:16px;overflow-wrap:anywhere}
+ .v20-payment-hero strong {font-size:clamp(20px,2.2vw,32px);font-variant-numeric:tabular-nums}
+ .v20-payment-plan dl,.v20-master-detail dl {margin:12px 0;display:grid;gap:0}
+ .v20-payment-plan dl div,.v20-master-detail dl div {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--v20-edge);font-size:12px}
+ .v20-payment-plan dd,.v20-master-detail dd {margin:0;text-align:right;overflow-wrap:anywhere;font-weight:600;min-width:0}
+ html[data-valora-theme=purity] .v20-payment-hero {background:#1f2e45;color:white}
+ html[data-valora-theme=aura] .v20-payment-plan {background:#eae4f2}
+ html[data-valora-theme=aura] .v20-payment-hero {background:#fcfbf9}
+ .v20-report-catalog-mode,.v20-report-full {display:grid;gap:16px;min-width:0;align-items:start}
+ html[data-valora-theme] .v20-report-catalog-mode :is(.pu-report-catalog25,.au-feature-rail25,.pu-feature-body25,.au-feature-body25) {min-width:0}
+ html[data-valora-theme] .v20-report-catalog-mode .v15-report-catalog {display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+ html[data-valora-theme] .v20-report-catalog-mode .v5-report-card {display:flex;align-items:center;gap:10px;min-height:54px;width:100%;text-align:left;padding:10px 12px}
+ .v20-report-category {margin-inline-start:auto;font-size:12px;color:var(--v20-muted);text-align:end;flex-shrink:0}
+ html[data-valora-theme] .v20-report-catalog-mode .v81-report-filter {display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:14px}
+ html[data-valora-theme] .v20-report-catalog-mode .v15-report-actions {display:flex;flex-wrap:wrap;gap:8px}
+ html[data-valora-theme=aura] .v20-report-catalog-mode .au-feature-body25 {background:#eae4f2;border-radius:24px;padding:12px}
+ html[data-valora-theme=aura] .v2-main .au-feature25 .v20-report-full.au-report-split25 {grid-template-columns:minmax(0,1fr)}
+ .v20-master-register {display:grid;gap:16px;margin-bottom:16px;grid-template-columns:minmax(0,1fr)}
+ .v20-master-head,.v20-master-list>button {display:grid;grid-template-columns:minmax(64px,.7fr) minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:center;text-align:start;width:100%;padding:12px;overflow-wrap:anywhere}
+ .v20-master-head {font-size:11px;text-transform:uppercase;background:var(--v20-field-bg);border-radius:6px;color:var(--v20-muted)}
+ .v20-master-list>button {font:inherit;color:inherit;background:var(--v20-field-bg);border:1px solid transparent;border-radius:var(--v20-field-radius);margin-top:6px;cursor:pointer}
+ .v20-master-list>button[aria-pressed=true] {background:var(--v20-soft);border-color:var(--v20-accent)}
+ .v20-master-list>button:focus-visible,.v20-master-reset:focus-visible {outline:2px solid var(--v20-accent);outline-offset:2px}
+ .v20-master-reset {font:inherit;background:var(--v20-soft);border:1px solid var(--v20-edge);border-radius:var(--v20-button-radius);padding:10px 14px;color:inherit;cursor:pointer}
+ @media(min-width:1200px){html[data-valora-theme=purity] .v20-report-catalog-mode,html[data-valora-theme=aura] .v2-main .au-feature25 .v20-report-catalog-mode.au-report-split25 {grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr)}html[data-valora-theme=aura] .v20-master-register {grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr)}}
+ @media(max-width:720px){.v20-settlement-layout {grid-template-columns:minmax(0,1fr)}}
+}

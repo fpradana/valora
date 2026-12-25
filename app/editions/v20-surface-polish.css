@@ -1,0 +1,26 @@
+/* CP30 — common sizing rules, independent edition typography/colors remain intact. */
+@media screen {
+ html[data-valora-theme] .v20-active-panel {min-width:0;max-width:100%;box-sizing:border-box}
+ html[data-valora-theme] .v20-active-panel-head {min-width:0;flex-wrap:wrap;row-gap:10px}
+ html[data-valora-theme] .v20-active-panel-head>* {min-width:0;max-width:100%;box-sizing:border-box}
+ html[data-valora-theme] .v20-active-panel-copy :is(h2,p) {min-width:0;overflow-wrap:anywhere}
+ html[data-valora-theme] .v20-active-panel-head :is(.actions,.v9-journal-actions,.v9942-customer-export) {min-width:0;max-width:100%;flex-wrap:wrap}
+ html[data-valora-theme] .v20-active-panel-head :is(.btn,button) {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ html[data-valora-theme] .v2-main :is(.pu-page-head,.au-page-head,.pu-feature-head25,.au-feature-intro25,.pu-directory-top25,.au-directory-intro25) {min-width:0;max-width:100%;overflow-wrap:anywhere}
+ html[data-valora-theme] .v2-main :is(.pu-page-head,.au-page-head,.pu-feature-head25,.au-feature-intro25,.pu-directory-top25,.au-directory-intro25)>* {min-width:0;max-width:100%}
+ html[data-valora-theme] .v2-main :is(.pu-directory-command25,.au-directory-actions25) :is(.actions,.v9-journal-actions) {flex-wrap:wrap;min-width:0;max-width:100%}
+ html[data-valora-theme] .v2-main :is(.pu-directory-command25,.au-directory-actions25) .btn {white-space:normal;max-width:100%;overflow-wrap:anywhere}
+ /* Keep the focus indicator visible inside scrollable tables and cards. */
+ html[data-valora-theme] .v7-table :is(.v17-sort-button,.v20-directory-view,.v20-card-tools button,.v7-pagination button,.v7-pagination select):focus-visible {outline:2px solid var(--v20-accent);outline-offset:-2px}
+ html[data-valora-theme] .v7-table .table-wrap:focus-visible {outline:2px solid var(--v20-accent);outline-offset:-2px}
+ html[data-valora-theme] .v20-menu-results button>svg {flex:none}
+ html[data-valora-theme] .v20-menu-results button>span {min-width:0;overflow-wrap:anywhere}
+}
+@media screen and (max-width:600px) {
+ html[data-valora-theme] .v20-active-panel-head :is(.actions,.v9-journal-actions,.v9942-customer-export) {width:100%}
+ html[data-valora-theme] .v20-active-panel-head .btn {min-height:44px}
+ html[data-valora-theme] .v2-main :is(.pu-directory-command25,.au-directory-actions25) .btn {min-height:44px}
+ html[data-valora-theme] .v2-main .au-directory-intro25 {grid-template-columns:minmax(0,1fr)!important;align-items:stretch}
+ html[data-valora-theme] .v2-main .pu-page-head {grid-template-columns:minmax(0,1fr)!important}
+ html[data-valora-theme] .v2-main .pu-page-head p {text-align:start;max-width:100%}
+}

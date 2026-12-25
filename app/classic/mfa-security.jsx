@@ -1,0 +1,34 @@
+'use client';
+import React,{useState,useEffect,useRef} from 'react';
+import {Brand,Btn,CheckField,Dialog,Field,Notice,focusFormField} from './ui';
+import {useEditorGuard} from './navigation-guard';
+import {factorError,enrollmentResponse,recoveryResponse,securityStatus} from '../../src/mfa-ui9986.mjs';
+
+// Recovery codes live only in mounted React state; no storage, URL, telemetry or auto-copy.
+export function MfaRecoveryScreen({codes,onDone}){
+ const [saved,Saved]=useState(false);
+ useEffect(()=>{const warn=e=>{e.preventDefault();e.returnValue=''};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)},[]);
+ return <div className="v9-boot v9986-recovery"><Brand/><h1>Simpan kode pemulihan</h1><Notice>MFA aktif. Seluruh sesi lama dicabut. Kode berikut hanya ditampilkan sekali.</Notice><p>Simpan di tempat yang aman. Setiap kode hanya dapat digunakan sekali bersama kata sandi. Jangan bagikan atau sertakan dalam screenshot QA.</p><ol className="v9986-codes">{codes.map((code,i)=><li key={i}><code>{code}</code></li>)}</ol><CheckField label="Saya telah menyimpan kode pemulihan di tempat aman." checked={saved} onChange={e=>Saved(e.target.checked)} required/><Btn disabled={!saved} onClick={onDone}>Lanjut ke halaman masuk</Btn></div>
+}
+export function MfaSecurity({api,guard,onClose,onComplete,user}){
+ const [status,Status]=useState(null),[password,Password]=useState(''),[code,Code]=useState(''),[secret,Secret]=useState(''),[busy,Busy]=useState(false),[error,ErrorText]=useState(''),[errors,Errors]=useState({}),[uncertain,Uncertain]=useState(false);
+ const lock=useRef(false),root=useRef(null),mounted=useRef(false);
+ useEditorGuard(guard,!!(password||code||secret)||uncertain,busy);
+ useEffect(()=>{mounted.current=true;let active=true;api('auth/mfa/status').then(data=>{if(active)Status(securityStatus(data))}).catch(e=>{if(active)ErrorText(e.message)});return()=>{active=false;mounted.current=false}},[api]);
+ const run=async fn=>{if(lock.current||uncertain)return;lock.current=true;Busy(true);ErrorText('');Errors({});try{await fn()}catch(e){if(mounted.current){if(e.code==='OPERATION_OUTCOME_UNKNOWN'||e.status>=500||e.name==='AbortError'||e.code==='TAB_DATA_STALE'){Uncertain(true);ErrorText('Hasil operasi keamanan belum dapat dipastikan. Jangan ulangi otomatis; muat ulang dan periksa status akun.')}else{if(e.code==='MFA_INVALID'){Errors({code:e.message});Code('')}else if(e.code==='AUTH_FAILED'){Errors({password:e.message});Password('')}else ErrorText(e.message);if(e.code==='MFA_ENROLLMENT_INVALID'){Secret('');Code('')}}}}finally{lock.current=false;if(mounted.current)Busy(false)}};
+ const validate=(needPassword,needCode)=>{const errs={};if(needPassword&&!password)errs.password='Kata sandi wajib diisi.';if(needCode&&factorError('totp',code))errs.code=factorError('totp',code);Errors(errs);const first=Object.keys(errs)[0];if(first){focusFormField(root.current,first);return false}return true};
+ const start=()=>{if(!validate(true,false))return;return run(async()=>{const result=await api('auth/mfa/start','POST',{password});Password('');try{Secret(enrollmentResponse(result))}catch(e){Uncertain(true);throw e}})};
+ const confirm=()=>{if(!validate(false,true))return;return run(async()=>{const data=await api('auth/mfa/confirm','POST',{code});let codes;try{codes=recoveryResponse(data)}catch(e){onComplete(null,e.message);return}onComplete(codes,'')})};
+ const disable=()=>{if(!validate(true,true))return;if(!window.confirm('Nonaktifkan MFA dan cabut semua sesi akun ini?'))return;return run(async()=>{const result=await api('auth/mfa/disable','POST',{password,code});onComplete(null,result?.ok===true?'MFA dinonaktifkan. Masuk kembali.':'Hasil penonaktifan belum dapat dipastikan. Masuk kembali dan periksa status akun.')})};
+ const regenerate=()=>{if(!validate(true,true))return;if(!window.confirm('Buat ulang seluruh kode pemulihan dan cabut semua sesi akun ini? Kode lama tidak akan berlaku.'))return;return run(async()=>{const data=await api('auth/mfa/regenerate','POST',{password,code});let codes;try{codes=recoveryResponse(data)}catch(e){onComplete(null,e.message);return}onComplete(codes,'')})};
+ const close=()=>{if(lock.current)return;if(uncertain){if(window.confirm('Muat ulang untuk memeriksa status keamanan akun?'))window.location.reload();return}if(secret)return run(async()=>{await api('auth/mfa/cancel','POST',{});onClose()});if((password||code)&&!window.confirm('Buang perubahan keamanan yang belum dikirim?'))return;onClose()};
+ return <Dialog title="Keamanan akun" onClose={close} closeDisabled={busy}><div className="stack" ref={root}><p className="muted">{user.id} · MFA untuk simulasi lokal</p>{error&&<Notice type="error">{error}</Notice>}
+ {!status&&!error&&<p role="status">Memuat status keamanan…</p>}
+ {status&&<><strong>{status.enabled?'Verifikasi dua langkah aktif':'Verifikasi dua langkah belum aktif'}</strong>{!status.configured&&<Notice type="warn">Kunci MFA server belum dikonfigurasi atau tidak valid. Hubungi pengelola lingkungan pengujian.</Notice>}
+ {status.configured&&!uncertain&&<form noValidate className="stack" onSubmit={e=>{e.preventDefault();if(busy)return;status.enabled?disable():secret?confirm():start()}}><p className="v993-required-note">* Wajib diisi.</p>
+ {secret?<><p>Tambahkan akun secara manual di aplikasi autentikator: jenis TOTP, SHA-1, 6 digit, periode 30 detik.</p><div className="v9986-secret"><small>Kunci pengaturan (rahasia)</small><code>{secret}</code></div><Notice type="warn">Berlaku maksimal 5 menit. Jangan bagikan kunci atau ambil screenshot.</Notice></>:<Field label="Kata sandi saat ini" fieldKey="password" error={errors.password} type="password" autoComplete="current-password" value={password} onChange={e=>{Password(e.target.value);Errors(x=>({...x,password:undefined}))}} disabled={busy} required/>}
+ {(status.enabled||secret)&&<Field label="Kode autentikator" fieldKey="code" error={errors.code} type="password" value={code} onChange={e=>{Code(e.target.value);Errors(x=>({...x,code:undefined}))}} inputMode="numeric" autoComplete="one-time-code" maxLength={6} disabled={busy} required/>}
+ {status.enabled&&<p className="muted">Penonaktifan atau regenerasi kode membutuhkan kode autentikator baru. Seluruh sesi akun akan dicabut.</p>}
+ <div className="actions"><Btn secondary disabled={busy} onClick={close}>{secret?'Batalkan pendaftaran':'Batal'}</Btn><>{status.enabled&&<Btn secondary disabled={busy} onClick={regenerate}>Buat ulang kode pemulihan</Btn>}</><Btn type="submit" disabled={busy}>{busy?'Memproses…':status.enabled?'Nonaktifkan MFA':secret?'Aktifkan MFA':'Mulai pendaftaran'}</Btn></div></form>}</>}
+ {(!status||!status.configured||uncertain)&&<Btn secondary disabled={busy} onClick={close}>{uncertain?'Muat ulang untuk memeriksa':'Tutup'}</Btn>}</div></Dialog>
+}

@@ -1,0 +1,207 @@
+{
+  "checkpoint": 54,
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "files": 884,
+    "digest": "db3164f4ea3da26a75e46e461d2a7ac5e8f05bac72fd33b4e07fa5473ae91fb0"
+  },
+  "run_id": "6fec238af61c46f68e8bb5ea55463a80",
+  "stages": {
+    "dependencies": "PASS",
+    "preflight": "PASS",
+    "json": "FAIL",
+    "postgresql": "NOT_RUN",
+    "evidence": "PASS"
+  },
+  "unit": {
+    "passed": 1401,
+    "total": 1401
+  },
+  "browser": {
+    "standard": {
+      "counts": {
+        "PASS": 260,
+        "FAIL": 1
+      },
+      "errors": []
+    },
+    "rich": {
+      "counts": {
+        "PASS": 7
+      },
+      "errors": []
+    },
+    "rbac": {
+      "counts": {
+        "PASS": 10
+      },
+      "errors": []
+    }
+  },
+  "failed_cases": [
+    {
+      "name": "DEV09 synthetic document catalogue admin UI â€” DEV31 delayed refresh and duplicate submit",
+      "status": "FAIL",
+      "error": "Refresh must block navigation",
+      "diagnostics": {
+        "pathname": "/workspace/settings/documents",
+        "historyIndex": 20,
+        "browserEntryIndex": 20,
+        "browserEntryKey": "d3c829c2-7c2c-4743-afba-ed03f511e9f9",
+        "browserEntries": [
+          {
+            "key": "9fbff2b9-a894-44ed-a1d8-6e976b0c87a0",
+            "index": 0,
+            "path": "/workspace/dashboard",
+            "sameDocument": true
+          },
+          {
+            "key": "65a1fc6f-929f-4231-83bc-55cf8226859e",
+            "index": 1,
+            "path": "/workspace/journal",
+            "sameDocument": true
+          },
+          {
+            "key": "2dd90569-ab31-47e2-b4b5-89ff2f75ba36",
+            "index": 2,
+            "path": "/workspace/rates",
+            "sameDocument": true
+          },
+          {
+            "key": "b8745532-cf53-47a3-853b-07e5001dbc75",
+            "index": 3,
+            "path": "/workspace/stock",
+            "sameDocument": true
+          },
+          {
+            "key": "12d73f1b-66a2-4f66-bf02-75d82e79c122",
+            "index": 4,
+            "path": "/workspace/cash",
+            "sameDocument": true
+          },
+          {
+            "key": "b6fa571a-c984-4896-a4a5-775cd35af20e",
+            "index": 5,
+            "path": "/workspace/accounting",
+            "sameDocument": true
+          },
+          {
+            "key": "0c5eebd1-1e05-409e-b9d7-37821049a834",
+            "index": 6,
+            "path": "/workspace/customers",
+            "sameDocument": true
+          },
+          {
+            "key": "caad3ddf-4030-41b7-95a4-96247cb56eb0",
+            "index": 7,
+            "path": "/workspace/reports",
+            "sameDocument": true
+          },
+          {
+            "key": "62550b2c-d584-4e9c-b69f-40a347f17a37",
+            "index": 8,
+            "path": "/workspace/audit",
+            "sameDocument": true
+          },
+          {
+            "key": "0139f83d-f343-4897-985a-dd2603a81ac3",
+            "index": 9,
+            "path": "/workspace/monitoring",
+            "sameDocument": true
+          },
+          {
+            "key": "6e9fb9fa-7377-4c08-ab9f-84fc5646b616",
+            "index": 10,
+            "path": "/workspace/settings",
+            "sameDocument": true
+          },
+          {
+            "key": "9614b16d-260f-493e-9cd1-7597bc8d4d27",
+            "index": 11,
+            "path": "/workspace/audit",
+            "sameDocument": true
+          },
+          {
+            "key": "6017a0ad-08bd-4857-960f-88cb75c4c43d",
+            "index": 12,
+            "path": "/workspace/audit",
+            "sameDocument": true
+          },
+          {
+            "key": "194c2178-ac0a-476c-975b-30cde0c8be1c",
+            "index": 13,
+            "path": "/workspace/audit",
+            "sameDocument": true
+          },
+          {
+            "key": "d828d881-9341-4cdf-b005-59cf3658f6f1",
+            "index": 14,
+            "path": "/workspace/settings",
+            "sameDocument": true
+          },
+          {
+            "key": "1e46edba-7c83-4874-ace1-c1e8e508c261",
+            "index": 15,
+            "path": "/workspace/settings/org",
+            "sameDocument": true
+          },
+          {
+            "key": "e732bc01-2b30-4542-81fc-5bca890e0986",
+            "index": 16,
+            "path": "/workspace/settings/branches/create",
+            "sameDocument": true
+          },
+          {
+            "key": "debc1704-c6d6-400b-93e7-51b532c290b5",
+            "index": 17,
+            "path": "/workspace/settings/org",
+            "sameDocument": true
+          },
+          {
+            "key": "77c6ec60-1dba-4a80-8f47-85d7422dd8f7",
+            "index": 18,
+            "path": "/workspace/settings/locations/create",
+            "sameDocument": true
+          },
+          {
+            "key": "a1937828-e73b-4d59-901a-081ddcddbc99",
+            "index": 19,
+            "path": "/workspace/settings/org",
+            "sameDocument": true
+          },
+          {
+            "key": "d3c829c2-7c2c-4743-afba-ed03f511e9f9",
+            "index": 20,
+            "path": "/workspace/settings/documents",
+            "sameDocument": true
+          }
+        ],
+        "historyLength": 22,
+        "headings": [
+          "Pengaturan"
+        ],
+        "breadcrumb": "Jenis dokumen",
+        "mainBusy": "true",
+        "boot": false,
+        "shell": true,
+        "activeNavigation": "Pengaturan",
+        "disabledNavigation": [
+          "Ringkasan",
+          "Jurnal transaksi",
+          "Kurs & harga",
+          "Inventaris",
+          "Kas & shift",
+          "Akuntansi",
+          "Nasabah",
+          "Laporan & analitik",
+          "Jejak audit",
+          "Monitoring cabang",
+          "Pengaturan"
+        ],
+        "activeFieldKey": null,
+        "visibleErrors": []
+      },
+      "screenshot": "screenshots/FAIL_DEV09_synthetic_document_catalogue_admin_UI___DEV31_delayed_refresh_and_duplicate_submit.png"
+    }
+  ]
+}

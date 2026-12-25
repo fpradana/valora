@@ -1,0 +1,1306 @@
+[
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 268.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 269,
+        "errorLink": true
+      },
+      {
+        "width": 268.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 269,
+        "errorLink": true
+      },
+      {
+        "width": 268.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 269,
+        "errorLink": true
+      },
+      {
+        "width": 268.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 269,
+        "errorLink": true
+      },
+      {
+        "width": 268.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 269,
+        "errorLink": true
+      },
+      {
+        "width": 268.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 269,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-aura-wide",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 305.453125,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 305,
+        "errorLink": true
+      },
+      {
+        "width": 305.453125,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 305,
+        "errorLink": true
+      },
+      {
+        "width": 305.453125,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 305,
+        "errorLink": true
+      },
+      {
+        "width": 305.453125,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 305,
+        "errorLink": true
+      },
+      {
+        "width": 305.453125,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 305,
+        "errorLink": true
+      },
+      {
+        "width": 305.453125,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 305,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-aura-wide",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      },
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      },
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      },
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      },
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      },
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-aura-wide",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      },
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      },
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      },
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      },
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      },
+      {
+        "width": 334.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 335,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-aura-wide",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 259,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 259,
+        "errorLink": true
+      },
+      {
+        "width": 259,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 259,
+        "errorLink": true
+      },
+      {
+        "width": 259,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 259,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-aura",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 526,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 526,
+        "errorLink": true
+      },
+      {
+        "width": 526,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 526,
+        "errorLink": true
+      },
+      {
+        "width": 526,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 526,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-aura",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 526,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 526,
+        "errorLink": true
+      },
+      {
+        "width": 526,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 526,
+        "errorLink": true
+      },
+      {
+        "width": 526,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 526,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-aura",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 526,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 526,
+        "errorLink": true
+      },
+      {
+        "width": 526,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 526,
+        "errorLink": true
+      },
+      {
+        "width": 526,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 526,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-aura",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 304.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 305,
+        "errorLink": true
+      },
+      {
+        "width": 304.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 305,
+        "errorLink": true
+      },
+      {
+        "width": 304.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 305,
+        "errorLink": true
+      },
+      {
+        "width": 304.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 305,
+        "errorLink": true
+      },
+      {
+        "width": 304.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 305,
+        "errorLink": true
+      },
+      {
+        "width": 304.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 305,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-purity-wide",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 329.453125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 329,
+        "errorLink": true
+      },
+      {
+        "width": 329.453125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 329,
+        "errorLink": true
+      },
+      {
+        "width": 329.453125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 329,
+        "errorLink": true
+      },
+      {
+        "width": 329.453125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 329,
+        "errorLink": true
+      },
+      {
+        "width": 329.453125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 329,
+        "errorLink": true
+      },
+      {
+        "width": 329.453125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 329,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-purity-wide",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      },
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      },
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      },
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      },
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      },
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-purity-wide",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      },
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      },
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      },
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      },
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      },
+      {
+        "width": 358.5,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 359,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-purity-wide",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 295,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 295,
+        "errorLink": true
+      },
+      {
+        "width": 295,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 295,
+        "errorLink": true
+      },
+      {
+        "width": 295,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 295,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-purity",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 572,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 572,
+        "errorLink": true
+      },
+      {
+        "width": 572,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 572,
+        "errorLink": true
+      },
+      {
+        "width": 572,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 572,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-purity",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 572,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 572,
+        "errorLink": true
+      },
+      {
+        "width": 572,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 572,
+        "errorLink": true
+      },
+      {
+        "width": 572,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 572,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-purity",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 572,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 572,
+        "errorLink": true
+      },
+      {
+        "width": 572,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 572,
+        "errorLink": true
+      },
+      {
+        "width": 572,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 572,
+        "errorLink": true
+      }
+    ],
+    "matched": 1,
+    "dialogOverflow": false,
+    "file": "dialog-purity",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 287,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 287,
+        "errorLink": true
+      },
+      {
+        "width": 287,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 287,
+        "errorLink": true
+      },
+      {
+        "width": 287,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 287,
+        "errorLink": true
+      },
+      {
+        "width": 287,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 287,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-aura-error",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 644,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 644,
+        "errorLink": true
+      },
+      {
+        "width": 392.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 393,
+        "errorLink": true
+      },
+      {
+        "width": 392.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 393,
+        "errorLink": true
+      },
+      {
+        "width": 235.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 236,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-aura-error",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 678,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 678,
+        "errorLink": true
+      },
+      {
+        "width": 413.75,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 414,
+        "errorLink": true
+      },
+      {
+        "width": 413.75,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 414,
+        "errorLink": true
+      },
+      {
+        "width": 248.25,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 248,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-aura-error",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 968,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 968,
+        "errorLink": true
+      },
+      {
+        "width": 595,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 595,
+        "errorLink": true
+      },
+      {
+        "width": 595,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 595,
+        "errorLink": true
+      },
+      {
+        "width": 357,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 357,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-aura-error",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 287,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 287,
+        "errorLink": true
+      },
+      {
+        "width": 287,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 287,
+        "errorLink": true
+      },
+      {
+        "width": 287,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 287,
+        "errorLink": true
+      },
+      {
+        "width": 287,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 287,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-aura",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 644,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 644,
+        "errorLink": true
+      },
+      {
+        "width": 392.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 393,
+        "errorLink": true
+      },
+      {
+        "width": 392.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 393,
+        "errorLink": true
+      },
+      {
+        "width": 235.5,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 236,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-aura",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 678,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 678,
+        "errorLink": true
+      },
+      {
+        "width": 413.75,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 414,
+        "errorLink": true
+      },
+      {
+        "width": 413.75,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 414,
+        "errorLink": true
+      },
+      {
+        "width": 248.25,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 248,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-aura",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 968,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 968,
+        "errorLink": true
+      },
+      {
+        "width": 595,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 595,
+        "errorLink": true
+      },
+      {
+        "width": 595,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 595,
+        "errorLink": true
+      },
+      {
+        "width": 357,
+        "height": 42,
+        "labelGap": 8,
+        "fieldWidth": 357,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-aura",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 295,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 295,
+        "errorLink": true
+      },
+      {
+        "width": 295,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 295,
+        "errorLink": true
+      },
+      {
+        "width": 295,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 295,
+        "errorLink": true
+      },
+      {
+        "width": 295,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 295,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-purity-error",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 430.65625,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 431,
+        "errorLink": true
+      },
+      {
+        "width": 215.328125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 215,
+        "errorLink": true
+      },
+      {
+        "width": 430.65625,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 431,
+        "errorLink": true
+      },
+      {
+        "width": 215.328125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 215,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-purity-error",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 453.328125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 453,
+        "errorLink": true
+      },
+      {
+        "width": 226.671875,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 227,
+        "errorLink": true
+      },
+      {
+        "width": 453.328125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 453,
+        "errorLink": true
+      },
+      {
+        "width": 226.671875,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 227,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-purity-error",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 662.65625,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 663,
+        "errorLink": true
+      },
+      {
+        "width": 331.34375,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 331,
+        "errorLink": true
+      },
+      {
+        "width": 662.65625,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 663,
+        "errorLink": true
+      },
+      {
+        "width": 331.34375,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 331,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-purity-error",
+    "width": 1366,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 295,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 295,
+        "errorLink": true
+      },
+      {
+        "width": 295,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 295,
+        "errorLink": true
+      },
+      {
+        "width": 295,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 295,
+        "errorLink": true
+      },
+      {
+        "width": 295,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 295,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-purity",
+    "width": 375,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 430.65625,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 431,
+        "errorLink": true
+      },
+      {
+        "width": 215.328125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 215,
+        "errorLink": true
+      },
+      {
+        "width": 430.65625,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 431,
+        "errorLink": true
+      },
+      {
+        "width": 215.328125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 215,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-purity",
+    "width": 768,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 453.328125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 453,
+        "errorLink": true
+      },
+      {
+        "width": 226.671875,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 227,
+        "errorLink": true
+      },
+      {
+        "width": 453.328125,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 453,
+        "errorLink": true
+      },
+      {
+        "width": 226.671875,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 227,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-purity",
+    "width": 1024,
+    "pass": true
+  },
+  {
+    "overflow": false,
+    "clips": [],
+    "controls": [
+      {
+        "width": 662.65625,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 663,
+        "errorLink": true
+      },
+      {
+        "width": 331.34375,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 331,
+        "errorLink": true
+      },
+      {
+        "width": 662.65625,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 663,
+        "errorLink": true
+      },
+      {
+        "width": 331.34375,
+        "height": 40,
+        "labelGap": 6,
+        "fieldWidth": 331,
+        "errorLink": true
+      }
+    ],
+    "matched": 3,
+    "dialogOverflow": false,
+    "file": "editor-purity",
+    "width": 1366,
+    "pass": true
+  }
+]

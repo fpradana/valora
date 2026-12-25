@@ -1,0 +1,153 @@
+/* UI 1.0 candidate — visual refinement only. Screen styles, no route/workflow changes.
+ * Shared tokens and domain-specific exceptions. Preserve print and semantic state. */
+@media screen {
+ :root { --ui-ink:#20332c; --ui-sub:#52655c; --ui-line:#dbe3df; --ui-soft:#f5f7f6; --ui-active:#e7f0ea; --ui-green:#22664b; --ui-card-radius:10px; --ui-control-radius:7px; --ui-section:24px; --ui-inner:16px; --ui-tiny:6px; }
+ .v2-shell { --ink:var(--ui-ink); --sub:var(--ui-sub); --line:var(--ui-line); --canvas:#f3f6f4; --v12-border:var(--ui-line); }
+ .v2-shell .topbar { background:#fff; border-bottom-color:var(--ui-line); }
+ .v2-shell .top-right { gap:8px 12px; }
+ .v2-shell .sidebar .nav button { border-radius:6px; line-height:1.4; }
+ .v2-shell .sidebar .nav button.active { box-shadow:inset 3px 0 #7ab594; }
+ .v2-shell .sidebar .scope { border:1px solid #416254; border-radius:8px; }
+ .v2-shell .sidebar .account { border:1px solid #416254; border-radius:8px; }
+ .v2-main :is(.heading h1,.v2-panel-head h2), .v2-dialog .v86-dialog-head h2 { font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; letter-spacing:-.025em; font-weight:680; }
+ .v2-main .heading h1 { font-size:clamp(24px,2.1vw,30px); line-height:1.22; }
+ .v2-main .heading p { font-size:13px; line-height:1.6; margin-top:6px; }
+ .v2-main .panel-head h2,.v2-dialog .panel-head h2 { font-size:16px; line-height:1.35; }
+ .v2-main .panel-head p { font-size:12px; line-height:1.55; }
+ .v2-main .panel { border-color:var(--ui-line); border-radius:var(--ui-card-radius); }
+ .v2-main .panel>.panel { box-shadow:none; }
+ .v2-main .panel>.panel-head { align-items:flex-start; }
+ .v2-main .panel-head>div:first-child { min-width:0; }
+ .v2-main .panel-head>.actions { align-self:center; }
+ .v2-main .panel > :is(.toolbar,.notice,.v7-table,.formgrid,.v4-profile-grid) + :is(.toolbar,.notice,.v7-table,.formgrid,.v4-profile-grid) { margin-top:var(--ui-inner); }
+ .v2-main .panel>:is(.toolbar,.v7-table,.formgrid,.notice):last-child { margin-bottom:0; }
+ .v2-main .grid4:not([class*="band"]),.v2-main .grid3:not([class*="band"]){ column-gap:12px; row-gap:12px; }
+ .v2-main .metric:not(.hero) { border-color:var(--ui-line); border-radius:var(--ui-card-radius); }
+ .v2-main .metric .label { letter-spacing:0; line-height:1.45; }
+ .v2-main .metric strong { font-variant-numeric:tabular-nums; line-height:1.3; }
+ .v2-main .metric small { line-height:1.45; }
+ .v2-main .metric .v11-metric-head { gap:8px; }
+ :is(.v2-main,.v2-dialog,.v2-login) .btn { border-radius:var(--ui-control-radius); gap:8px; line-height:1.4; text-wrap:pretty; }
+ :is(.v2-main,.v2-dialog,.v2-login) .btn:not(.small) { padding-inline:14px; }
+ :is(.v2-main,.v2-dialog) .btn.secondary:hover:not(:disabled) { background:#edf3ef; }
+ :is(.v2-main,.v2-dialog) .icon-btn { border-radius:var(--ui-control-radius); }
+ :is(.v2-main,.v2-dialog,.v2-login) .field>span:not(.v993-sr-only) { font-weight:600; font-size:13px; line-height:1.45; }
+ :is(.v2-main,.v2-dialog,.v2-login) .field small { line-height:1.5; }
+ :is(.v2-main,.v2-dialog,.v2-login) :is(input,textarea)::placeholder { color:#677b70; opacity:1; }
+ :is(.v2-main,.v2-dialog,.v2-login) .v993-required-note { line-height:1.5; }
+ :is(.v2-main,.v2-dialog) .v993-validation-summary { border-radius:8px; }
+ :is(.v2-main,.v2-dialog) .v993-validation-summary li+li { margin-top:4px; }
+ :is(.v2-main,.v2-dialog) .notice { border-radius:8px; line-height:1.55; }
+ :is(.v2-main,.v2-dialog) .notice svg { margin-top:2px; }
+ :is(.v2-main,.v2-dialog) .badge { border-radius:5px; line-height:1.4; padding:4px 7px; gap:5px; }
+ :is(.v2-main,.v2-dialog) .table-wrap { border-radius:7px; }
+ :is(.v2-main,.v2-dialog) .table-wrap th { font-size:12px; letter-spacing:0; line-height:1.4; }
+ :is(.v2-main,.v2-dialog) .table-wrap td { font-size:13px; vertical-align:middle; }
+ :is(.v2-main,.v2-dialog) .table-wrap td .text-link { text-underline-offset:3px; }
+ :is(.v2-main,.v2-dialog) .table-wrap td :is(.actions,.v8-row-actions) { margin-block:0; gap:8px; }
+ :is(.v2-main,.v2-dialog) .v7-pagination { border-radius:0 0 7px 7px; }
+ :is(.v2-main,.v2-dialog) .empty { column-gap:10px; row-gap:4px; padding:16px 18px; }
+ :is(.v2-main,.v2-dialog) .empty p { line-height:1.55; }
+ :is(.v2-main,.v2-dialog) .kv { gap:12px; line-height:1.5; }
+ :is(.v2-main,.v2-dialog) .kv strong { font-weight:620; }
+ .v2-main .v2-dashboard-grid { gap:20px; }
+ .v2-main :is(.v9941-journal,.v9941-transaction-detail,.v9942-customer-directory,.v9942-customer-detail,.v9942-kyc-profile,.v9943-operational,.v9944-admin,.v9945-compliance,.v9946-reports,.v9978-monitor) { row-gap:20px; }
+ .v2-main :is(.v9941-journal,.v9942-customer-directory,.v9943-operational,.v9944-admin,.v9945-compliance,.v9946-reports) .panel-head { column-gap:16px; }
+ .v2-main :is(.v9941-journal,.v9942-customer-directory,.v9943-operational,.v9944-admin,.v9945-compliance,.v9946-reports,.v9978-monitor) .toolbar { row-gap:12px; column-gap:16px; }
+ .v2-main :is(.v9941-journal,.v9942-customer-directory,.v9943-operational,.v9944-admin,.v9945-compliance) .table-wrap td { line-height:1.5; }
+ /* Role dashboard and financial metrics: preserve band layouts and values. */
+ .v2-main :is(.v9975-metric-band,.v9976-customer-band,.v9977-operational-band,.v9978-report-band,.v9978-monitor-band,.v9979-governance-band) { border-color:var(--ui-line); }
+ .v2-main .v7-dashboard .panel-head { margin-bottom:16px; }
+ .v2-main .v9942-customer-directory .grid4.v9976-customer-band { margin-bottom:0; }
+ .v2-main .v9943-operational .grid4.v9977-operational-band { margin-bottom:0; }
+ .v2-main .v7-dashboard .v7-queue-item { gap:12px; border-radius:7px; }
+ .v2-main .v7-dashboard .exchange-card h2,.v2-main .exchange-card h2 { font-family:system-ui,sans-serif; font-weight:670; font-size:20px; line-height:1.3; }
+ .v2-main .exchange-card { border-color:var(--ui-line); border-radius:10px; }
+ .v2-main .v10-chart-head { gap:12px; }
+ .v2-main .chart { gap:16px; }
+ .v2-main .track { border-radius:3px; background:#e9efeb; }
+ .v2-main .track i { border-radius:3px; }
+ .v2-main .v78-trend-scroll { border-color:var(--ui-line); }
+ .v2-main .v78-trend-day { gap:6px; }
+ /* Journal and transaction detail. */
+ .v2-main .v9941-journal .v9941-export-actions { gap:8px; }
+ .v2-main .v9941-transaction-detail .v2-dashboard-grid,.v2-main .v9941-transaction-detail .v2-dashboard-grid>.stack { gap:20px; }
+ .v2-main .v9941-detail-total { padding:16px; border-radius:8px; }
+ /* Wizard, customer selection, KYC profile and document editor. */
+ .v2-main .v9940-wizard .v86-wizard-layout .v2-editor-row { border-radius:8px; }
+ .v2-main .v9940-wizard .v9940-picker-results { margin-top:12px; }
+ .v2-main .v9940-wizard .v9940-transaction-total { border-radius:8px; padding:16px; }
+ .v2-main .v9940-wizard .v2-wizard-actions { gap:8px; }
+ .v2-main .v9942-customer-detail .v4-profile-grid,.v2-main .v9942-kyc-profile .v4-summary { column-gap:24px; }
+ .v2-main .v9976-profile-sections { gap:16px; }
+ .v2-main .v9976-profile-section { border-radius:8px; }
+ .v2-main .v9942-advanced-fields:not([hidden]) { gap:16px; }
+ .v2-main .v9942-customer-return { gap:12px; }
+ .v2-main .v9942-kyc-profile .v10-doc { padding-top:16px; }
+ /* Cash, inventory, rates, ledger and imports. */
+ .v2-main .v9943-operational .v9943-cash-actions,.v2-main .v9943-operational .v9977-bulk-actions { gap:8px; }
+ .v2-main .v9977-chain-summary { gap:12px; }
+ .v2-main .v9977-batch-status { padding:12px 16px; border-radius:8px; }
+ .v2-main .v9943-count-entry { border-radius:7px; }
+ .v2-main .v11-upload-actions { gap:12px; }
+ /* Navigation tabs retain active/disabled states and original order. */
+ .v2-main :is(.v5-tabs,.v9-customer-tabs,.v50-cash-tabs,.v25-admin-tabs,.v9945-compliance-tabs,.v21-workspace-tabs) { row-gap:8px; column-gap:8px; }
+ .v2-main :is(.v5-tabs,.v9-customer-tabs,.v50-cash-tabs,.v25-admin-tabs,.v9945-compliance-tabs,.v21-workspace-tabs) button { line-height:1.35; font-weight:600; }
+ /* Reporting and administration. */
+ .v2-main .v9946-current-report { margin-top:6px; }
+ .v2-main .v15-report-catalog { gap:10px; }
+ .v2-main .v15-report-catalog .v5-report-card { border-radius:8px; }
+ .v2-main .v9978-applied { gap:12px; }
+ .v2-main .v118-report-detail { margin-top:24px; }
+ .v2-main .v9979-filter-section { gap:12px; }
+ .v2-main .v9979-filter-context { margin:4px 0 12px; line-height:1.55; }
+ .v2-main .v9944-config-values { gap:12px; }
+ .v2-main .v119-tkm-group { padding:16px; gap:12px; }
+ .v2-main .v119-tkm-group legend { padding-inline:8px; }
+ .v2-main .beta-lku-input { gap:6px; }
+ .v2-main .beta-lku-totals { gap:6px; }
+ /* Rate board, audit, invoice screen and help. Do not affect PDF/print. */
+ .v2-main .v9960-rate-workspace .v9960-rate-filter { gap:12px 16px; }
+ .v2-main .v9960-rate-workspace .v9960-rate-status { gap:12px 16px; margin-block:16px; }
+ .v2-main .v9960-rate-workspace .v9960-rate-status + p[role=status] { margin-bottom:12px; }
+ .v2-main .v6-rate-board { background:#173b2e; border:1px solid #315b48; border-radius:10px; padding:16px; margin:16px 0; }
+ .v2-main .v6-rate-board .v6-rates-grid { gap:8px; margin:12px 0; }
+ .v2-main .v6-rate-tile { border-radius:6px; padding:12px; }
+ .v2-main .v25-audit-toolbar { gap:12px; }
+ .v2-main .panel:has(>.v72-invoice-meta)>h3 { margin:24px 0 12px; font-size:15px; }
+ .v2-main .panel:has(>.v72-invoice-meta)>.v8-invoice-preview { margin-block:0 20px; }
+ .v2-main .panel:has(>.v72-invoice-meta)>.v72-invoice-meta { margin-block:20px 12px; gap:12px; }
+ .v2-main .panel:has(>.v72-invoice-meta)>.notice { margin-top:20px; }
+ .v2-main .v50-profile-groups { gap:16px; }
+ .v2-main .v50-profile-group { padding:16px; border-radius:8px; }
+ .ui-guide-steps { display:grid; gap:12px; margin:16px 0; padding-inline-start:24px; }
+ .ui-guide-steps li { padding-inline-start:4px; line-height:1.6; }
+ .ui-guide-note { color:var(--ui-sub); line-height:1.6; padding-top:16px; border-top:1px solid var(--ui-line); }
+ /* Modal/drawer, feedback and authentication. */
+ .v2-dialog { --ink:var(--ui-ink); --sub:var(--ui-sub); --line:var(--ui-line); }
+ .v2-dialog::backdrop { background:#142a23a0; }
+ .v2-dialog:not(.v9-drawer) { border-radius:12px; }
+ .v2-dialog .v86-dialog-head h2 { font-size:20px; line-height:1.3; }
+ .v2-dialog .v86-dialog-head .icon-btn { flex-shrink:0; }
+ .v2-dialog .panel { border-radius:8px; }
+ .v2-dialog .stack { gap:16px; }
+ .v2-dialog.v9-drawer .v86-dialog-head { gap:16px; }
+ .v9-toast,.toast { line-height:1.5; border-radius:8px; }
+ .beta-feedback-item { padding-block:16px; }
+ .login-right { background:#fff; }
+ .login-right .v2-login { gap:16px; }
+ .login-right .v2-login h1 { font:680 clamp(26px,3vw,34px)/1.22 system-ui,sans-serif; letter-spacing:-.035em; }
+ .login-right .v2-login>.muted { line-height:1.55; }
+ .login-right .v2-login .field { gap:6px; }
+ .login-right .v2-demo-accounts { gap:8px; padding-top:16px; }
+ .login-left h1 { line-height:1.16; }
+}
+@media screen and (max-width:760px) {
+ .v2-main :is(.v9941-journal,.v9941-transaction-detail,.v9942-customer-directory,.v9942-customer-detail,.v9942-kyc-profile,.v9943-operational,.v9944-admin,.v9945-compliance,.v9946-reports,.v9978-monitor) { row-gap:16px; }
+ .v2-main .v2-dashboard-grid,.v2-main .v9941-transaction-detail .v2-dashboard-grid,.v2-main .v9941-transaction-detail .v2-dashboard-grid>.stack { gap:16px; }
+ .v2-main .panel-head>.actions { align-self:flex-start; }
+ .v2-main .grid4:not([class*="band"]),.v2-main .grid3:not([class*="band"]) { gap:8px; }
+ .v2-main .v9940-wizard .v9940-transaction-total { padding:12px; }
+ :is(.v2-main,.v2-dialog) .empty { padding:12px; column-gap:8px; }
+ .login-right .v2-login { gap:14px; }
+}

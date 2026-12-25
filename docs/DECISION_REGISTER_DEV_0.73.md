@@ -1,0 +1,20 @@
+# Policy decision register — DEV 0.72
+
+All entries below remain OPEN/BLOCKED. No production policy is implicitly approved by a synthetic test or a manual screenshot. Continue safe technical tasks without activating these capabilities.
+
+| Decision | Existing safe control | Required approval/evidence |
+|---|---|---|
+| Official regulator thresholds, TKT/TKM, risk, EDD and compliance labels | Synthetic manual indicators only; no official rule engine | Signed policy, current regulator specifications, compliance owner and verification fixtures |
+| Official screening/watchlists and identities | Synthetic metadata, no live DTTOT/DPPPSPM or PEP feeds | Lawful access, approved matching rules, privacy review, compliance verification |
+| Official SIPESAT/LKU/goAML submissions | Internal synthetic preview/export only | Approved official schema and channels, credential custody, validation, independent sign-off |
+| HPP/accounting/final journal and reversal | Existing immutable history and financial guards | Approved accounting rules, reversal/adjustment controls, maker-checker and reconciliation acceptance |
+| Cash and stock adjustments | Record variances; no automatic correction | Authorization matrix, evidence and approved accounting impact |
+| CIF merge semantics | Compare, archive source and retain history | Decide whether selected fields and references may be moved; data-protection and audit approval |
+| Production bank/company data, map and licensing | Synthetic metadata, no official verification | Valid legal source and approved provider/data retention |
+| Invoice counter/pattern | Existing stable identifier scheme | Approved uniqueness/numbering policy and migration strategy |
+| MFA/recovery/Admin privilege | Existing operator reset/revoke and role boundary | Approved recovery, MFA and privilege escalation policy with security review |
+| Real PII/production deployment | SIMULATION_ONLY | Independent security assessment, approved retention, UAT, production authorization |
+
+Canonical DB migration is a technical backlog item, not authorization to change financial policy. Prototype in isolation, reconcile counts and amounts, test rollback and concurrency, require migration evidence before switching canonical writes. Formal parity and UAT remain separate.
+
+DEV73 local decisions: maker withdrawal retains immutable proposal history and never changes approved profile. Account state precondition is optional for legacy API clients. Same-origin Fetch Metadata enforcement covers browser writes, not a substitute for production CSRF/TLS policy.

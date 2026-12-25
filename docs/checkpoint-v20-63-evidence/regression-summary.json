@@ -1,0 +1,54 @@
+{
+  "target": 1446,
+  "full_regression_complete": true,
+  "test_files": 266,
+  "shards": [
+    {
+      "shard": 1,
+      "exit_code": 0,
+      "tests": 358,
+      "pass": 358,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 2,
+      "exit_code": 0,
+      "tests": 366,
+      "pass": 366,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 3,
+      "exit_code": 0,
+      "tests": 369,
+      "pass": 369,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "shard": 4,
+      "exit_code": 0,
+      "tests": 353,
+      "pass": 353,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "targeted_pass": 37,
+  "new_tests": 6,
+  "syntax_pass": 763,
+  "pg_rbac_runtime": "NOT_RUN",
+  "security_runtime": "NOT_RUN",
+  "browser_runtime": "NOT_RUN",
+  "formal_uat": "NOT_RUN"
+}

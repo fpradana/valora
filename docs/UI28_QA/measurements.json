@@ -1,0 +1,7584 @@
+[
+  {
+    "stage": "before",
+    "file": "admin-aura-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      }
+    ],
+    "pass": true,
+    "height": 890.375,
+    "documentHeight": 1642
+  },
+  {
+    "stage": "before",
+    "file": "admin-purity-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      }
+    ],
+    "pass": true,
+    "height": 646.921875,
+    "documentHeight": 1305
+  },
+  {
+    "stage": "before",
+    "file": "compliance-aura-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      }
+    ],
+    "pass": true,
+    "height": 890.375,
+    "documentHeight": 1019
+  },
+  {
+    "stage": "before",
+    "file": "compliance-purity-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      }
+    ],
+    "pass": true,
+    "height": 646.921875,
+    "documentHeight": 900
+  },
+  {
+    "stage": "before",
+    "file": "manager-aura-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      }
+    ],
+    "pass": true,
+    "height": 1271.171875,
+    "documentHeight": 2038
+  },
+  {
+    "stage": "before",
+    "file": "manager-purity-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      }
+    ],
+    "pass": true,
+    "height": 1016.0625,
+    "documentHeight": 1671
+  },
+  {
+    "stage": "before",
+    "file": "owner-aura-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      }
+    ],
+    "pass": true,
+    "height": 1271.171875,
+    "documentHeight": 2038
+  },
+  {
+    "stage": "before",
+    "file": "owner-purity-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      }
+    ],
+    "pass": true,
+    "height": 1016.0625,
+    "documentHeight": 1671
+  },
+  {
+    "stage": "before",
+    "file": "teller-aura-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      }
+    ],
+    "pass": true,
+    "height": 1800.828125,
+    "documentHeight": 2019
+  },
+  {
+    "stage": "before",
+    "file": "teller-purity-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      }
+    ],
+    "pass": true,
+    "height": 1511.125,
+    "documentHeight": 1692
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-aura-empty",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Akun aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Cabang aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Loket aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1767.609375,
+    "documentHeight": 2521
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-aura-empty",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 732,
+          "scroll": 732
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Akun aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Cabang aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Loket aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1679.328125,
+    "documentHeight": 2467
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-aura-empty",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 766,
+          "scroll": 766
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Akun aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Cabang aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Loket aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1681.09375,
+    "documentHeight": 2469
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-aura-empty",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 674,
+          "scroll": 674
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Akun aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Cabang aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Loket aktif0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1065.328125,
+    "documentHeight": 1616
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-aura-rich",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Akun aktif15\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Cabang aktif3\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Loket aktif4\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1767.609375,
+    "documentHeight": 2941
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-aura-rich",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 732,
+          "scroll": 732
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Akun aktif15\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Cabang aktif3\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Loket aktif4\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1679.328125,
+    "documentHeight": 2936
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-aura-rich",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 766,
+          "scroll": 766
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Akun aktif15\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Cabang aktif3\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Loket aktif4\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1681.09375,
+    "documentHeight": 2950
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-aura-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 674,
+          "scroll": 674
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Akun aktif15\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Cabang aktif3\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Loket aktif4\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1065.328125,
+    "documentHeight": 1817
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-purity-empty",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Akun aktif0\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Cabang aktif0\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Loket aktif0\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1496.453125,
+    "documentHeight": 2141
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-purity-empty",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 736,
+          "scroll": 736
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Akun aktif0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Cabang aktif0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Loket aktif0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1265.109375,
+    "documentHeight": 1897
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-purity-empty",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 770,
+          "scroll": 770
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Akun aktif0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Cabang aktif0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Loket aktif0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1067.109375,
+    "documentHeight": 1699
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-purity-empty",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 660,
+          "scroll": 660
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 1078,
+          "scroll": 1078
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Akun aktif0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Cabang aktif0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Loket aktif0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 802.71875,
+    "documentHeight": 1223
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-purity-rich",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Akun aktif15\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Cabang aktif3\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Loket aktif4\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1496.453125,
+    "documentHeight": 2532
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-purity-rich",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 736,
+          "scroll": 736
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Akun aktif15\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Cabang aktif3\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Loket aktif4\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1265.109375,
+    "documentHeight": 2357
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-purity-rich",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 770,
+          "scroll": 770
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Akun aktif15\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Cabang aktif3\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Loket aktif4\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1067.109375,
+    "documentHeight": 2171
+  },
+  {
+    "stage": "candidate",
+    "file": "admin-purity-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 660,
+          "scroll": 660
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 1078,
+          "scroll": 1078
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Akun aktif15\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Cabang aktif3\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Loket aktif4\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 802.71875,
+    "documentHeight": 1461
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-aura-empty",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Transaksi menunggu0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Pengkinian KYC0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Case AML terbuka0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1626.609375,
+    "documentHeight": 1712
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-aura-empty",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 732,
+          "scroll": 732
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Transaksi menunggu0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Pengkinian KYC0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Case AML terbuka0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1538.328125,
+    "documentHeight": 1629
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-aura-empty",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 766,
+          "scroll": 766
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Transaksi menunggu0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Pengkinian KYC0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Case AML terbuka0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1540.09375,
+    "documentHeight": 1631
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-aura-empty",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 674,
+          "scroll": 674
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Transaksi menunggu0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Pengkinian KYC0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Case AML terbuka0\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 924.328125,
+    "documentHeight": 1053
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-aura-rich",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Transaksi menunggu18\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Pengkinian KYC7\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Case AML terbuka3\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1626.609375,
+    "documentHeight": 1712
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-aura-rich",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 732,
+          "scroll": 732
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Transaksi menunggu18\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Pengkinian KYC7\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Case AML terbuka3\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1538.328125,
+    "documentHeight": 1629
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-aura-rich",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 766,
+          "scroll": 766
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Transaksi menunggu18\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Pengkinian KYC7\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Case AML terbuka3\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1540.09375,
+    "documentHeight": 1631
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-aura-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 674,
+          "scroll": 674
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-queue",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-policy",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "01Transaksi menunggu18\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "02Pengkinian KYC7\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "03Case AML terbuka3\u2197",
+          "height": 58
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 924.328125,
+    "documentHeight": 1053
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-purity-empty",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Transaksi menunggu0\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Pengkinian KYC0\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Case AML terbuka0\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1378.453125,
+    "documentHeight": 1462
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-purity-empty",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 736,
+          "scroll": 736
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Transaksi menunggu0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Pengkinian KYC0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Case AML terbuka0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1145.109375,
+    "documentHeight": 1237
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-purity-empty",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 770,
+          "scroll": 770
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Transaksi menunggu0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Pengkinian KYC0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Case AML terbuka0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 995.109375,
+    "documentHeight": 1087
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-purity-empty",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 660,
+          "scroll": 660
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 1078,
+          "scroll": 1078
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Transaksi menunggu0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Pengkinian KYC0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Case AML terbuka0\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 742.71875,
+    "documentHeight": 900
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-purity-rich",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Transaksi menunggu18\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Pengkinian KYC7\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Case AML terbuka3\u2192",
+          "height": 88
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1378.453125,
+    "documentHeight": 1462
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-purity-rich",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 736,
+          "scroll": 736
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Transaksi menunggu18\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Pengkinian KYC7\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Case AML terbuka3\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1145.109375,
+    "documentHeight": 1237
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-purity-rich",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 770,
+          "scroll": 770
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Transaksi menunggu18\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Pengkinian KYC7\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Case AML terbuka3\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 995.109375,
+    "documentHeight": 1087
+  },
+  {
+    "stage": "candidate",
+    "file": "compliance-purity-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-queue",
+          "width": 660,
+          "scroll": 660
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-policy",
+          "width": 1078,
+          "scroll": 1078
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Transaksi menunggu18\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Pengkinian KYC7\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Case AML terbuka3\u2192",
+          "height": 130
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 742.71875,
+    "documentHeight": 900
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-aura-empty",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1964.5625,
+    "documentHeight": 2527
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-aura-empty",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 732,
+          "scroll": 732
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1849.828125,
+    "documentHeight": 2363
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-aura-empty",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 766,
+          "scroll": 766
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1851.59375,
+    "documentHeight": 2364
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-aura-empty",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 674,
+          "scroll": 674
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1133.171875,
+    "documentHeight": 1688
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-aura-rich",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 2296.640625,
+    "documentHeight": 3093
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-aura-rich",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 732,
+          "scroll": 732
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 2208.984375,
+    "documentHeight": 2934
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-aura-rich",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 766,
+          "scroll": 766
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 2223.109375,
+    "documentHeight": 2948
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-aura-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 674,
+          "scroll": 674
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 1362.15625,
+    "documentHeight": 2129
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-purity-empty",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1637.921875,
+    "documentHeight": 2131
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-purity-empty",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 736,
+          "scroll": 736
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1590.078125,
+    "documentHeight": 2055
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-purity-empty",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 770,
+          "scroll": 770
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1488.5625,
+    "documentHeight": 1954
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-purity-empty",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 660,
+          "scroll": 660
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 974.5,
+    "documentHeight": 1461
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-purity-rich",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 1915.234375,
+    "documentHeight": 2596
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-purity-rich",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 736,
+          "scroll": 736
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 1950.59375,
+    "documentHeight": 2585
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-purity-rich",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 770,
+          "scroll": 770
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 1867.390625,
+    "documentHeight": 2501
+  },
+  {
+    "stage": "candidate",
+    "file": "manager-purity-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 660,
+          "scroll": 660
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Review transaksi",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Periksa kas & shift",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 1143.203125,
+    "documentHeight": 1798
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-aura-empty",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1769.375,
+    "documentHeight": 2278
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-aura-empty",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 732,
+          "scroll": 732
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1650.640625,
+    "documentHeight": 2163
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-aura-empty",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 766,
+          "scroll": 766
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1652.40625,
+    "documentHeight": 2165
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-aura-empty",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 674,
+          "scroll": 674
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 933.984375,
+    "documentHeight": 1489
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-aura-rich",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 2101.453125,
+    "documentHeight": 2844
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-aura-rich",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 732,
+          "scroll": 732
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 2009.796875,
+    "documentHeight": 2735
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-aura-rich",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 766,
+          "scroll": 766
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 2023.921875,
+    "documentHeight": 2749
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-aura-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 674,
+          "scroll": 674
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-composition",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 1227.015625,
+    "documentHeight": 1994
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-purity-empty",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1504.125,
+    "documentHeight": 1947
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-purity-empty",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 736,
+          "scroll": 736
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1452.28125,
+    "documentHeight": 1917
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-purity-empty",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 770,
+          "scroll": 770
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1350.765625,
+    "documentHeight": 1816
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-purity-empty",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 660,
+          "scroll": 660
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 836.703125,
+    "documentHeight": 1323
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-purity-rich",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 1786.53125,
+    "documentHeight": 2417
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-purity-rich",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 736,
+          "scroll": 736
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 1812.796875,
+    "documentHeight": 2447
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-purity-rich",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 770,
+          "scroll": 770
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 1729.59375,
+    "documentHeight": 2364
+  },
+  {
+    "stage": "candidate",
+    "file": "owner-purity-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-composition",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 660,
+          "scroll": 660
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Cabang",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jumlah",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Volume IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 1020.90625,
+    "documentHeight": 1676
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-aura-empty",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 2438.234375,
+    "documentHeight": 2627
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-aura-empty",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 732,
+          "scroll": 732
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 2284.78125,
+    "documentHeight": 2463
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-aura-empty",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 766,
+          "scroll": 766
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 2286.546875,
+    "documentHeight": 2465
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-aura-empty",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 674,
+          "scroll": 674
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": true,
+    "height": 1341.28125,
+    "documentHeight": 1559
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-aura-rich",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Resi / draft",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jenis",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Total IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 3360.5625,
+    "documentHeight": 3549
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-aura-rich",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 732,
+          "scroll": 732
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 730,
+          "scroll": 730
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Resi / draft",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jenis",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Total IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 3234.1875,
+    "documentHeight": 3412
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-aura-rich",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 766,
+          "scroll": 766
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 764,
+          "scroll": 764
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Resi / draft",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jenis",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Total IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 3248.3125,
+    "documentHeight": 3426
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-aura-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1054,
+          "scroll": 1054
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-metric-index",
+          "width": 674,
+          "scroll": 674
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-shortcut-panel",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-register",
+          "width": 646,
+          "scroll": 646
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "ad28-status",
+          "width": 390,
+          "scroll": 390
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal \u2197",
+          "height": 40.59375
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Resi / draft",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jenis",
+          "height": 24
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Total IDR",
+          "height": 24
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "14px"
+      }
+    ],
+    "pass": false,
+    "height": 1840.40625,
+    "documentHeight": 2059
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-purity-empty",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Lihat semua",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1945.625,
+    "documentHeight": 2107
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-purity-empty",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 736,
+          "scroll": 736
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Lihat semua",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1763,
+    "documentHeight": 1927
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-purity-empty",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 770,
+          "scroll": 770
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Lihat semua",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1661.484375,
+    "documentHeight": 1825
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-purity-empty",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 660,
+          "scroll": 660
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Lihat semua",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": true,
+    "height": 1113.21875,
+    "documentHeight": 1294
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-purity-rich",
+    "width": 375,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 375
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 351,
+          "scroll": 351
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 349,
+          "scroll": 349
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Lihat semua",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Valuta",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Beli",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jual",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Resi / draft",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jenis",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Total IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 2670.53125,
+    "documentHeight": 2832
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-purity-rich",
+    "width": 768,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 768
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 736,
+          "scroll": 736
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 734,
+          "scroll": 734
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Lihat semua",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Valuta",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Beli",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jual",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Resi / draft",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jenis",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Total IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 2566.015625,
+    "documentHeight": 2730
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-purity-rich",
+    "width": 1024,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1024
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 770,
+          "scroll": 770
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 768,
+          "scroll": 768
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Lihat semua",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Valuta",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Beli",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jual",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Resi / draft",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jenis",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Total IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 2482.8125,
+    "documentHeight": 2647
+  },
+  {
+    "stage": "candidate",
+    "file": "teller-purity-rich",
+    "width": 1366,
+    "checks": [
+      {
+        "name": "document overflow",
+        "pass": true,
+        "actual": 1366
+      },
+      {
+        "name": "dashboard width",
+        "pass": true,
+        "actual": {
+          "width": 1080,
+          "scroll": 1080
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-register",
+          "width": 660,
+          "scroll": 660
+        }
+      },
+      {
+        "name": "panel overflow",
+        "pass": true,
+        "actual": {
+          "class": "pd28-status",
+          "width": 400,
+          "scroll": 400
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Lihat semua",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Valuta",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Beli",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jual",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": true,
+        "actual": {
+          "text": "Buka jurnal",
+          "height": 36.796875
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Resi / draft",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Jenis",
+          "height": 28
+        }
+      },
+      {
+        "name": "action height",
+        "pass": false,
+        "actual": {
+          "text": "Total IDR",
+          "height": 28
+        }
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      },
+      {
+        "name": "section gap",
+        "pass": true,
+        "actual": "16px"
+      }
+    ],
+    "pass": false,
+    "height": 1555.5,
+    "documentHeight": 1737
+  }
+]

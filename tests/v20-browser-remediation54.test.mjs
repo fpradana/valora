@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('CP54 same-route settings refresh checks actual inert document action and disabled navigation, without requiring whole shell inert',()=>{
+ const workspace=read('app/components/valora.jsx'),qa=read('scripts/qa-browser.mjs');
+ assert.equal((workspace.match(/<div inert=\{directoryStatus\?\.page==='settings'\|\|undefined\}><AdminWorkspace/g)||[]).length,2,'Both workspace branches protect settings');
+ assert.match(workspace,/if\(p==='settings'&&page==='settings'\)\{await load\(p,session,filter,archive,undefined,undefined,undefined,section\);return\}/);
+ assert.match(qa,/blockedAdd\.evaluate\(el=>Boolean\(el\.closest\('\[inert\]'\)\)\),true/);
+ assert.match(qa,/navigationState\.count>0&&navigationState\.allDisabled/);
+ assert.match(qa,/navButtons\.map\(b=>b\.isDisabled\(\)\)/);
+ assert.match(qa,/assert\.rejects\(otherNav\.click\(\{trial:true,timeout:750\}\)/);
+ assert.match(qa,/await otherNav\.focus\(\)/);
+ assert.match(qa,/await page\.keyboard\.press\('Enter'\);await page\.keyboard\.press\('Space'\)/);
+ assert.match(qa,/Keyboard activation must not navigate during refresh/);
+ assert.match(qa,/Keyboard activation must not mutate history/);
+ assert.match(qa,/await otherNav\.isEnabled\(\),true/);
+ assert.match(qa,/assert\.rejects\(blockedAdd\.click\(\{trial:true,timeout:750\}\)/);
+ assert.match(qa,/assert\.equal\(writes,0,'No document write during refresh'\)/);
+ assert.match(qa,/blockedAdd\.evaluate\(el=>Boolean\(el\.closest\('\[inert\]'\)\)\),false/);
+});
+test('CP54 delayed-save case retains duplicate-submit and dialog guards with synchronization',()=>{
+ const qa=read('scripts/qa-browser.mjs');
+ assert.match(qa,/await saveRequest;await page\.waitForFunction/);
+ assert.match(qa,/await submit\.isDisabled\(\)/);
+ assert.match(qa,/name:'Batal',exact:true\}\)\.isDisabled\(\)/);
+ assert.match(qa,/name:'Tutup',exact:true\}\)\.isDisabled\(\)/);
+ assert.match(qa,/Escape cannot dismiss in-flight save/);
+ assert.match(qa,/dialog\.locator\('form'\)\.dispatchEvent\('submit'\)/);
+ assert.match(qa,/assert\.equal\(writes,1,'Exactly one mutation request'\)/);
+ assert.match(qa,/d\.filter\(x=>x\.code==='QA_DOC_09'&&x\.active\)\.length,1/);
+ assert.match(qa,/finally\{releaseRefresh\(\);releaseSave\(\);await page\.unroute/);
+});

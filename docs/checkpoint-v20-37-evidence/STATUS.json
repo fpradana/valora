@@ -1,0 +1,66 @@
+{
+  "checkpoint": 37,
+  "version": "0.99.139-ui.22",
+  "candidate": {
+    "algorithm": "sha256",
+    "files": 844,
+    "digest": "64fc324792a7cacbc0ace6dda655a563e7d3e1c5092c3e327cd1967d8fd3b0ac"
+  },
+  "status": "SOURCE_CANDIDATE_RUNTIME_BLOCKED",
+  "release_accepted": false,
+  "unit": {
+    "status": "PARTIAL_SINGLE_RUN_PLUS_TAIL",
+    "single_run_pass_records": 1222,
+    "single_run_exit": null,
+    "tail_pass": 60,
+    "tail_exit": 0,
+    "inventory": 1282,
+    "note": "First run wrapper timed out before TAP summary; tail begins at workflow-polish9975, following last completed wizard-validation9951 file. Not release-gate PASS."
+  },
+  "targeted": {
+    "status": "PASS",
+    "count": 31,
+    "exit": 0
+  },
+  "syntax": {
+    "status": "PASS",
+    "count": 705
+  },
+  "classic": {
+    "status": "PASS",
+    "count": 37
+  },
+  "dependency_install": {
+    "status": "BLOCKED",
+    "reason": "EAI_AGAIN registry DNS; bounded attempt interrupted; Next dependency absent"
+  },
+  "production_build": {
+    "status": "NOT_RUN",
+    "reason": "Dependency preflight rejected (exit 1)"
+  },
+  "browser": {
+    "status": "NOT_RUN",
+    "required": 261,
+    "rich_required": 7
+  },
+  "postgresql": {
+    "status": "NOT_RUN",
+    "required": 48
+  },
+  "full_security_gate": {
+    "status": "NOT_RUN"
+  },
+  "manual_acceptance": {
+    "status": "NOT_RUN",
+    "required": 188
+  },
+  "uat": {
+    "status": "NOT_RUN",
+    "required": 218
+  },
+  "hosting": {
+    "status": "NOT_RUN",
+    "required": 10
+  },
+  "previous_cp36_json_security": "12/12 CP36 historical only; not rerun or transferred as current approval"
+}

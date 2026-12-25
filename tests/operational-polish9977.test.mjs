@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {rateOverview,scopedMetric,chainOverview} from '../src/operational-polish9977.mjs';
+import {VERSION} from '../src/version.mjs';
+import {readFileSync} from 'node:fs';
+test('DEV9977 rate summary never selects arbitrary quote',()=>{const rows=[{currency:'USD',branch:'A',active:true,buy:'12000'},{currency:'USD',branch:'B',active:false,buy:'10000'},{currency:'EUR',branch:'A',active:true,buy:'18000'}];const expected={active:2,inactive:1,currencies:2,branches:2};assert.deepEqual(rateOverview(rows),expected);assert.deepEqual(rateOverview(rows.toReversed()),expected)});
+test('DEV9977 absent summary differs from loaded empty master',()=>{assert.equal(rateOverview(null),null);assert.deepEqual(rateOverview([]),{active:0,inactive:0,currencies:0,branches:0})});
+test('DEV9977 blocked metric never evaluates stale data and preserves zero',()=>{assert.equal(scopedMetric(false,()=>{throw Error('stale')}),'—');assert.equal(scopedMetric(true,()=>0),0);assert.equal(scopedMetric(true,()=> 'Rp0'),'Rp0')});
+test('DEV9977 chain summary distinguishes partial, missing and mismatch',()=>{assert.deepEqual(chainOverview(['CHAIN_MATCH','PARTIAL','NO_HISTORY','MISMATCH','PARTIAL','future'].map(status=>({status}))),{CHAIN_MATCH:1,NO_HISTORY:1,PARTIAL:2,MISMATCH:1,unknown:1});assert.deepEqual(chainOverview([]),{CHAIN_MATCH:0,NO_HISTORY:0,PARTIAL:0,MISMATCH:0,unknown:0})});
+test('DEV9977 package and runtime versions match',()=>{assert.equal(VERSION,JSON.parse(readFileSync(new URL('../package.json',import.meta.url))).version)});

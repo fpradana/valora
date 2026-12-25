@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';
+import {dispatch} from '../src/api.mjs';
+delete process.env.DATABASE_URL;process.env.VALORA_ALLOW_PERSONA='1';process.env.VALORA_DATA_DIR=mkdtempSync(join(tmpdir(),'valora-origin-'));
+const login=(url,host,origin)=>dispatch(new Request(url+'/api/v1/demo/login',{method:'POST',headers:{host,origin,'content-type':'application/json'},body:'{"profile_id":"teller-01"}'}));
+test('Next internal URL localhost, browser 127.0.0.1',async()=>assert.equal((await login('http://localhost:3000','127.0.0.1:3000','http://127.0.0.1:3000')).status,200));
+test('Next internal URL 127.0.0.1, browser localhost',async()=>assert.equal((await login('http://127.0.0.1:3000','localhost:3000','http://localhost:3000')).status,200));
+test('foreign origin denied',async()=>assert.equal((await login('http://localhost:3000','127.0.0.1:3000','https://example.com')).status,403));
+test('different port denied',async()=>assert.equal((await login('http://localhost:3000','127.0.0.1:3000','http://127.0.0.1:3001')).status,403));
+test('different loopback host not same browser origin',async()=>assert.equal((await login('http://localhost:3000','127.0.0.1:3000','http://localhost:3000')).status,403));

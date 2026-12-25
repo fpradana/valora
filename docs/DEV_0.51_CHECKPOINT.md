@@ -1,0 +1,7 @@
+# DEV 0.51 — Dashboard analytics checkpoint
+
+Baseline verified by user-provided DEV 0.50 QA: 209 unit/HTTP + 139 standard browser + 7 rich browser + 20 PostgreSQL integration = 375/375. Build, TypeScript, standard and rich projection integrity and scale runner PASS. 156 screenshots captured; full visual review not completed.
+
+Implemented: Admin gets internal submitted-volume chart; Admin, Owner and Manager get top ten currencies by submitted IDR volume over the selected 7/14/30 active business days. Count distinct transactions within each currency, not globally across currencies. BigInt aggregation and deterministic ties, exclude drafts/archives, enforce existing tenant/branch/location scope. No new individual customer data, no new financial writes, no schema change or dependencies. The period refers to active days, not consecutive calendar days. Existing dashboard counts remain all-time; chart and ranking share the same active-day selection. This is internal analytics, not realized profit, official threshold analysis or regulatory reporting.
+
+Local: 211/211 tests, JSX syntax 8/8. Extended Admin rich browser scenario prepared; PostgreSQL, full build, TypeScript and browser NOT_RUN for DEV 0.51. No formal change to 188-row parity register, no UAT sign-off. DEV 0.50 remains stable baseline until subsequent QA. Do not install intermediate checkpoint merely to test it; accumulate into next release.

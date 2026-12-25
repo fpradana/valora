@@ -1,0 +1,21 @@
+# VALORA DEV 0.99.86 — MFA UI, Enrollment & Recovery Experience
+
+Baseline 0.99.85; historical verified Windows baseline 0.99.84 (1,055/1,055). This is a cumulative local simulation candidate, not production acceptance.
+
+## Changes
+- Next.js Login handles MFA_REQUIRED as an intermediate step, never as authentication success. Supports either six-digit TOTP or one 32-character recovery code (normalized to lowercase); never sends both. Credentials remain in mounted component memory for the second request, which revalidates the password. Cancel clears password/factor and returns to sign-in. Invalid factor feedback is inline. This does not introduce a server challenge token.
+- Pusat bantuan → Keamanan akun (all existing roles with help capability): bound status, password verification, manual authenticator setup (SHA-1 TOTP, six digits, 30 seconds), confirmation, cancellation, and disable with password + fresh TOTP. No external QR service. Existing binding and authorization retained. Missing/malformed key disables enrollment controls; status is configuration-format availability, not proof that the key decrypts stored credentials.
+- GET auth/mfa/status returns only enabled/configured and requires valid session binding even in compatibility mode. POST auth/mfa/cancel requires binding and only removes pending enrollment owned by that session; no session revocation. Closing via explicit cancel invalidates pending enrollment; abandoned enrollment can persist until its five-minute expiry or replacement. Navigation restoration unmounts the dialog.
+- Confirmation and disable clear browser client binding and reset workspace after server revokes account sessions. Eight recovery codes shown once in a separate signed-out screen, with acknowledgement and a best-effort browser beforeunload warning. Codes are memory-only and not stored in URL/storage or auto-copied; manual saving required. Lost response or reload can lose codes; no automatic resend/retry, no recovery-code regeneration yet. Unknown security mutation outcomes require explicit status check/reload. Enrollment key and codes remain visible on screen during setup; do not include them in screenshots or evidence.
+- Password-only MFA_REQUIRED challenge no longer increments failed-login count. Incorrect password/factor still throttled; existing failed attempts not cleared by the challenge. No changes to financial engine, roles, dependencies or SQL schema. Production remains disabled.
+
+## Configuration & QA safety
+Use only a fresh disposable local synthetic database. For a dedicated MFA rehearsal, provide VALORA_MFA_KEY_HEX as a random 32-byte key encoded in 64 hex characters via protected environment configuration; do not commit, log, or share it. Standard QA runners deliberately clear this key, so baseline browser cases do NOT test enrollment or second-factor UI. Do not enroll shared normal QA accounts or downgrade an enrolled database to pre-MFA code. The legacy sandbox UI has not been integrated with MFA. Account administrator recovery and key rotation remain open.
+
+## Executed evidence
+- 17/17 targeted Node tests (7 new plus 10 from 0.99.85), including actual HTTP dispatch/client flow on disposable JSON in required-binding mode, status confidentiality, cancel scope, login payload validation, throttling, recovery replay denial, session binding invalidation, and disable.
+- Final cumulative independent preflight 781/781 unit/HTTP PASS, 0 failures, skips or cancellations; benchmark, standard/rich seed, rich integrity and cleanup PASS. Local Next.js/TypeScript/Playwright dependencies absent. 11 modified/new JSX/MJS files parse/check successfully (global TypeScript parser for JSX; not full typecheck).
+- Standard suite target 1,072 = 781 local + 242 browser + 7 rich browser + 42 PostgreSQL. Full-stack build, TypeScript, browser, PostgreSQL and MFA-specific actual browser/PG tests NOT RUN. Formal UAT 0/218. No production acceptance.
+
+## Remaining and next priority
+Dedicated browser and PostgreSQL MFA verification, recovery administration (independent approvals, audit and revocation), recovery-code regeneration and idle session expiry, key custody/rotation, stronger login challenge lifecycle, production controls, final regulatory policy and UAT. Keep 0.99.84 stable baseline.

@@ -1,0 +1,123 @@
+{
+  "browser-results.json": {
+    "counts": {
+      "PASS": 260,
+      "FAIL": 1
+    },
+    "errors": [],
+    "failures": [
+      {
+        "name": "DEV09 synthetic document catalogue admin UI â€” DEV31 delayed refresh and duplicate submit",
+        "error": "Route refresh must prevent background actions\n\nfalse !== true\n"
+      }
+    ],
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "files": 883,
+      "digest": "eb4e1aaa2fa2556a915a48f25831fbdc2ca890c999df3a9711273fd8ae13809a"
+    }
+  },
+  "rbac-browser-results.json": {
+    "counts": {
+      "PASS": 10
+    },
+    "errors": [],
+    "failures": [],
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "files": 883,
+      "digest": "eb4e1aaa2fa2556a915a48f25831fbdc2ca890c999df3a9711273fd8ae13809a"
+    }
+  },
+  "rich-browser-results.json": {
+    "counts": {
+      "PASS": 7
+    },
+    "errors": [],
+    "failures": [],
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "files": 883,
+      "digest": "eb4e1aaa2fa2556a915a48f25831fbdc2ca890c999df3a9711273fd8ae13809a"
+    }
+  },
+  "runtime": {
+    "version": "0.99.139-ui.22",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "files": 883,
+      "digest": "eb4e1aaa2fa2556a915a48f25831fbdc2ca890c999df3a9711273fd8ae13809a"
+    },
+    "run_id": "a56aed01581b41edb8ada8529def1bdf",
+    "created_at": "2026-12-14T16:56:07.581Z",
+    "mode": "ISOLATED_SYNTHETIC",
+    "storage": "json",
+    "results": [
+      {
+        "name": "Copy dependencies (same drive, physical)",
+        "status": "PASS",
+        "detail": "Temporary source and actual dependencies on same volume"
+      },
+      {
+        "name": "Unit / HTTP regression",
+        "status": "PASS",
+        "detail": "unit-tests.log"
+      },
+      {
+        "name": "In-memory performance benchmark",
+        "status": "PASS",
+        "detail": "performance.log (synthetic in-memory only)"
+      },
+      {
+        "name": "Seed isolated",
+        "status": "PASS",
+        "detail": "seed.log"
+      },
+      {
+        "name": "Rich seed integrity",
+        "status": "PASS",
+        "detail": "rich-seed.log; rich-integrity.log"
+      },
+      {
+        "name": "Next.js build",
+        "status": "PASS",
+        "detail": "build.log"
+      },
+      {
+        "name": "TypeScript",
+        "status": "PASS",
+        "detail": "typescript.log"
+      },
+      {
+        "name": "Isolated Next.js HTTP health",
+        "status": "PASS",
+        "detail": "http://127.0.0.1:58351"
+      },
+      {
+        "name": "Playwright browser suite",
+        "status": "FAIL",
+        "detail": "browser.log; browser-progress.jsonl"
+      },
+      {
+        "name": "Rich browser dashboard suite",
+        "status": "PASS",
+        "detail": "rich-browser.log; rich-browser-results.json; rich-screenshots"
+      },
+      {
+        "name": "Dynamic RBAC browser rehearsal",
+        "status": "PASS",
+        "detail": "rbac-browser.log; rbac-browser-results.json; rbac-screenshots"
+      },
+      {
+        "name": "PostgreSQL integration",
+        "status": "NOT_RUN",
+        "detail": "Separate integration suite: npm.cmd run qa:pg"
+      },
+      {
+        "name": "Temporary QA cleanup",
+        "status": "PASS",
+        "detail": ""
+      }
+    ]
+  }
+}

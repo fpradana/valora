@@ -1,0 +1,8 @@
+# CP63 consolidated QA candidate
+
+Source: CP62 exact archive. Application, migrations, financial formulas and static demo unchanged. New consolidated runner uses one invocation ID across JSON, PostgreSQL legacy, PostgreSQL RBAC rehearsal and strict security QA; outputs collected by run ID and storage. It checks full evidence (source fingerprint, version, test counts, scenario names, exit and cleanup), not only a child exit code. The wrapper uses one local PostgreSQL maintenance credential prompt and never reuses operational databases. Two new browser scenarios cover operational overview and session revocation. The PostgreSQL RBAC runner now verifies the initialized synthetic accounts; migrate.mjs already initializes base state, so no extra seed is required. Full seed not added.
+
+## Windows
+Extract to a fresh directory. Run `RUN_CP63_QA.cmd` for all suites, `RUN_CP63_QA.cmd -Mode json` for JSON and 12 RBAC browser scenarios, `RUN_CP63_QA.cmd -Mode postgresql` for regular PG QA, or `RUN_CP63_QA.cmd -Mode rbac-security` for the two new PG/security suites. Output: `QA_CP63_RESULTS/<run-id>.zip` (or folder if archive fails). Review evidence before upload. No production data, external cloud or existing application DB. Requires Node 22.9+, local PG for PG suites and Next/React/Playwright dependencies. No runtime QA has been performed in this environment; blocked smoke is intentional, no DB created. Do not declare UAT, full permission parity or production release accepted.
+
+See regression-summary.json for verified results, syntax.log, targeted.log, shard logs and fingerprint.json. Historic CP55/57 evidence applies only to those candidates.

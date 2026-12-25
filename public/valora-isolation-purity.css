@@ -1,0 +1,10 @@
+@media screen {
+html[data-valora-theme=purity] .pu-ledger24 {border:1px solid #e1e9f0;border-radius:12px;padding:4px 0 0;background:white;overflow:hidden}
+html[data-valora-theme=purity] .pu-ledger24 .pu-table-wrap {margin:0!important;border-radius:0!important}
+html[data-valora-theme=purity] .pu-ledger24 .pu-ledger-grid24 {border-collapse:collapse;border-spacing:0}
+html[data-valora-theme=purity] .pu-ledger24 .pu-ledger-grid24 th {background:#eff5f8!important;color:#41566b!important;letter-spacing:.035em;font-size:10.5px!important;padding:12px 15px!important;border-bottom:1px solid #d8e4ea!important}
+html[data-valora-theme=purity] .pu-ledger24 .pu-ledger-grid24 td {padding:12px 15px!important;border-bottom:1px solid #e8eef3!important;background:white!important;line-height:1.45}
+html[data-valora-theme=purity] .pu-ledger24 tbody tr:hover td {background:#edf8f7!important}
+html[data-valora-theme=purity] .pu-ledger24 .pu-pagination {margin:0!important;padding:12px 15px!important;border:0!important;border-radius:0!important;background:#f6f9fb!important}
+html[data-valora-theme=purity] .pu-ledger-scroll24 {margin:8px 15px!important}
+}

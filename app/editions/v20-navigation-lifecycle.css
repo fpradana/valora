@@ -1,0 +1,59 @@
+/* V2.0 incremental navigation + lifecycle form surfaces. Native dialog/guards retained. */
+@media screen {
+ html[data-valora-theme] .v20-menu-command {position:relative;min-width:0;flex:0 1 210px;width:clamp(142px,15vw,210px);color:var(--v20-ink)}
+ html[data-valora-theme] .v20-menu-command-field {display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--v20-edge);border-radius:var(--v20-field-radius);padding:0 10px;min-height:38px;min-width:0}
+ html[data-valora-theme] .v20-menu-command-field input {min-width:0;width:100%;background:transparent;border:0;box-shadow:none;font:inherit;font-size:12px;padding:6px 0;color:inherit}
+ html[data-valora-theme] .v20-menu-command-field input:focus-visible {outline:none}
+ html[data-valora-theme] .v20-menu-command-field:focus-within {outline:2px solid var(--v20-accent);outline-offset:2px}
+ html[data-valora-theme] .v20-menu-command-field kbd {white-space:nowrap;background:var(--v20-field-bg);color:var(--v20-muted);border-radius:5px;font:inherit;font-size:10px;padding:3px 5px}
+ html[data-valora-theme] .v20-menu-results {position:absolute;inset:calc(100% + 6px) 0 auto auto;width:min(300px,85vw);background:white;border:1px solid var(--v20-edge);border-radius:var(--v20-radius);box-shadow:0 12px 30px #0002;z-index:40;padding:8px;max-height:45vh;overflow:auto}
+ html[data-valora-theme] .v20-menu-results ul {list-style:none;margin:0;padding:0;display:grid;gap:4px}
+ html[data-valora-theme] .v20-menu-results button {display:flex;align-items:center;gap:10px;width:100%;min-height:42px;background:transparent;color:var(--v20-ink);border:0;border-radius:var(--v20-button-radius);padding:8px 10px;text-align:start;cursor:pointer;font:inherit}
+ html[data-valora-theme] .v20-menu-results button:is(:hover,:focus-visible) {background:var(--v20-soft);outline:2px solid var(--v20-accent);outline-offset:-2px}
+ html[data-valora-theme] .v20-menu-results p {margin:8px;font-size:13px}
+ html[data-valora-theme=purity] .edition-shell-purity .sidebar .pu-shell-scope-v20 {margin:0 0 15px;min-width:0}
+ html[data-valora-theme=purity] .edition-shell-purity .sidebar .pu-shell-scope-v20 .scope {margin:0;background:white;border-radius:12px}
+ @media(min-width:901px){html[data-valora-theme=purity] .edition-shell-purity.v9-collapsed .sidebar .pu-shell-scope-v20 {display:none}}
+ html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-bottom20 .au-account20 {margin:4px 0 0;min-width:0}
+ html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .sidebar .au-shell-bottom20 {gap:4px}
+ @media(min-width:1101px){
+  html[data-valora-theme=purity] .edition-shell-purity:not(.v9-collapsed) {grid-template-columns:232px minmax(0,1fr)}
+  html[data-valora-theme=purity] .edition-shell-purity:not(.v9-collapsed) .sidebar {width:232px}
+  html[data-valora-theme=purity] .edition-shell-purity .sidebar .pu-shell-search20:not(:has(input:not(:placeholder-shown))) {display:none}
+  html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-search20:not(:has(input:not(:placeholder-shown))) {display:none}
+ }
+ @media(max-width:1100px){html[data-valora-theme] .v20-menu-command{display:none}}
+ /* Dialog adaptation rather than fictitious new routes or unpersisted fields. */
+ html[data-valora-theme] :is(dialog.v20-lifecycle-registration,dialog.v20-lifecycle-profile,dialog.v20-lifecycle-merge,dialog.v20-lifecycle-account,.v20-lifecycle-registration dialog,.v20-lifecycle-profile dialog,.v20-lifecycle-merge dialog,.v20-lifecycle-account dialog) {width:min(980px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);background:#fff;border-radius:var(--v20-radius);padding:24px;overflow-y:auto;overscroll-behavior:contain}
+ html[data-valora-theme] :is(dialog[class*="v20-lifecycle-"],div[class*="v20-lifecycle-"] dialog) :is(.pu30-fields,.au30-fields) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px;padding:0;align-items:start}
+ html[data-valora-theme=classic] div[class*="v20-lifecycle-"] dialog form.stack {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px;align-items:start}
+ html[data-valora-theme=classic] div[class*="v20-lifecycle-"] dialog form.stack>:not(.field) {grid-column:1/-1}
+ html[data-valora-theme] :is(dialog[class*="v20-lifecycle-"],div[class*="v20-lifecycle-"] dialog) .field {min-width:0;gap:6px;margin:0}
+ html[data-valora-theme] :is(dialog[class*="v20-lifecycle-"],div[class*="v20-lifecycle-"] dialog) .field :is(input:not([type=checkbox],[type=radio],[type=file]),select,textarea) {width:100%;min-width:0;max-width:100%;min-height:42px;box-sizing:border-box;border:1px solid var(--v20-edge);border-radius:var(--v20-field-radius)!important;background:var(--v20-field-bg);padding:10px 12px;color:var(--v20-ink)}
+ html[data-valora-theme] :is(dialog[class*="v20-lifecycle-"],div[class*="v20-lifecycle-"] dialog) .field select {padding-inline-end:32px}
+ html[data-valora-theme] :is(dialog[class*="v20-lifecycle-"],div[class*="v20-lifecycle-"] dialog) .field [aria-invalid=true] {border-color:#b33939}
+ html[data-valora-theme] :is(dialog[class*="v20-lifecycle-"],div[class*="v20-lifecycle-"] dialog) .field :is(input,select,textarea):focus-visible {outline:2px solid var(--v20-accent);outline-offset:2px}
+ html[data-valora-theme] :is(dialog[class*="v20-lifecycle-"],div[class*="v20-lifecycle-"] dialog) .actions {flex-wrap:wrap;gap:12px}
+ html[data-valora-theme] :is(dialog[class*="v20-lifecycle-"],div[class*="v20-lifecycle-"] dialog) .actions>.btn {min-height:44px;border-radius:var(--v20-button-radius);max-width:100%}
+ @media(max-width:650px){html[data-valora-theme] :is(dialog[class*="v20-lifecycle-"],div[class*="v20-lifecycle-"] dialog) :is(.pu30-fields,.au30-fields,form.stack) {grid-template-columns:minmax(0,1fr)}html[data-valora-theme] :is(dialog[class*="v20-lifecycle-"],div[class*="v20-lifecycle-"] dialog){padding:16px}}
+}
+/* Dedicated workflows adapt to available workspace width, including an expanded sidebar. */
+.v20-registration-workspace{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;min-width:0}
+.v20-registration-workspace>*{min-width:0;max-width:100%;box-sizing:border-box;container-type:inline-size;container-name:v20-form-panel}
+.v20-registration-workspace>:first-child{flex:2 1 460px}
+.v20-registration-workspace>:not(:first-child){flex:1 1 240px}
+.v20-registration-fields,.v20-registration-receipt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px;align-items:start;min-width:0}
+.v20-registration-fields .field{min-width:0;margin:0}
+.v20-registration-workspace :is(.kv,.kv>*,.notice,.notice>*,.field,.field-error),.v20-dedicated-merge :is(.field,.notice,.notice>*){min-width:0;overflow-wrap:anywhere}
+.v20-registration-workspace :is(input:not([type=checkbox],[type=radio]),select,textarea),.v20-dedicated-merge :is(input:not([type=checkbox],[type=radio]),select,textarea){min-width:0;max-width:100%;box-sizing:border-box}
+:is(.v20-registration-workspace,.v20-dedicated-merge,.v20-bulk-inline) .actions{flex-wrap:wrap;gap:12px}
+:is(.v20-registration-workspace,.v20-dedicated-merge,.v20-bulk-inline) .actions>.btn{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.v20-registration-steps{margin:0;padding-inline-start:22px}.v20-registration-steps li{padding:8px 0}.v20-registration-steps p{margin:4px 0 0}
+.v20-workflow-result:focus{outline:2px solid var(--v20-accent);outline-offset:3px;border-radius:var(--v20-field-radius)}
+.v20-dedicated-merge,.v20-bulk-inline{min-width:0;container-type:inline-size;container-name:v20-wide-workflow}
+.v20-bulk-inline .v9961-quick>.btn{max-width:100%;white-space:normal;min-height:44px}
+@container v20-wide-workflow (max-width:760px){.v20-bulk-inline .v9961-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.v20-bulk-inline .v9961-quick>.btn{grid-column:1/-1;justify-self:start}}
+@container v20-form-panel (max-width:470px){.v20-registration-fields,.v20-registration-receipt{grid-template-columns:minmax(0,1fr)}}
+@container v20-wide-workflow (max-width:560px){.v20-registration-fields,.v20-bulk-inline .v9961-quick{grid-template-columns:minmax(0,1fr)}}
+/* Fallback for narrow viewports without container queries. */
+@media(max-width:650px){.v20-registration-fields,.v20-registration-receipt,.v20-bulk-inline .v9961-quick{grid-template-columns:minmax(0,1fr)}}

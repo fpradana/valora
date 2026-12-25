@@ -1,0 +1,76 @@
+/* V2.0 Manager desktop, journal register and contextual transaction drawer.
+   Scope every override; frozen Classic files and operational controllers stay intact. */
+@media screen {
+ .v20-manager-desktop {display:grid;gap:18px;min-width:0;color:var(--v20-ink)}
+ .v20-manager-desktop .v20-role-heading h1 {font-size:32px}
+ .v20-manager-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;min-width:0}
+ .v20-manager-metrics article {padding:18px;display:grid;gap:9px;min-width:0;background:#fff;border-radius:var(--v20-radius)}
+ .v20-manager-metrics article span {font-size:12px;color:var(--v20-muted)}
+ .v20-manager-metrics article strong {font-family:var(--v20-title-font);font-size:clamp(20px,1.8vw,28px);line-height:1.25;font-weight:var(--v20-title-weight);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ .v20-manager-panel {min-width:0;background:#fff;border-radius:var(--v20-radius);padding:20px;display:grid;align-content:start;gap:12px}
+ .v20-manager-panel h2 {font-family:var(--v20-title-font);font-weight:var(--v20-title-weight);font-size:20px;margin:0;color:var(--v20-ink)}
+ .v20-manager-panel p {font-size:12px;color:var(--v20-muted);margin:0}
+ .v20-manager-split {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start}
+ .v20-manager-priority ul {display:grid;gap:8px;list-style:none;margin:0;padding:0}
+ .v20-manager-priority li :is(button,div) {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;width:100%;text-align:start;padding:12px;border:0;border-radius:var(--v20-field-radius);background:var(--v20-field-bg);color:var(--v20-ink);font:inherit;box-sizing:border-box}
+ .v20-manager-priority li button {cursor:pointer;min-height:48px}
+ .v20-manager-priority li button:focus-visible {outline:2px solid var(--v20-accent);outline-offset:2px}
+ .v20-manager-priority li:first-child button {background:var(--v20-soft)}
+ .v20-manager-priority strong {font-variant-numeric:tabular-nums;font-size:20px}
+ .v20-manager-panel .table-wrap {max-width:100%;overflow-x:auto}
+ html[data-valora-theme=classic] .v20-manager-metrics {gap:0;border:1px solid var(--v20-edge);border-radius:10px;background:#fff}
+ html[data-valora-theme=classic] .v20-manager-metrics article {background:transparent}
+ html[data-valora-theme=classic] .v20-manager-panel {border:1px solid var(--v20-edge);border-radius:10px}
+ html[data-valora-theme=purity] .v20-manager-panel,html[data-valora-theme=purity] .v20-manager-metrics article {border-radius:16px;box-shadow:0 3px 14px #1f2e3d0a}
+ html[data-valora-theme=purity] .v20-manager-priority li button {background:#f2f6f8}
+ html[data-valora-theme=purity] .v20-manager-priority li:first-child button {background:#dbf1ef}
+ .v20-manager-studio {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:stretch}
+ html[data-valora-theme=aura] .v20-manager-studio .v20-manager-metrics {display:flex;flex-direction:column;gap:0;padding:20px;background:#eae4f2;border-radius:24px}
+ html[data-valora-theme=aura] .v20-manager-studio .v20-manager-metrics article {padding:10px 0;background:transparent;border-radius:0}
+ html[data-valora-theme=aura] .v20-manager-studio .v20-manager-metrics article:first-child {border-bottom:1px solid var(--v20-edge);padding-bottom:16px}
+ html[data-valora-theme=aura] .v20-manager-studio .v20-manager-metrics article:first-child strong {font-size:clamp(25px,2.5vw,36px)}
+ html[data-valora-theme=aura] .v20-manager-panel {background:#fcfbf9;border:1px solid #e1dcd7;border-radius:24px}
+ html[data-valora-theme=aura] .v20-manager-priority li button {border-radius:18px}
+ .v20-manager-desktop {container-type:inline-size;container-name:v20manager}
+ @container v20manager (max-width:850px) {.v20-manager-split,.v20-manager-studio {grid-template-columns:minmax(0,1fr)}.v20-manager-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}}
+ /* Keep the full filter set and all controls. Tables alone may scroll horizontally. */
+ html[data-valora-theme] .v2-main .v9941-journal {min-width:0}
+ html[data-valora-theme] .v2-main .v9941-journal .panel {min-width:0;max-width:100%;border-radius:var(--v20-radius)}
+ html[data-valora-theme] .v2-main .v9941-journal .v7-journal-filter {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px;align-items:end;min-width:0}
+ html[data-valora-theme] .v2-main .v9941-journal .v7-journal-filter .field {min-width:0;margin:0}
+ html[data-valora-theme] .v2-main .v9941-journal .v7-journal-filter :is(input,select) {width:100%;min-width:0;min-height:42px;border:1px solid var(--v20-edge);border-radius:var(--v20-field-radius);background-color:var(--v20-field-bg);padding-inline:12px;box-sizing:border-box}
+ html[data-valora-theme] .v2-main .v9941-journal .v7-journal-filter select {appearance:none;padding-inline-end:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27m4 6 4 4 4-4%27 fill=%27none%27 stroke=%27%2353655f%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:16px 16px;background-position:right 14px center}
+ html[data-valora-theme] .v2-main .v9941-journal .v7-journal-filter [aria-invalid=true] {border-color:#b33939}
+ html[data-valora-theme] .v2-main .v9941-journal .v7-journal-filter :is(input,select):focus-visible {outline:2px solid var(--v20-accent);outline-offset:2px}
+ html[data-valora-theme] .v2-main .v9941-journal .v9941-export-actions {display:flex;flex-wrap:wrap;gap:6px}
+ html[data-valora-theme] .v2-main .v9941-journal .table-wrap {max-width:100%;overflow-x:auto}
+ html[data-valora-theme=classic] .v2-main .v9941-journal .table-wrap thead th {background:#eaf1ed}
+ html[data-valora-theme=purity] .v2-main .v9941-journal .table-wrap thead th {background:#edf3f5}
+ html[data-valora-theme=classic] .v2-main .v9941-journal .table-wrap tbody tr:nth-child(even),html[data-valora-theme=purity] .v2-main .v9941-journal .table-wrap tbody tr:nth-child(even) {background:#f5f8f7}
+ html[data-valora-theme=aura] .v2-main .v9941-journal .au-directory-workspace25 {grid-template-columns:minmax(200px,222px) minmax(0,1fr)!important;gap:12px;align-items:start}
+ html[data-valora-theme=aura] .v2-main .v9941-journal .au-directory-rail25 .v7-journal-filter {grid-template-columns:minmax(0,1fr)}
+ html[data-valora-theme=aura] .v2-main .v9941-journal .au-directory-rail25 .panel,html[data-valora-theme=aura] .v2-main .v9941-journal .au-directory-register25 .panel {background:#fcfbf9;border:1px solid #e1dcd7;border-radius:22px;padding:16px}
+ .au-journal-cards-v20 {display:grid;gap:12px;min-width:0}
+ .v20-journal-history {display:grid;gap:8px;list-style:none;margin:0;padding:0}
+ .v20-journal-history>li {display:grid;grid-template-columns:minmax(85px,.8fr) minmax(115px,1.4fr) minmax(130px,1fr) auto;gap:12px;align-items:center;background:#f1efed;border-radius:14px;padding:12px;min-width:0}
+ .v20-journal-history>li>* {min-width:0;overflow-wrap:anywhere}
+ .v20-journal-time,.v20-journal-identity,.v20-journal-amount {display:grid;gap:5px;font-size:13px}
+ .v20-journal-history small {font-size:11px;color:#62636a}
+ .v20-journal-time>span,.v20-journal-amount>strong {font-family:'Geist Mono Variable',monospace;font-variant-numeric:tabular-nums;font-size:12px;white-space:normal}
+ .v20-journal-amount>div {display:flex;gap:4px;flex-wrap:wrap}
+ .v20-journal-history .text-link {text-align:start;white-space:normal;overflow-wrap:anywhere}
+ .au-journal-cards-v20 {container-type:inline-size;container-name:v20journal}
+ @container v20journal (max-width:560px) {.v20-journal-history>li {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.v20-journal-row-action {justify-self:end}}
+ html[data-valora-theme=aura] .v2-main .v9941-journal {container-type:inline-size;container-name:v20journalpage}
+ @container v20journalpage (max-width:720px) {html[data-valora-theme=aura] .v2-main .v9941-journal .au-directory-workspace25 {grid-template-columns:minmax(0,1fr)!important}html[data-valora-theme=aura] .v2-main .v9941-journal .au-directory-rail25 .v7-journal-filter {grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}}
+ /* Contextual drawer: native dialog still owns focus, Escape and navigation. */
+ html[data-valora-theme] .v20-journal-drawer dialog.v9-drawer {width:min(444px,100vw)!important;max-width:100vw!important;padding:20px!important;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;gap:12px;max-height:100dvh}
+ html[data-valora-theme] .v20-journal-drawer dialog .total {display:grid;gap:9px;background:var(--v20-soft);color:var(--v20-ink);border-radius:var(--v20-radius);padding:16px;min-width:0}
+ html[data-valora-theme] .v20-journal-drawer dialog .total h1 {font-family:var(--v20-title-font);font-size:26px;margin:0;color:inherit;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;white-space:normal}
+ .v20-drawer-caption {font-size:11px;text-transform:uppercase;font-weight:600;color:var(--v20-muted)}
+ html[data-valora-theme] .v20-journal-drawer dialog .kv {min-width:0;gap:10px;border-bottom:1px solid var(--v20-edge);padding-block:10px}
+ html[data-valora-theme] .v20-journal-drawer dialog .kv strong {overflow-wrap:anywhere;min-width:0;white-space:normal}
+ html[data-valora-theme] .v20-journal-drawer dialog>.btn {width:100%;min-height:44px;margin-block:4px;border-radius:var(--v20-button-radius)}
+ html[data-valora-theme=aura] .v20-journal-drawer dialog.v9-drawer {width:min(432px,calc(100vw - 36px))!important;height:calc(100dvh - 36px)!important;max-height:calc(100dvh - 36px)!important;margin:18px 18px 18px auto!important;border-radius:24px!important;background:#fcfbf9}
+ @media(max-width:480px){html[data-valora-theme=aura] .v20-journal-drawer dialog.v9-drawer {width:min(432px,calc(100vw - 24px))!important;margin:12px 12px 12px auto!important;height:calc(100dvh - 24px)!important;max-height:calc(100dvh - 24px)!important}}
+}

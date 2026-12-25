@@ -1,0 +1,1778 @@
+
+> valora-fx@0.96.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: DEV23 scoped password reset revokes sessions, preserves role, masks credentials, and safely replays
+ok 1 - DEV23 scoped password reset revokes sessions, preserves role, masks credentials, and safely replays
+  ---
+  duration_ms: 800.35499
+  type: 'test'
+  ...
+# Subtest: DEV23 own password change invalidates stale admin reset preview
+ok 2 - DEV23 own password change invalidates stale admin reset preview
+  ---
+  duration_ms: 399.526775
+  type: 'test'
+  ...
+# Subtest: DEV51 currency analytics exact sums, distinct transaction per currency, scope, no draft or archive
+ok 3 - DEV51 currency analytics exact sums, distinct transaction per currency, scope, no draft or archive
+  ---
+  duration_ms: 7.496592
+  type: 'test'
+  ...
+# Subtest: DEV51 top currency follows active-day window, bounded ranking, stable ties and zero-data case
+ok 4 - DEV51 top currency follows active-day window, bounded ranking, stable ties and zero-data case
+  ---
+  duration_ms: 1.476094
+  type: 'test'
+  ...
+# Subtest: DEV55 archive search by actor/reason with scope and export metadata; active search unchanged
+ok 5 - DEV55 archive search by actor/reason with scope and export metadata; active search unchanged
+  ---
+  duration_ms: 11.561756
+  type: 'test'
+  ...
+# Subtest: DEV55 native archive search uses scoped JS collation and same result as domain
+ok 6 - DEV55 native archive search uses scoped JS collation and same result as domain
+  ---
+  duration_ms: 6.296445
+  type: 'test'
+  ...
+# Subtest: DEV27 archive preserves reason, WIB date and maker; filter, visibility, no balance movement
+ok 7 - DEV27 archive preserves reason, WIB date and maker; filter, visibility, no balance movement
+  ---
+  duration_ms: 11.998334
+  type: 'test'
+  ...
+# Subtest: DEV27 correction snapshot, no duplicate open case, stale approval rejected, no partial invalid mutation
+ok 8 - DEV27 correction snapshot, no duplicate open case, stale approval rejected, no partial invalid mutation
+  ---
+  duration_ms: 6.46591
+  type: 'test'
+  ...
+# Subtest: password auth HTTP: origin, cookie, RBAC, revocation, persona disabled
+ok 9 - password auth HTTP: origin, cookie, RBAC, revocation, persona disabled
+  ---
+  duration_ms: 458.322099
+  type: 'test'
+  ...
+# Subtest: DEV71 all 14 native scoped report contracts match domain rows, metrics, filters and hashes across roles/views
+ok 10 - DEV71 all 14 native scoped report contracts match domain rows, metrics, filters and hashes across roles/views
+  ---
+  duration_ms: 764.38244
+  type: 'test'
+  ...
+# Subtest: DEV71 payment group drilldown reconciles selected legs, distinct transactions and cross-scope rejection
+ok 11 - DEV71 payment group drilldown reconciles selected legs, distinct transactions and cross-scope rejection
+  ---
+  duration_ms: 547.410272
+  type: 'test'
+  ...
+# Subtest: DEV71 historical monitoring has calendar zero days, reconciles branch and date aggregates, exact scope and no mutations
+ok 12 - DEV71 historical monitoring has calendar zero days, reconciles branch and date aggregates, exact scope and no mutations
+  ---
+  duration_ms: 494.198783
+  type: 'test'
+  ...
+# Subtest: DEV71 review summary covers all scoped rows, page clamp, sort and SQL summary parity
+ok 13 - DEV71 review summary covers all scoped rows, page clamp, sort and SQL summary parity
+  ---
+  duration_ms: 1.971891
+  type: 'test'
+  ...
+# Subtest: DEV71 merge preview masked profile, dependencies, stale approval and preservation of historic references
+ok 14 - DEV71 merge preview masked profile, dependencies, stale approval and preservation of historic references
+  ---
+  duration_ms: 2.035396
+  type: 'test'
+  ...
+# Subtest: DEV71 non-object JSON null, false, zero and empty string cannot be silently treated as empty object
+ok 15 - DEV71 non-object JSON null, false, zero and empty string cannot be silently treated as empty object
+  ---
+  duration_ms: 24.531536
+  type: 'test'
+  ...
+# Subtest: DEV71 rate history is scoped, paged, exact old/new prices and WIB date range; stock detail keeps event reference
+ok 16 - DEV71 rate history is scoped, paged, exact old/new prices and WIB date range; stock detail keeps event reference
+  ---
+  duration_ms: 4.644858
+  type: 'test'
+  ...
+# Subtest: DEV72 invoice projection reconciles multicurrency, payment legs, role scope, and no write or PII leakage
+ok 17 - DEV72 invoice projection reconciles multicurrency, payment legs, role scope, and no write or PII leakage
+  ---
+  duration_ms: 562.312241
+  type: 'test'
+  ...
+# Subtest: DEV72 representative BNS and BNB changes reset document gate, split payment preview and draft remain scoped
+ok 18 - DEV72 representative BNS and BNB changes reset document gate, split payment preview and draft remain scoped
+  ---
+  duration_ms: 2.465314
+  type: 'test'
+  ...
+# Subtest: DEV72 cash movement and shift histories filter by scoped location and WIB dates, retain pagination and legacy shape
+ok 19 - DEV72 cash movement and shift histories filter by scoped location and WIB dates, retain pagination and legacy shape
+  ---
+  duration_ms: 480.206063
+  type: 'test'
+  ...
+# Subtest: DEV72 report currency filter selects whole transactions, preserves rows/metrics/drilldown and snapshot filter
+ok 20 - DEV72 report currency filter selects whole transactions, preserves rows/metrics/drilldown and snapshot filter
+  ---
+  duration_ms: 519.462431
+  type: 'test'
+  ...
+# Subtest: DEV72 CSV formula guards cover whitespace and Unicode control, quote delimiter and preserve integer strings
+ok 21 - DEV72 CSV formula guards cover whitespace and Unicode control, quote delimiter and preserve integer strings
+  ---
+  duration_ms: 0.867507
+  type: 'test'
+  ...
+# Subtest: DEV72 local backup rejects ambiguous integer encodings, duplicate canonical keys and unsafe map keys even with valid checksum
+ok 22 - DEV72 local backup rejects ambiguous integer encodings, duplicate canonical keys and unsafe map keys even with valid checksum
+  ---
+  duration_ms: 3.144798
+  type: 'test'
+  ...
+# Subtest: DEV73 KYC maker can withdraw only own pending version, no profile or balance mutation, history survives codec
+ok 23 - DEV73 KYC maker can withdraw only own pending version, no profile or balance mutation, history survives codec
+  ---
+  duration_ms: 12.188892
+  type: 'test'
+  ...
+# Subtest: DEV73 account status stale form is rejected and sessions are revoked only for target
+ok 24 - DEV73 account status stale form is rejected and sessions are revoked only for target
+  ---
+  duration_ms: 310.947645
+  type: 'test'
+  ...
+# Subtest: DEV73 duplicate location codes require branch on rename; no cash/stock mutation
+ok 25 - DEV73 duplicate location codes require branch on rename; no cash/stock mutation
+  ---
+  duration_ms: 1.279367
+  type: 'test'
+  ...
+# Subtest: DEV73 cash history sort globally before pagination, exact signed BigInt, invalid sort and scope rejected
+ok 26 - DEV73 cash history sort globally before pagination, exact signed BigInt, invalid sort and scope rejected
+  ---
+  duration_ms: 521.610667
+  type: 'test'
+  ...
+# Subtest: DEV73 ambiguous cookies fail closed and malformed tokens never authenticate
+ok 27 - DEV73 ambiguous cookies fail closed and malformed tokens never authenticate
+  ---
+  duration_ms: 13.550494
+  type: 'test'
+  ...
+# Subtest: DEV73 HTTP browser cross-origin metadata rejects same-site/none, loopback stays compatible, HTTPS cookie Secure
+ok 28 - DEV73 HTTP browser cross-origin metadata rejects same-site/none, loopback stays compatible, HTTPS cookie Secure
+  ---
+  duration_ms: 373.939623
+  type: 'test'
+  ...
+# Subtest: DEV74 synthetic representative registration scoped to CIF and location; readback, repeat protection, and financial invariants
+ok 29 - DEV74 synthetic representative registration scoped to CIF and location; readback, repeat protection, and financial invariants
+  ---
+  duration_ms: 21.930327
+  type: 'test'
+  ...
+# Subtest: DEV74 approved KYC history is ordered, masks identity and never includes pending/rejected proposals
+ok 30 - DEV74 approved KYC history is ordered, masks identity and never includes pending/rejected proposals
+  ---
+  duration_ms: 2.783934
+  type: 'test'
+  ...
+# Subtest: DEV74 independent cash variance review is append-only; self, scope, duplicate and legacy checks
+ok 31 - DEV74 independent cash variance review is append-only; self, scope, duplicate and legacy checks
+  ---
+  duration_ms: 3.277918
+  type: 'test'
+  ...
+# Subtest: DEV75 linked cash recount records new snapshot, never adjusts balances; scope, stale, duplicate and maker-reviewer controls
+ok 32 - DEV75 linked cash recount records new snapshot, never adjusts balances; scope, stale, duplicate and maker-reviewer controls
+  ---
+  duration_ms: 13.086484
+  type: 'test'
+  ...
+# Subtest: DEV75 analytic workflow filter matches report rows, aggregates, drilldown and export; policy gates retained
+ok 33 - DEV75 analytic workflow filter matches report rows, aggregates, drilldown and export; policy gates retained
+  ---
+  duration_ms: 525.208136
+  type: 'test'
+  ...
+# Subtest: DEV76 scoped report locations and receipt search agree with native read, snapshot and drilldown
+ok 34 - DEV76 scoped report locations and receipt search agree with native read, snapshot and drilldown
+  ---
+  duration_ms: 521.461742
+  type: 'test'
+  ...
+# Subtest: DEV76 operator display-name edit is versioned and audited, no credential or assignment change
+ok 35 - DEV76 operator display-name edit is versioned and audited, no credential or assignment change
+  ---
+  duration_ms: 312.692454
+  type: 'test'
+  ...
+# Subtest: DEV77 SQL grouped monitor preserves scoped date and branch totals, integer precision, empty days and role policy
+ok 36 - DEV77 SQL grouped monitor preserves scoped date and branch totals, integer precision, empty days and role policy
+  ---
+  duration_ms: 482.847342
+  type: 'test'
+  ...
+# Subtest: DEV77 API rejects unsupported methods and malformed loopback port without internal error; JSON security headers
+ok 37 - DEV77 API rejects unsupported methods and malformed loopback port without internal error; JSON security headers
+  ---
+  duration_ms: 26.035762
+  type: 'test'
+  ...
+# Subtest: DEV78 aggregate preview matches domain for all report views, scope, filters, empty periods and exact integer precision
+ok 38 - DEV78 aggregate preview matches domain for all report views, scope, filters, empty periods and exact integer precision
+  ---
+  duration_ms: 587.513851
+  type: 'test'
+  ...
+# Subtest: DEV78 SQL aggregate preview validates all filters before retrieving transaction groups
+ok 39 - DEV78 SQL aggregate preview validates all filters before retrieving transaction groups
+  ---
+  duration_ms: 1.889166
+  type: 'test'
+  ...
+# Subtest: DEV78 weekly and monthly recap preserves filtered totals, native hash, snapshot and drilldown
+ok 40 - DEV78 weekly and monthly recap preserves filtered totals, native hash, snapshot and drilldown
+  ---
+  duration_ms: 548.201222
+  type: 'test'
+  ...
+# Subtest: DEV79 typed document catalogue rehearsal preserves records, ordering and scoped role views
+ok 41 - DEV79 typed document catalogue rehearsal preserves records, ordering and scoped role views
+  ---
+  duration_ms: 8.451091
+  type: 'test'
+  ...
+# Subtest: DEV80 exact bank, legal and invoice template shadow checks, tenant isolation and historical order
+ok 42 - DEV80 exact bank, legal and invoice template shadow checks, tenant isolation and historical order
+  ---
+  duration_ms: 11.651714
+  type: 'test'
+  ...
+# Subtest: DEV80 admin invoice history is bounded, newest first, tenant-only, and does not change issued template records
+ok 43 - DEV80 admin invoice history is bounded, newest first, tenant-only, and does not change issued template records
+  ---
+  duration_ms: 3.032488
+  type: 'test'
+  ...
+# Subtest: DEV81 ALL analytical report exposes exact line volume and explicitly labeled maker metadata, retains legacy view and immutable snapshots
+ok 44 - DEV81 ALL analytical report exposes exact line volume and explicitly labeled maker metadata, retains legacy view and immutable snapshots
+  ---
+  duration_ms: 579.699008
+  type: 'test'
+  ...
+# Subtest: DEV81 wide PDF contains all analytical columns, page repeat and bounded limits
+ok 45 - DEV81 wide PDF contains all analytical columns, page repeat and bounded limits
+  ---
+  duration_ms: 572.831978
+  type: 'test'
+  ...
+# Subtest: DEV82 admin master audit field-level metadata, legacy events, bounds and scope
+ok 46 - DEV82 admin master audit field-level metadata, legacy events, bounds and scope
+  ---
+  duration_ms: 17.420483
+  type: 'test'
+  ...
+# Subtest: DEV82 representative lifecycle is scoped, versioned, maker-managed and append-only without financial effects
+ok 47 - DEV82 representative lifecycle is scoped, versioned, maker-managed and append-only without financial effects
+  ---
+  duration_ms: 7.077482
+  type: 'test'
+  ...
+# Subtest: DEV84 analytical stock and rates filter exact item rows and preserve scoped native reads and immutable snapshots
+ok 48 - DEV84 analytical stock and rates filter exact item rows and preserve scoped native reads and immutable snapshots
+  ---
+  duration_ms: 557.816224
+  type: 'test'
+  ...
+# Subtest: DEV84 item filter validation is strict and cannot be silently applied to legacy views or other reports
+ok 49 - DEV84 item filter validation is strict and cannot be silently applied to legacy views or other reports
+  ---
+  duration_ms: 1.254149
+  type: 'test'
+  ...
+# Subtest: DEV87 denomination filter matches all attributes on the same line, keeps whole transaction totals distinct and reconciles drilldown
+ok 50 - DEV87 denomination filter matches all attributes on the same line, keeps whole transaction totals distinct and reconciles drilldown
+  ---
+  duration_ms: 13.830584
+  type: 'test'
+  ...
+# Subtest: DEV87 payment method selects only matching legs, rejects out-of-filter group and preserves immutable export
+ok 51 - DEV87 payment method selects only matching legs, rejects out-of-filter group and preserves immutable export
+  ---
+  duration_ms: 14.077176
+  type: 'test'
+  ...
+# Subtest: DEV28 company main profile synthetic, scoped, versioned, shared settings not lost
+ok 52 - DEV28 company main profile synthetic, scoped, versioned, shared settings not lost
+  ---
+  duration_ms: 11.754537
+  type: 'test'
+  ...
+# Subtest: V03-001 strict ISO Gregorian calendar including leap and century
+ok 53 - V03-001 strict ISO Gregorian calendar including leap and century
+  ---
+  duration_ms: 1.018084
+  type: 'test'
+  ...
+# Subtest: V03-001 journal active/archive/export reject invalid calendar before returning data
+ok 54 - V03-001 journal active/archive/export reject invalid calendar before returning data
+  ---
+  duration_ms: 6.4001
+  type: 'test'
+  ...
+# Subtest: KYC profile pending then independent approval, immutable submitted snapshot and masked ID
+ok 55 - KYC profile pending then independent approval, immutable submitted snapshot and masked ID
+  ---
+  duration_ms: 1.958791
+  type: 'test'
+  ...
+# Subtest: KYC synthetic-only fields, invalid DOB, invalid identity reference and required BO
+ok 56 - KYC synthetic-only fields, invalid DOB, invalid identity reference and required BO
+  ---
+  duration_ms: 1.580961
+  type: 'test'
+  ...
+# Subtest: KYC duplicate pending, self approval, stale version, rejection preserves verified profile
+ok 57 - KYC duplicate pending, self approval, stale version, rejection preserves verified profile
+  ---
+  duration_ms: 2.560337
+  type: 'test'
+  ...
+# Subtest: KYC API role and tenant scope, no owner/customer granular access or raw ref in response
+ok 58 - KYC API role and tenant scope, no owner/customer granular access or raw ref in response
+  ---
+  duration_ms: 0.676169
+  type: 'test'
+  ...
+# Subtest: documents are separate metadata and verified only by independent reviewer
+ok 59 - documents are separate metadata and verified only by independent reviewer
+  ---
+  duration_ms: 0.733124
+  type: 'test'
+  ...
+# Subtest: five customer types and type filter, synthetic registration retained
+ok 60 - five customer types and type filter, synthetic registration retained
+  ---
+  duration_ms: 0.971213
+  type: 'test'
+  ...
+# Subtest: CIF merge maker-checker archives source, preserves identity and old transaction references
+ok 61 - CIF merge maker-checker archives source, preserves identity and old transaction references
+  ---
+  duration_ms: 1.749586
+  type: 'test'
+  ...
+# Subtest: CIF merge blocks active draft, mismatch type, other tenant and pending profile
+ok 62 - CIF merge blocks active draft, mismatch type, other tenant and pending profile
+  ---
+  duration_ms: 1.080217
+  type: 'test'
+  ...
+# Subtest: Watchlist and screening restricted, potential match distinct from confirmed
+ok 63 - Watchlist and screening restricted, potential match distinct from confirmed
+  ---
+  duration_ms: 0.950021
+  type: 'test'
+  ...
+# Subtest: Screening without candidate cannot confirm and invalid review leaves persisted state unchanged
+ok 64 - Screening without candidate cannot confirm and invalid review leaves persisted state unchanged
+  ---
+  duration_ms: 0.360904
+  type: 'test'
+  ...
+# Subtest: AML independent case types, TKM indicator required and no transaction/financial mutation
+ok 65 - AML independent case types, TKM indicator required and no transaction/financial mutation
+  ---
+  duration_ms: 0.841497
+  type: 'test'
+  ...
+# Subtest: KYC collections survive codec and JSON reload; legacy state initializes lazily
+ok 66 - KYC collections survive codec and JSON reload; legacy state initializes lazily
+  ---
+  duration_ms: 7.30579
+  type: 'test'
+  ...
+# Subtest: second Compliance account provisioned for legacy database without changing original account hash
+ok 67 - second Compliance account provisioned for legacy database without changing original account hash
+  ---
+  duration_ms: 389.033804
+  type: 'test'
+  ...
+# Subtest: HTTP dispatch: calendar error 422, KYC routes authenticated, origin still enforced
+ok 68 - HTTP dispatch: calendar error 422, KYC routes authenticated, origin still enforced
+  ---
+  duration_ms: 357.167587
+  type: 'test'
+  ...
+# Subtest: DEV88 CIF history keeps scope, merged source, legacy response, exact sort and full filtered summary
+ok 69 - DEV88 CIF history keeps scope, merged source, legacy response, exact sort and full filtered summary
+  ---
+  duration_ms: 5.706186
+  type: 'test'
+  ...
+# Subtest: DEV88 invalid history filters and out-of-scope CIF rejected, no data changed
+ok 70 - DEV88 invalid history filters and out-of-scope CIF rejected, no data changed
+  ---
+  duration_ms: 0.865113
+  type: 'test'
+  ...
+# Subtest: DEV16 directory legacy compatibility, stable scoped paging and summary
+ok 71 - DEV16 directory legacy compatibility, stable scoped paging and summary
+  ---
+  duration_ms: 5.132651
+  type: 'test'
+  ...
+# Subtest: DEV16 KYC filters and export identical across full filtered set, not page
+ok 72 - DEV16 KYC filters and export identical across full filtered set, not page
+  ---
+  duration_ms: 4.40792
+  type: 'test'
+  ...
+# Subtest: DEV16 filter rejects invalid status, sort and pagination, supports archive-only
+ok 73 - DEV16 filter rejects invalid status, sort and pagination, supports archive-only
+  ---
+  duration_ms: 0.533774
+  type: 'test'
+  ...
+# Subtest: DEV16 optional synthetic KYC metadata validated, versioned and preserved
+ok 74 - DEV16 optional synthetic KYC metadata validated, versioned and preserved
+  ---
+  duration_ms: 2.330932
+  type: 'test'
+  ...
+# Subtest: DEV16 report formatting preserves integer precision, source value and WIB calendar
+ok 75 - DEV16 report formatting preserves integer precision, source value and WIB calendar
+  ---
+  duration_ms: 6.397097
+  type: 'test'
+  ...
+# Subtest: DEV16 5000 synthetic CIF directory page, scope and total without transaction mutation
+ok 76 - DEV16 5000 synthetic CIF directory page, scope and total without transaction mutation
+  ---
+  duration_ms: 49.702881
+  type: 'test'
+  ...
+# Subtest: DEV60 approved region and birth date filters are scoped, inclusive and exclude organizations
+ok 77 - DEV60 approved region and birth date filters are scoped, inclusive and exclude organizations
+  ---
+  duration_ms: 6.698231
+  type: 'test'
+  ...
+# Subtest: DEV60 document status distinguishes record absence, mixed review, rejected and all verified; export matches filter
+ok 78 - DEV60 document status distinguishes record absence, mixed review, rejected and all verified; export matches filter
+  ---
+  duration_ms: 4.416172
+  type: 'test'
+  ...
+# Subtest: DEV60 scoped SQL profile and documentary metadata match domain without returning references
+ok 79 - DEV60 scoped SQL profile and documentary metadata match domain without returning references
+  ---
+  duration_ms: 1.564207
+  type: 'test'
+  ...
+# Subtest: BNS total exact and no financial effect in draft or preview
+ok 80 - BNS total exact and no financial effect in draft or preview
+  ---
+  duration_ms: 7.852618
+  type: 'test'
+  ...
+# Subtest: BNB grade per denomination exact
+ok 81 - BNB grade per denomination exact
+  ---
+  duration_ms: 1.531066
+  type: 'test'
+  ...
+# Subtest: submit reserves but no physical or cash movement
+ok 82 - submit reserves but no physical or cash movement
+  ---
+  duration_ms: 1.015891
+  type: 'test'
+  ...
+# Subtest: idempotency replay and conflict
+ok 83 - idempotency replay and conflict
+  ---
+  duration_ms: 1.378697
+  type: 'test'
+  ...
+# Subtest: stale version rejected
+ok 84 - stale version rejected
+  ---
+  duration_ms: 0.493663
+  type: 'test'
+  ...
+# Subtest: stock shortage prevents submit and counter consumption
+ok 85 - stock shortage prevents submit and counter consumption
+  ---
+  duration_ms: 0.770881
+  type: 'test'
+  ...
+# Subtest: rate version change rejected
+ok 86 - rate version change rejected
+  ---
+  duration_ms: 1.846562
+  type: 'test'
+  ...
+# Subtest: review gate, independent checker and reservation release
+ok 87 - review gate, independent checker and reservation release
+  ---
+  duration_ms: 1.246357
+  type: 'test'
+  ...
+# Subtest: required documents block submit
+ok 88 - required documents block submit
+  ---
+  duration_ms: 0.837061
+  type: 'test'
+  ...
+# Subtest: TKM requires indicator
+ok 89 - TKM requires indicator
+  ---
+  duration_ms: 0.98242
+  type: 'test'
+  ...
+# Subtest: cash split + bank separation + handover + policy gate
+ok 90 - cash split + bank separation + handover + policy gate
+  ---
+  duration_ms: 1.731388
+  type: 'test'
+  ...
+# Subtest: BNB cash shortage does not record payment or stock
+ok 91 - BNB cash shortage does not record payment or stock
+  ---
+  duration_ms: 0.804842
+  type: 'test'
+  ...
+# Subtest: BNB cash payout + physical receipt increases inventory
+ok 92 - BNB cash payout + physical receipt increases inventory
+  ---
+  duration_ms: 0.728047
+  type: 'test'
+  ...
+# Subtest: cross tenant, cross location, owner granular deny
+ok 93 - cross tenant, cross location, owner granular deny
+  ---
+  duration_ms: 0.844843
+  type: 'test'
+  ...
+# Subtest: archive draft only and no financial writes
+ok 94 - archive draft only and no financial writes
+  ---
+  duration_ms: 2.636922
+  type: 'test'
+  ...
+# Subtest: reconcile records variance without balance mutation
+ok 95 - reconcile records variance without balance mutation
+  ---
+  duration_ms: 0.238519
+  type: 'test'
+  ...
+# Subtest: invalid numeric decimal and mismatched allocation fail
+ok 96 - invalid numeric decimal and mismatched allocation fail
+  ---
+  duration_ms: 0.613173
+  type: 'test'
+  ...
+# Subtest: file store persists successful transaction and rolls back failed command
+ok 97 - file store persists successful transaction and rolls back failed command
+  ---
+  duration_ms: 5.49684
+  type: 'test'
+  ...
+# Subtest: DEV32 save and exit runs once under non-reentrant gate, persists before navigation
+ok 98 - DEV32 save and exit runs once under non-reentrant gate, persists before navigation
+  ---
+  duration_ms: 1.166116
+  type: 'test'
+  ...
+# Subtest: DEV32 failed save retains editor and releases gate for retry
+ok 99 - DEV32 failed save retains editor and releases gate for retry
+  ---
+  duration_ms: 0.47816
+  type: 'test'
+  ...
+# Subtest: DEV32 navigation failure after save propagates, does not replay mutation automatically
+ok 100 - DEV32 navigation failure after save propagates, does not replay mutation automatically
+  ---
+  duration_ms: 1.264114
+  type: 'test'
+  ...
+# Subtest: DEV52 BNS valuation invalidates plan without silently changing methods; reopen restores advisory only
+ok 101 - DEV52 BNS valuation invalidates plan without silently changing methods; reopen restores advisory only
+  ---
+  duration_ms: 9.827704
+  type: 'test'
+  ...
+# Subtest: DEV52 BNB valuation invalidates plan without silently changing methods; reopen restores advisory only
+ok 102 - DEV52 BNB valuation invalidates plan without silently changing methods; reopen restores advisory only
+  ---
+  duration_ms: 1.573009
+  type: 'test'
+  ...
+# Subtest: DEV52 initial draft retains default input and invalid allocation leaves persisted plan intact
+ok 103 - DEV52 initial draft retains default input and invalid allocation leaves persisted plan intact
+  ---
+  duration_ms: 0.919635
+  type: 'test'
+  ...
+# Subtest: QA-001: save current unsent BNB editor then reopen persisted 3 USD100 = Rp4.875.000
+ok 104 - QA-001: save current unsent BNB editor then reopen persisted 3 USD100 = Rp4.875.000
+  ---
+  duration_ms: 13.31021
+  type: 'test'
+  ...
+# Subtest: save unchanged denomination does not reset stored split plan
+ok 105 - save unchanged denomination does not reset stored split plan
+  ---
+  duration_ms: 1.578538
+  type: 'test'
+  ...
+# Subtest: failed active save rejects before close, no valid data overwritten
+ok 106 - failed active save rejects before close, no valid data overwritten
+  ---
+  duration_ms: 1.901284
+  type: 'test'
+  ...
+# Subtest: save info atomic checklist and creator TKM restore
+ok 107 - save info atomic checklist and creator TKM restore
+  ---
+  duration_ms: 0.652833
+  type: 'test'
+  ...
+# Subtest: cash partial settlement creates balanced clearing entry, no full HPP
+ok 108 - cash partial settlement creates balanced clearing entry, no full HPP
+  ---
+  duration_ms: 1.64005
+  type: 'test'
+  ...
+# Subtest: BNB ledger direction, no final accounting on handover
+ok 109 - BNB ledger direction, no final accounting on handover
+  ---
+  duration_ms: 1.51395
+  type: 'test'
+  ...
+# Subtest: cancel unpaid reservation releases without cash or physical movement, no repeat
+ok 110 - cancel unpaid reservation releases without cash or physical movement, no repeat
+  ---
+  duration_ms: 0.926616
+  type: 'test'
+  ...
+# Subtest: cancel after partial payment blocked, case review cannot auto reverse
+ok 111 - cancel after partial payment blocked, case review cannot auto reverse
+  ---
+  duration_ms: 1.337064
+  type: 'test'
+  ...
+# Subtest: shift opening, duplicate and discrepancy checks, close with pending blocked
+ok 112 - shift opening, duplicate and discrepancy checks, close with pending blocked
+  ---
+  duration_ms: 2.671074
+  type: 'test'
+  ...
+# Subtest: cash deposit and withdrawal scoped, stale and negative denied, idempotent balanced
+ok 113 - cash deposit and withdrawal scoped, stale and negative denied, idempotent balanced
+  ---
+  duration_ms: 1.388692
+  type: 'test'
+  ...
+# Subtest: stock transfer dispatch preserves reservations, distinct receiving actor, cannot duplicate
+ok 114 - stock transfer dispatch preserves reservations, distinct receiving actor, cannot duplicate
+  ---
+  duration_ms: 1.817218
+  type: 'test'
+  ...
+# Subtest: journal export scope, audit and date filter
+ok 115 - journal export scope, audit and date filter
+  ---
+  duration_ms: 1.355172
+  type: 'test'
+  ...
+# Subtest: normalized projection has tenant FK keys, line totals and two journal legs; state roundtrip
+ok 116 - normalized projection has tenant FK keys, line totals and two journal legs; state roundtrip
+  ---
+  duration_ms: 3.055964
+  type: 'test'
+  ...
+# Subtest: idempotency cannot replay after scope or role changed
+ok 117 - idempotency cannot replay after scope or role changed
+  ---
+  duration_ms: 0.466904
+  type: 'test'
+  ...
+# Subtest: cash pending queue is scoped, decreases with actual partial payment, no automatic debit
+ok 118 - cash pending queue is scoped, decreases with actual partial payment, no automatic debit
+  ---
+  duration_ms: 1.529574
+  type: 'test'
+  ...
+# Subtest: DEV31 delayed same-workspace reload preserves active modal
+ok 119 - DEV31 delayed same-workspace reload preserves active modal
+  ---
+  duration_ms: 0.746174
+  type: 'test'
+  ...
+# Subtest: DEV31 submit is exclusive, close blocked while saving, failure retains form
+ok 120 - DEV31 submit is exclusive, close blocked while saving, failure retains form
+  ---
+  duration_ms: 0.140972
+  type: 'test'
+  ...
+# Subtest: DEV31 navigation closes editor and stale token cannot close replacement
+ok 121 - DEV31 navigation closes editor and stale token cannot close replacement
+  ---
+  duration_ms: 0.146881
+  type: 'test'
+  ...
+# Subtest: salted hashes, correct password, no credentials exposed, revocable hashed session
+ok 122 - salted hashes, correct password, no credentials exposed, revocable hashed session
+  ---
+  duration_ms: 328.455606
+  type: 'test'
+  ...
+# Subtest: wrong password throttled and recovers after window
+ok 123 - wrong password throttled and recovers after window
+  ---
+  duration_ms: 537.523124
+  type: 'test'
+  ...
+# Subtest: password rotation invalidates all sessions
+ok 124 - password rotation invalidates all sessions
+  ---
+  duration_ms: 473.933209
+  type: 'test'
+  ...
+# Subtest: account disabled and changed role read from persistent account record
+ok 125 - account disabled and changed role read from persistent account record
+  ---
+  duration_ms: 322.190599
+  type: 'test'
+  ...
+# Subtest: state codec roundtrip preserves ordered positions and all maps
+ok 126 - state codec roundtrip preserves ordered positions and all maps
+  ---
+  duration_ms: 335.293731
+  type: 'test'
+  ...
+# Subtest: only Manager/Admin changes rates; stale version blocked; tenant B denied
+ok 127 - only Manager/Admin changes rates; stale version blocked; tenant B denied
+  ---
+  duration_ms: 4.303112
+  type: 'test'
+  ...
+# Subtest: stock adjustment preserves reserved and scope
+ok 128 - stock adjustment preserves reserved and scope
+  ---
+  duration_ms: 3.321563
+  type: 'test'
+  ...
+# Subtest: customer updates keep identity and forbid other tenants/roles
+ok 129 - customer updates keep identity and forbid other tenants/roles
+  ---
+  duration_ms: 0.481596
+  type: 'test'
+  ...
+# Subtest: analytics scope, no fake series
+ok 130 - analytics scope, no fake series
+  ---
+  duration_ms: 1.293338
+  type: 'test'
+  ...
+# Subtest: DEV68 JSON parser rejects nested prototype-sensitive keys and excessive depth while accepting normal imports
+ok 131 - DEV68 JSON parser rejects nested prototype-sensitive keys and excessive depth while accepting normal imports
+  ---
+  duration_ms: 20.521934
+  type: 'test'
+  ...
+# Subtest: DEV68 malformed UTF-8 body is rejected rather than silently replaced
+ok 132 - DEV68 malformed UTF-8 body is rejected rather than silently replaced
+  ---
+  duration_ms: 0.730941
+  type: 'test'
+  ...
+# Subtest: DEV68 internal PDF repeats snapshot period and scoped filter context on each page
+ok 133 - DEV68 internal PDF repeats snapshot period and scoped filter context on each page
+  ---
+  duration_ms: 3.699854
+  type: 'test'
+  ...
+# Subtest: HTTP runtime: login, scope, draft, submit, settlement, actual handover and persistence
+ok 134 - HTTP runtime: login, scope, draft, submit, settlement, actual handover and persistence
+  ---
+  duration_ms: 581.775625
+  type: 'test'
+  ...
+# Subtest: DEV12 PDF ASCII syntax, exact integer, escaped literal and valid xref offsets
+ok 135 - DEV12 PDF ASCII syntax, exact integer, escaped literal and valid xref offsets
+  ---
+  duration_ms: 2.248167
+  type: 'test'
+  ...
+# Subtest: DEV12 PDF pagination, unsupported unicode and unsafe archive checks
+ok 136 - DEV12 PDF pagination, unsupported unicode and unsafe archive checks
+  ---
+  duration_ms: 3.132408
+  type: 'test'
+  ...
+# Subtest: DEV13 global exact integer sort and filtered summary precede page slice
+ok 137 - DEV13 global exact integer sort and filtered summary precede page slice
+  ---
+  duration_ms: 1.982897
+  type: 'test'
+  ...
+# Subtest: DEV13 journal pagination scope and export entire filtered set
+ok 138 - DEV13 journal pagination scope and export entire filtered set
+  ---
+  duration_ms: 13.470031
+  type: 'test'
+  ...
+# Subtest: DEV89 calendar presets respect WIB midnight, Monday, leap dates and year rollover
+ok 139 - DEV89 calendar presets respect WIB midnight, Monday, leap dates and year rollover
+  ---
+  duration_ms: 1.802696
+  type: 'test'
+  ...
+# Subtest: DEV89 rankings preserve exact monetary order, deterministic ties, bound and input; scoped results only
+ok 140 - DEV89 rankings preserve exact monetary order, deterministic ties, bound and input; scoped results only
+  ---
+  duration_ms: 2.901461
+  type: 'test'
+  ...
+# Subtest: CSV supports quoted comma, escaped quote, CRLF, BOM; rejects malformed quote
+ok 141 - CSV supports quoted comma, escaped quote, CRLF, BOM; rejects malformed quote
+  ---
+  duration_ms: 1.855065
+  type: 'test'
+  ...
+# Subtest: sheet normalization exact headers, dates, safe integer, 500 rows and 501 rejection
+ok 142 - sheet normalization exact headers, dates, safe integer, 500 rows and 501 rejection
+  ---
+  duration_ms: 3.527895
+  type: 'test'
+  ...
+# Subtest: preview and atomic group commit creates draft only, split legs exact, no financial mutation
+ok 143 - preview and atomic group commit creates draft only, split legs exact, no financial mutation
+  ---
+  duration_ms: 8.978385
+  type: 'test'
+  ...
+# Subtest: valid groups commit while invalid group remains atomic and retry does not recreate successes
+ok 144 - valid groups commit while invalid group remains atomic and retry does not recreate successes
+  ---
+  duration_ms: 3.770419
+  type: 'test'
+  ...
+# Subtest: import external code dedupe tenant-wide, retry key and different tenant independence
+ok 145 - import external code dedupe tenant-wide, retry key and different tenant independence
+  ---
+  duration_ms: 2.735231
+  type: 'test'
+  ...
+# Subtest: import blocks archived CIF, historical, invalid date, stale rate, short BNS, mixed group and over-limit
+ok 146 - import blocks archived CIF, historical, invalid date, stale rate, short BNS, mixed group and over-limit
+  ---
+  duration_ms: 5.319934
+  type: 'test'
+  ...
+# Subtest: commit revalidates rate and blocked group can retry after stock restored
+ok 147 - commit revalidates rate and blocked group can retry after stock restored
+  ---
+  duration_ms: 2.696062
+  type: 'test'
+  ...
+# Subtest: imported draft cannot bypass review; requires checklist and preserves review after normal request
+ok 148 - imported draft cannot bypass review; requires checklist and preserves review after normal request
+  ---
+  duration_ms: 1.874143
+  type: 'test'
+  ...
+# Subtest: import batch owner, branch/location, tenant and role gates
+ok 149 - import batch owner, branch/location, tenant and role gates
+  ---
+  duration_ms: 2.084239
+  type: 'test'
+  ...
+# Subtest: catalog union exactly 14, owner aggregate-only, AML only compliance
+ok 150 - catalog union exactly 14, owner aggregate-only, AML only compliance
+  ---
+  duration_ms: 3.509767
+  type: 'test'
+  ...
+# Subtest: report aggregates distinct transactions, line and leg rows separately; exclude draft and tenant B
+ok 151 - report aggregates distinct transactions, line and leg rows separately; exclude draft and tenant B
+  ---
+  duration_ms: 4.336602
+  type: 'test'
+  ...
+# Subtest: immutable report snapshot scope, CSV export authorization and audit
+ok 152 - immutable report snapshot scope, CSV export authorization and audit
+  ---
+  duration_ms: 1.120708
+  type: 'test'
+  ...
+# Subtest: admin new branches, locations, denomination zero balances and tenant isolation
+ok 153 - admin new branches, locations, denomination zero balances and tenant isolation
+  ---
+  duration_ms: 1.203713
+  type: 'test'
+  ...
+# Subtest: admin account provisioning hash, scoped login, deactivation revokes session, prevents self/admin and tenant B changes
+ok 154 - admin account provisioning hash, scoped login, deactivation revokes session, prevents self/admin and tenant B changes
+  ---
+  duration_ms: 453.534121
+  type: 'test'
+  ...
+# Subtest: three separate integration identifiers, optimistic version, official gate stays blocked
+ok 155 - three separate integration identifiers, optimistic version, official gate stays blocked
+  ---
+  duration_ms: 0.493534
+  type: 'test'
+  ...
+# Subtest: operation collections roundtrip, relational projection contains new records and no credentials
+ok 156 - operation collections roundtrip, relational projection contains new records and no credentials
+  ---
+  duration_ms: 276.774555
+  type: 'test'
+  ...
+# Subtest: direct Teller draft read denied to other operator sharing same location
+ok 157 - direct Teller draft read denied to other operator sharing same location
+  ---
+  duration_ms: 0.773175
+  type: 'test'
+  ...
+# Subtest: new branch cannot reuse location code that legacy cash APIs resolve tenant-wide
+ok 158 - new branch cannot reuse location code that legacy cash APIs resolve tenant-wide
+  ---
+  duration_ms: 0.33193
+  type: 'test'
+  ...
+# Subtest: DEV 0.6 scoped branch report filter applies to aggregates and rejects other scope
+ok 159 - DEV 0.6 scoped branch report filter applies to aggregates and rejects other scope
+  ---
+  duration_ms: 0.803931
+  type: 'test'
+  ...
+# Subtest: DEV 0.6 branch filter respects stock, rate and customer report scope
+ok 160 - DEV 0.6 branch filter respects stock, rate and customer report scope
+  ---
+  duration_ms: 0.319782
+  type: 'test'
+  ...
+# Subtest: DEV 0.6 rename unit retains keys and balances, requires exact previous name and Admin tenant
+ok 161 - DEV 0.6 rename unit retains keys and balances, requires exact previous name and Admin tenant
+  ---
+  duration_ms: 0.476668
+  type: 'test'
+  ...
+# Subtest: DEV 0.6 reconciliation projection remains immutable and reconciled balances are not posted
+ok 162 - DEV 0.6 reconciliation projection remains immutable and reconciled balances are not posted
+  ---
+  duration_ms: 1.090813
+  type: 'test'
+  ...
+# Subtest: DEV17 stock movement details are scoped, signed, read-only and include adjustments
+ok 163 - DEV17 stock movement details are scoped, signed, read-only and include adjustments
+  ---
+  duration_ms: 8.833436
+  type: 'test'
+  ...
+# Subtest: DEV17 transfer history includes receipt in receiving scope but no other location event
+ok 164 - DEV17 transfer history includes receipt in receiving scope but no other location event
+  ---
+  duration_ms: 1.315481
+  type: 'test'
+  ...
+# Subtest: DEV17 stock history includes opening import and per-denomination handover; WIB date filter
+ok 165 - DEV17 stock history includes opening import and per-denomination handover; WIB date filter
+  ---
+  duration_ms: 1.969186
+  type: 'test'
+  ...
+# Subtest: DEV18 physical count records variance without moving financial balances and retry is idempotent
+ok 166 - DEV18 physical count records variance without moving financial balances and retry is idempotent
+  ---
+  duration_ms: 6.592111
+  type: 'test'
+  ...
+# Subtest: DEV18 count rejects stale, duplicate, incomplete, cross-scope and malformed input
+ok 167 - DEV18 count rejects stale, duplicate, incomplete, cross-scope and malformed input
+  ---
+  duration_ms: 1.356914
+  type: 'test'
+  ...
+# Subtest: DEV18 branch monitor respects tenant and branch scope and uses exact cash totals
+ok 168 - DEV18 branch monitor respects tenant and branch scope and uses exact cash totals
+  ---
+  duration_ms: 2.88802
+  type: 'test'
+  ...
+# Subtest: DEV19 stock count history filters WIB and status, paginates, and detail survives codec roundtrip
+ok 169 - DEV19 stock count history filters WIB and status, paginates, and detail survives codec roundtrip
+  ---
+  duration_ms: 8.110468
+  type: 'test'
+  ...
+# Subtest: DEV19 history invalid filter and empty page behavior
+ok 170 - DEV19 history invalid filter and empty page behavior
+  ---
+  duration_ms: 0.708247
+  type: 'test'
+  ...
+# Subtest: DEV19 5000 synthetic drafts workload maintains tenant separation, no posting and refuses reuse
+ok 171 - DEV19 5000 synthetic drafts workload maintains tenant separation, no posting and refuses reuse
+  ---
+  duration_ms: 826.654458
+  type: 'test'
+  ...
+# Subtest: DEV22 master lifecycle restricts scope, version, active positions and duplicate status; inactive stock adjustments blocked
+ok 172 - DEV22 master lifecycle restricts scope, version, active positions and duplicate status; inactive stock adjustments blocked
+  ---
+  duration_ms: 8.539314
+  type: 'test'
+  ...
+# Subtest: DEV22 master cannot be disabled with active draft or in-transit dependency; history retained
+ok 173 - DEV22 master cannot be disabled with active draft or in-transit dependency; history retained
+  ---
+  duration_ms: 1.576165
+  type: 'test'
+  ...
+# Subtest: DEV22 independent variance review is append-only, scoped and idempotent with no financial effect
+ok 174 - DEV22 independent variance review is append-only, scoped and idempotent with no financial effect
+  ---
+  duration_ms: 6.518068
+  type: 'test'
+  ...
+# Subtest: DEV21 monitoring menu grants only Manager/Admin and matches server authorization
+ok 175 - DEV21 monitoring menu grants only Manager/Admin and matches server authorization
+  ---
+  duration_ms: 1.279298
+  type: 'test'
+  ...
+# Subtest: Next internal URL localhost, browser 127.0.0.1
+ok 176 - Next internal URL localhost, browser 127.0.0.1
+  ---
+  duration_ms: 327.056999
+  type: 'test'
+  ...
+# Subtest: Next internal URL 127.0.0.1, browser localhost
+ok 177 - Next internal URL 127.0.0.1, browser localhost
+  ---
+  duration_ms: 2.499936
+  type: 'test'
+  ...
+# Subtest: foreign origin denied
+ok 178 - foreign origin denied
+  ---
+  duration_ms: 0.627355
+  type: 'test'
+  ...
+# Subtest: different port denied
+ok 179 - different port denied
+  ---
+  duration_ms: 0.379472
+  type: 'test'
+  ...
+# Subtest: different loopback host not same browser origin
+ok 180 - different loopback host not same browser origin
+  ---
+  duration_ms: 0.83643
+  type: 'test'
+  ...
+# Subtest: DEV08 assignment changes scope, revokes session, records audit and rejects stale/admin/other tenant
+ok 181 - DEV08 assignment changes scope, revokes session, records audit and rejects stale/admin/other tenant
+  ---
+  duration_ms: 309.208743
+  type: 'test'
+  ...
+# Subtest: DEV08 assignment refuses existing drafts, shift and incorrect location
+ok 182 - DEV08 assignment refuses existing drafts, shift and incorrect location
+  ---
+  duration_ms: 291.568551
+  type: 'test'
+  ...
+# Subtest: DEV08 issued invoice display version frozen, preview counter unchanged, no official numbering change
+ok 183 - DEV08 issued invoice display version frozen, preview counter unchanged, no official numbering change
+  ---
+  duration_ms: 6.75861
+  type: 'test'
+  ...
+# Subtest: DEV08 representative requires synthetic reference, forces checklist and independent review
+ok 184 - DEV08 representative requires synthetic reference, forces checklist and independent review
+  ---
+  duration_ms: 1.405987
+  type: 'test'
+  ...
+# Subtest: DEV08 all 14 extended reports are available only in role scope; v2 compatible
+ok 185 - DEV08 all 14 extended reports are available only in role scope; v2 compatible
+  ---
+  duration_ms: 8.753807
+  type: 'test'
+  ...
+# Subtest: DEV08 detailed ALL and payment subtotals tie to transaction; snapshot frozen
+ok 186 - DEV08 detailed ALL and payment subtotals tie to transaction; snapshot frozen
+  ---
+  duration_ms: 2.079693
+  type: 'test'
+  ...
+# Subtest: DEV08 rich history 84 settled transactions, 14 business days, three branches, ledger/stock/cash reconcile
+ok 187 - DEV08 rich history 84 settled transactions, 14 business days, three branches, ledger/stock/cash reconcile
+  ---
+  duration_ms: 520.052899
+  type: 'test'
+  ...
+# Subtest: DEV08 clock isolated and future blocked, API draft ignores supplied date
+ok 188 - DEV08 clock isolated and future blocked, API draft ignores supplied date
+  ---
+  duration_ms: 0.746575
+  type: 'test'
+  ...
+# Subtest: DEV96 canonical delta batches preserve exact JSON semantics, keys, UTF8 byte bounds and operation ordering
+ok 189 - DEV96 canonical delta batches preserve exact JSON semantics, keys, UTF8 byte bounds and operation ordering
+  ---
+  duration_ms: 83.765723
+  type: 'test'
+  ...
+# Subtest: DEV96 failed native SQL rollback discards connection and preserves original request error
+ok 190 - DEV96 failed native SQL rollback discards connection and preserves original request error
+  ---
+  duration_ms: 0.553284
+  type: 'test'
+  ...
+# Subtest: DEV14 codec detaches nested arrays/maps/counter and detects in-place changes
+ok 191 - DEV14 codec detaches nested arrays/maps/counter and detects in-place changes
+  ---
+  duration_ms: 320.274883
+  type: 'test'
+  ...
+# Subtest: DEV14 JSONB comparison ignores object order but detects nested changes and array order
+ok 192 - DEV14 JSONB comparison ignores object order but detects nested changes and array order
+  ---
+  duration_ms: 0.234082
+  type: 'test'
+  ...
+# Subtest: DEV14 canonical readback fails on lost update, removed row, extra row and metadata drift
+ok 193 - DEV14 canonical readback fails on lost update, removed row, extra row and metadata drift
+  ---
+  duration_ms: 3.547114
+  type: 'test'
+  ...
+# Subtest: DEV14 multi-commit serialized regression: both FX directions, review, ledger, screening, admin, opening
+ok 194 - DEV14 multi-commit serialized regression: both FX directions, review, ledger, screening, admin, opening
+  ---
+  duration_ms: 477.440282
+  type: 'test'
+  ...
+# Subtest: DEV13 storage selection explicit and fails closed
+ok 195 - DEV13 storage selection explicit and fails closed
+  ---
+  duration_ms: 0.905824
+  type: 'test'
+  ...
+# Subtest: DEV13 transfer URL guards scope, loopback and names
+ok 196 - DEV13 transfer URL guards scope, loopback and names
+  ---
+  duration_ms: 0.764972
+  type: 'test'
+  ...
+# Subtest: DEV13 normalized transfer preserves credentials, commands, order and financial data, invalidates sessions
+ok 197 - DEV13 normalized transfer preserves credentials, commands, order and financial data, invalidates sessions
+  ---
+  duration_ms: 316.2368
+  type: 'test'
+  ...
+# Subtest: DEV13 pristine check protects modified master, stock, cash and accounts
+ok 198 - DEV13 pristine check protects modified master, stock, cash and accounts
+  ---
+  duration_ms: 293.704718
+  type: 'test'
+  ...
+# Subtest: DEV13 transfer readback verified and refuses second import
+ok 199 - DEV13 transfer readback verified and refuses second import
+  ---
+  duration_ms: 9.416154
+  type: 'test'
+  ...
+# Subtest: DEV13 malformed state rejects duplicate records and invalid balance
+ok 200 - DEV13 malformed state rejects duplicate records and invalid balance
+  ---
+  duration_ms: 0.675297
+  type: 'test'
+  ...
+# Subtest: DEV09 catalog versioning, RBAC, builtins and tenant isolation
+ok 201 - DEV09 catalog versioning, RBAC, builtins and tenant isolation
+  ---
+  duration_ms: 7.214327
+  type: 'test'
+  ...
+# Subtest: DEV09 metadata catalog deactivation preserves existing record and review
+ok 202 - DEV09 metadata catalog deactivation preserves existing record and review
+  ---
+  duration_ms: 3.96319
+  type: 'test'
+  ...
+# Subtest: DEV09 favorites personal, scoped, versioned and never alter rate or cash
+ok 203 - DEV09 favorites personal, scoped, versioned and never alter rate or cash
+  ---
+  duration_ms: 319.833193
+  type: 'test'
+  ...
+# Subtest: DEV09 catalog and favorites survive state codec and projection
+ok 204 - DEV09 catalog and favorites survive state codec and projection
+  ---
+  duration_ms: 315.581512
+  type: 'test'
+  ...
+# Subtest: DEV09 CIF export explicit permission and audit, no identity or KYC fields
+ok 205 - DEV09 CIF export explicit permission and audit, no identity or KYC fields
+  ---
+  duration_ms: 1.269843
+  type: 'test'
+  ...
+# Subtest: DEV09 customer history does not expose same-counter drafts to another teller
+ok 206 - DEV09 customer history does not expose same-counter drafts to another teller
+  ---
+  duration_ms: 2.026613
+  type: 'test'
+  ...
+# Subtest: DEV09 journal currency and payment filters combined before pagination
+ok 207 - DEV09 journal currency and payment filters combined before pagination
+  ---
+  duration_ms: 1.203062
+  type: 'test'
+  ...
+# Subtest: DEV09 sorting preserves exact integer precision and numeric ordering
+ok 208 - DEV09 sorting preserves exact integer precision and numeric ordering
+  ---
+  duration_ms: 0.307353
+  type: 'test'
+  ...
+# Subtest: DEV10 customer file schema, limits, no silent numeric conversion
+ok 209 - DEV10 customer file schema, limits, no silent numeric conversion
+  ---
+  duration_ms: 1.721273
+  type: 'test'
+  ...
+# Subtest: DEV10 CIF preview is nonfinancial; malformed/duplicate rows blocked and invalid raw input discarded
+ok 210 - DEV10 CIF preview is nonfinancial; malformed/duplicate rows blocked and invalid raw input discarded
+  ---
+  duration_ms: 5.530552
+  type: 'test'
+  ...
+# Subtest: DEV10 CIF commit revalidates cross-batch and archived duplicates; same-name match conservative
+ok 211 - DEV10 CIF commit revalidates cross-batch and archived duplicates; same-name match conservative
+  ---
+  duration_ms: 1.20156
+  type: 'test'
+  ...
+# Subtest: DEV10 CIF import permission, actor isolation and branch scope
+ok 212 - DEV10 CIF import permission, actor isolation and branch scope
+  ---
+  duration_ms: 1.442293
+  type: 'test'
+  ...
+# Subtest: DEV10 inert document attachment and independent review; checksum and scope on every audited download
+ok 213 - DEV10 inert document attachment and independent review; checksum and scope on every audited download
+  ---
+  duration_ms: 4.368841
+  type: 'test'
+  ...
+# Subtest: DEV10 document validation rejects markup, oversize, real ID-like numbers, missing consent
+ok 214 - DEV10 document validation rejects markup, oversize, real ID-like numbers, missing consent
+  ---
+  duration_ms: 0.523779
+  type: 'test'
+  ...
+# Subtest: DEV10 backup and typed projections preserve new metadata but projection excludes content
+ok 215 - DEV10 backup and typed projections preserve new metadata but projection excludes content
+  ---
+  duration_ms: 307.632116
+  type: 'test'
+  ...
+# Subtest: DEV10 XLSX explicit string cells preserve precision and neutralize formula injection
+ok 216 - DEV10 XLSX explicit string cells preserve precision and neutralize formula injection
+  ---
+  duration_ms: 1.187169
+  type: 'test'
+  ...
+# Subtest: DEV10 legal and bank metadata versioned, admin only, no financial side effect
+ok 217 - DEV10 legal and bank metadata versioned, admin only, no financial side effect
+  ---
+  duration_ms: 1.932892
+  type: 'test'
+  ...
+# Subtest: DEV11 opening preview and atomic commit only for unused zero location; min and audit
+ok 218 - DEV11 opening preview and atomic commit only for unused zero location; min and audit
+  ---
+  duration_ms: 360.141007
+  type: 'test'
+  ...
+# Subtest: DEV11 opening revalidates whole batch and scope, refuses overwrite, duplicate and stale preview
+ok 219 - DEV11 opening revalidates whole batch and scope, refuses overwrite, duplicate and stale preview
+  ---
+  duration_ms: 322.911909
+  type: 'test'
+  ...
+# Subtest: DEV11 opening idempotency and projection roundtrip plus restore
+ok 220 - DEV11 opening idempotency and projection roundtrip plus restore
+  ---
+  duration_ms: 316.996562
+  type: 'test'
+  ...
+# Subtest: DEV11 review edit is metadata only, pending and optimistic version; no financial effect
+ok 221 - DEV11 review edit is metadata only, pending and optimistic version; no financial effect
+  ---
+  duration_ms: 3.657029
+  type: 'test'
+  ...
+# Subtest: DEV11 TKM reviewer flag is additive, candidate only, hidden from teller; independent review
+ok 222 - DEV11 TKM reviewer flag is additive, candidate only, hidden from teller; independent review
+  ---
+  duration_ms: 2.952217
+  type: 'test'
+  ...
+# Subtest: DEV11 invoice ZIP authorized, filter scoped, no counter change and escaped HTML
+ok 223 - DEV11 invoice ZIP authorized, filter scoped, no counter change and escaped HTML
+  ---
+  duration_ms: 3.991723
+  type: 'test'
+  ...
+# Subtest: DEV11 report stock minimum matches inventory; reviewer TKM feeds internal report only
+ok 224 - DEV11 report stock minimum matches inventory; reviewer TKM feeds internal report only
+  ---
+  duration_ms: 310.632766
+  type: 'test'
+  ...
+# Subtest: DEV12 PDF ZIP preserves scope, eligible state, audit and HTML compatibility
+ok 225 - DEV12 PDF ZIP preserves scope, eligible state, audit and HTML compatibility
+  ---
+  duration_ms: 3.858352
+  type: 'test'
+  ...
+# Subtest: DEV12 journal review and physical filters combined, scoped and exported
+ok 226 - DEV12 journal review and physical filters combined, scoped and exported
+  ---
+  duration_ms: 3.124958
+  type: 'test'
+  ...
+# Subtest: DEV12 unsupported PDF text fails before audit event; HTML fallback remains
+ok 227 - DEV12 unsupported PDF text fails before audit event; HTML fallback remains
+  ---
+  duration_ms: 1.99146
+  type: 'test'
+  ...
+# Subtest: DEV33 scoped stock advisory excludes inactive rates, preserves exact stock and no mutations
+ok 228 - DEV33 scoped stock advisory excludes inactive rates, preserves exact stock and no mutations
+  ---
+  duration_ms: 6.009022
+  type: 'test'
+  ...
+# Subtest: DEV34 registration period in WIB, missing date excluded, export and native read match directory
+ok 229 - DEV34 registration period in WIB, missing date excluded, export and native read match directory
+  ---
+  duration_ms: 6.700514
+  type: 'test'
+  ...
+# Subtest: DEV34 expiry is advisory only, not approval or eligibility mutation
+ok 230 - DEV34 expiry is advisory only, not approval or eligibility mutation
+  ---
+  duration_ms: 2.872788
+  type: 'test'
+  ...
+# Subtest: DEV35 coordinates require valid pair and synthetic scoped admin, preserve old client and projection
+ok 231 - DEV35 coordinates require valid pair and synthetic scoped admin, preserve old client and projection
+  ---
+  duration_ms: 4.865269
+  type: 'test'
+  ...
+# Subtest: DEV36 duplicate location codes cannot silently select first branch, stale reconciliation rejected
+ok 232 - DEV36 duplicate location codes cannot silently select first branch, stale reconciliation rejected
+  ---
+  duration_ms: 1.767552
+  type: 'test'
+  ...
+# Subtest: DEV36 physical count never combines two branches under same location code
+ok 233 - DEV36 physical count never combines two branches under same location code
+  ---
+  duration_ms: 2.163499
+  type: 'test'
+  ...
+# Subtest: DEV37 case period is case date not transaction business date, direction scoped and no policy activation
+ok 234 - DEV37 case period is case date not transaction business date, direction scoped and no policy activation
+  ---
+  duration_ms: 0.867667
+  type: 'test'
+  ...
+# Subtest: DEV37 aggregated report preserves exact integers and order
+ok 235 - DEV37 aggregated report preserves exact integers and order
+  ---
+  duration_ms: 0.273121
+  type: 'test'
+  ...
+# Subtest: DEV38 reconciliation directory filters WIB date/status, scopes and paginates, native query parameterized
+ok 236 - DEV38 reconciliation directory filters WIB date/status, scopes and paginates, native query parameterized
+  ---
+  duration_ms: 2.209649
+  type: 'test'
+  ...
+# Subtest: DEV50 CIF filters use approved profile, not pending proposal, with scope and matching export
+ok 237 - DEV50 CIF filters use approved profile, not pending proposal, with scope and matching export
+  ---
+  duration_ms: 7.593369
+  type: 'test'
+  ...
+# Subtest: DEV50 native customer profile filters query only permitted tenant, branch and approved fields
+ok 238 - DEV50 native customer profile filters query only permitted tenant, branch and approved fields
+  ---
+  duration_ms: 1.591337
+  type: 'test'
+  ...
+# Subtest: DEV50 no filter includes customers without approved KYC and preserves status counters
+ok 239 - DEV50 no filter includes customers without approved KYC and preserves status counters
+  ---
+  duration_ms: 0.288755
+  type: 'test'
+  ...
+# Subtest: DEV50 multiple synthetic TKM indicators roundtrip for BNS and BNB, preserve review gate, legacy field supported
+ok 240 - DEV50 multiple synthetic TKM indicators roundtrip for BNS and BNB, preserve review gate, legacy field supported
+  ---
+  duration_ms: 4.569263
+  type: 'test'
+  ...
+# Subtest: DEV93 balance shadow preserves exact numerics, original timestamp spelling and canonical ordering
+ok 241 - DEV93 balance shadow preserves exact numerics, original timestamp spelling and canonical ordering
+  ---
+  duration_ms: 7.387029
+  type: 'test'
+  ...
+# Subtest: DEV93 rich balance reconstruction rejects inconsistent denomination references even when both sides match
+ok 242 - DEV93 rich balance reconstruction rejects inconsistent denomination references even when both sides match
+  ---
+  duration_ms: 515.305772
+  type: 'test'
+  ...
+# Subtest: DEV92 combined reconciliation requires all exact checks and 38 unique projection results, returns counts only
+ok 243 - DEV92 combined reconciliation requires all exact checks and 38 unique projection results, returns counts only
+  ---
+  duration_ms: 1.762846
+  type: 'test'
+  ...
+# Subtest: DEV92 combined write rehearsal is QA-only and prevents persistence/commit on drift
+ok 244 - DEV92 combined write rehearsal is QA-only and prevents persistence/commit on drift
+  ---
+  duration_ms: 0.851223
+  type: 'test'
+  ...
+# Subtest: DEV91 catalogue rehearsal is opt-in, local QA-only, and fails before/after persistence
+ok 245 - DEV91 catalogue rehearsal is opt-in, local QA-only, and fails before/after persistence
+  ---
+  duration_ms: 2.084741
+  type: 'test'
+  ...
+# Subtest: DEV91 exact favorites shadow preserves actor scope, order, inactive versions and rejects drift
+ok 246 - DEV91 exact favorites shadow preserves actor scope, order, inactive versions and rejects drift
+  ---
+  duration_ms: 5.979458
+  type: 'test'
+  ...
+# Subtest: DEV53 CONSOLIDATED group drilldown matches unique aggregate and scoped payment filters
+ok 247 - DEV53 CONSOLIDATED group drilldown matches unique aggregate and scoped payment filters
+  ---
+  duration_ms: 533.037994
+  type: 'test'
+  ...
+# Subtest: DEV53 SUMMARY group drilldown matches unique aggregate and scoped payment filters
+ok 248 - DEV53 SUMMARY group drilldown matches unique aggregate and scoped payment filters
+  ---
+  duration_ms: 534.21384
+  type: 'test'
+  ...
+# Subtest: DEV53 drilldown denies owner/teller/compliance/other tenant and rejects stale or invalid group
+ok 249 - DEV53 drilldown denies owner/teller/compliance/other tenant and rejects stale or invalid group
+  ---
+  duration_ms: 469.230763
+  type: 'test'
+  ...
+# Subtest: DEV15 all 14 analytical reports have stable fingerprint and role scopes
+ok 250 - DEV15 all 14 analytical reports have stable fingerprint and role scopes
+  ---
+  duration_ms: 25.053461
+  type: 'test'
+  ...
+# Subtest: DEV15 exact filtered financial metrics
+ok 251 - DEV15 exact filtered financial metrics
+  ---
+  duration_ms: 501.933587
+  type: 'test'
+  ...
+# Subtest: DEV15 stale snapshot rejected, existing snapshot immutable
+ok 252 - DEV15 stale snapshot rejected, existing snapshot immutable
+  ---
+  duration_ms: 1.92493
+  type: 'test'
+  ...
+# Subtest: DEV15 rejects unsupported filters and normalizes LKU period
+ok 253 - DEV15 rejects unsupported filters and normalizes LKU period
+  ---
+  duration_ms: 1.086087
+  type: 'test'
+  ...
+# Subtest: DEV15 WIB end date inclusive for events and CIF
+ok 254 - DEV15 WIB end date inclusive for events and CIF
+  ---
+  duration_ms: 1.215511
+  type: 'test'
+  ...
+# Subtest: DEV15 PDF internal repeats headers, preserves rows and guards format
+ok 255 - DEV15 PDF internal repeats headers, preserves rows and guards format
+  ---
+  duration_ms: 7.141428
+  type: 'test'
+  ...
+# Subtest: DEV65 denomination drilldown reconciles every group, unique count and selected subtotal
+ok 256 - DEV65 denomination drilldown reconciles every group, unique count and selected subtotal
+  ---
+  duration_ms: 544.354211
+  type: 'test'
+  ...
+# Subtest: DEV65 denomination drilldown counts transaction once even with multiple matching lines and does not attribute full payment to denomination
+ok 257 - DEV65 denomination drilldown counts transaction once even with multiple matching lines and does not attribute full payment to denomination
+  ---
+  duration_ms: 0.240923
+  type: 'test'
+  ...
+# Subtest: DEV70 every analytical report snapshot preserves exact preview rows, enforces export and owner scope on rich data
+ok 258 - DEV70 every analytical report snapshot preserves exact preview rows, enforces export and owner scope on rich data
+  ---
+  duration_ms: 556.591572
+  type: 'test'
+  ...
+# Subtest: DEV66 review filters preserve pending scope, inclusive dates and unpaged compatibility
+ok 259 - DEV66 review filters preserve pending scope, inclusive dates and unpaged compatibility
+  ---
+  duration_ms: 4.677797
+  type: 'test'
+  ...
+# Subtest: DEV66 SQL review pagination uses bound date/status values and matches scope without fetching entire queue
+ok 260 - DEV66 SQL review pagination uses bound date/status values and matches scope without fetching entire queue
+  ---
+  duration_ms: 1.045164
+  type: 'test'
+  ...
+# Subtest: DEV07 HTTP security, concurrency and simulation gate
+ok 261 - DEV07 HTTP security, concurrency and simulation gate
+  ---
+  duration_ms: 372.31772
+  type: 'test'
+  ...
+# Subtest: DEV07 bounded streaming rejects oversized body without content length
+ok 262 - DEV07 bounded streaming rejects oversized body without content length
+  ---
+  duration_ms: 22.690231
+  type: 'test'
+  ...
+# Subtest: DEV07 rejects non-JSON, malformed JSON, array body and accepts valid JSON
+ok 263 - DEV07 rejects non-JSON, malformed JSON, array body and accepts valid JSON
+  ---
+  duration_ms: 2.650653
+  type: 'test'
+  ...
+# Subtest: DEV07 duplicate and dangerous query names rejected
+ok 264 - DEV07 duplicate and dangerous query names rejected
+  ---
+  duration_ms: 0.637911
+  type: 'test'
+  ...
+# Subtest: DEV07 optional pagination filters scope before slicing; legacy array unchanged
+ok 265 - DEV07 optional pagination filters scope before slicing; legacy array unchanged
+  ---
+  duration_ms: 17.391208
+  type: 'test'
+  ...
+# Subtest: DEV07 audit pagination excludes sensitive details; query bounded by scope
+ok 266 - DEV07 audit pagination excludes sensitive details; query bounded by scope
+  ---
+  duration_ms: 0.96971
+  type: 'test'
+  ...
+# Subtest: DEV07 writer mutex fails closed and releases on rollback
+ok 267 - DEV07 writer mutex fails closed and releases on rollback
+  ---
+  duration_ms: 7.596783
+  type: 'test'
+  ...
+# Subtest: DEV07 restore checks checksum, invariants, never overwrites, revokes session
+ok 268 - DEV07 restore checks checksum, invariants, never overwrites, revokes session
+  ---
+  duration_ms: 378.868534
+  type: 'test'
+  ...
+# Subtest: DEV07 unknown username throttle shares a bounded bucket
+ok 269 - DEV07 unknown username throttle shares a bounded bucket
+  ---
+  duration_ms: 554.880137
+  type: 'test'
+  ...
+# Subtest: DEV07 role dashboard distinct, minimal and tenant isolated
+ok 270 - DEV07 role dashboard distinct, minimal and tenant isolated
+  ---
+  duration_ms: 283.934818
+  type: 'test'
+  ...
+# Subtest: DEV07 idempotency repeat same draft; different payload rejects; no double posting
+ok 271 - DEV07 idempotency repeat same draft; different payload rejects; no double posting
+  ---
+  duration_ms: 0.90956
+  type: 'test'
+  ...
+# Subtest: DEV07 codec preserves large journal ordering and scope
+ok 272 - DEV07 codec preserves large journal ordering and scope
+  ---
+  duration_ms: 87.603289
+  type: 'test'
+  ...
+# Subtest: DEV94 rejects malformed encoding, control query, nonfinite nested JSON and inconsistent declared body length
+ok 273 - DEV94 rejects malformed encoding, control query, nonfinite nested JSON and inconsistent declared body length
+  ---
+  duration_ms: 9.308372
+  type: 'test'
+  ...
+# Subtest: DEV94 API read/write host and origin boundaries, ambiguous paths and public read isolation
+ok 274 - DEV94 API read/write host and origin boundaries, ambiguous paths and public read isolation
+  ---
+  duration_ms: 18.132115
+  type: 'test'
+  ...
+# Subtest: DEV94 loopback HTTP server denies foreign Host before serving static assets or persona endpoint
+ok 275 - DEV94 loopback HTTP server denies foreign Host before serving static assets or persona endpoint
+  ---
+  duration_ms: 142.124061
+  type: 'test'
+  ...
+# Subtest: DEV95 bounded sessions preserve other users and reject ambiguous session cookie names
+ok 276 - DEV95 bounded sessions preserve other users and reject ambiguous session cookie names
+  ---
+  duration_ms: 334.078946
+  type: 'test'
+  ...
+# Subtest: DEV95 XLSX preflight accepts stored internal templates and conventional deflate; rejects malformed, oversized and dishonest expansion
+ok 277 - DEV95 XLSX preflight accepts stored internal templates and conventional deflate; rejects malformed, oversized and dishonest expansion
+  ---
+  duration_ms: 108.671306
+  type: 'test'
+  ...
+# Subtest: DEV95 CSV formulas hidden after Unicode format or control characters remain text
+ok 278 - DEV95 CSV formulas hidden after Unicode format or control characters remain text
+  ---
+  duration_ms: 0.633304
+  type: 'test'
+  ...
+# Subtest: DEV29 serialized commit harness: competing BNB cash settlement, replay and handover do not duplicate
+ok 279 - DEV29 serialized commit harness: competing BNB cash settlement, replay and handover do not duplicate
+  ---
+  duration_ms: 389.439384
+  type: 'test'
+  ...
+# Subtest: DEV29 mixed scale builds actual settled BNS/BNB via domain with balanced ledger
+ok 280 - DEV29 mixed scale builds actual settled BNS/BNB via domain with balanced ledger
+  ---
+  duration_ms: 88.500109
+  type: 'test'
+  ...
+# Subtest: DEV90 scoped history plan binds all parameters, protects ownership and pages exact aggregate
+ok 281 - DEV90 scoped history plan binds all parameters, protects ownership and pages exact aggregate
+  ---
+  duration_ms: 2.629721
+  type: 'test'
+  ...
+# Subtest: DEV90 search uses exact scoped JS semantics; role, missing CIF, invalid filter and session failures precede retrieval
+ok 282 - DEV90 search uses exact scoped JS semantics; role, missing CIF, invalid filter and session failures precede retrieval
+  ---
+  duration_ms: 4.482733
+  type: 'test'
+  ...
+# Subtest: DEV20 SQL plan scopes role, branch, location, draft ownership; filter parameters are bound
+ok 283 - DEV20 SQL plan scopes role, branch, location, draft ownership; filter parameters are bound
+  ---
+  duration_ms: 5.95475
+  type: 'test'
+  ...
+# Subtest: DEV20 SQL page applies exact aggregation, clamping and Teller masking
+ok 284 - DEV20 SQL page applies exact aggregation, clamping and Teller masking
+  ---
+  duration_ms: 5.066753
+  type: 'test'
+  ...
+# Subtest: DEV20 SQL scoped text path preserves original natural sort and KYC status
+ok 285 - DEV20 SQL scoped text path preserves original natural sort and KYC status
+  ---
+  duration_ms: 1.909957
+  type: 'test'
+  ...
+# Subtest: DEV20 unauthenticated SQL read rolls back, releases, and never queries application rows
+ok 286 - DEV20 unauthenticated SQL read rolls back, releases, and never queries application rows
+  ---
+  duration_ms: 0.632583
+  type: 'test'
+  ...
+# Subtest: DEV24 native audit/worklist plans enforce role, scope, masking and review state
+ok 287 - DEV24 native audit/worklist plans enforce role, scope, masking and review state
+  ---
+  duration_ms: 4.543164
+  type: 'test'
+  ...
+# Subtest: DEV24 SQL audit pagination preserves legacy order, exact count and out-of-range page
+ok 288 - DEV24 SQL audit pagination preserves legacy order, exact count and out-of-range page
+  ---
+  duration_ms: 0.529558
+  type: 'test'
+  ...
+# Subtest: DEV24 scoped text search and review list match domain projection
+ok 289 - DEV24 scoped text search and review list match domain projection
+  ---
+  duration_ms: 1.084143
+  type: 'test'
+  ...
+# Subtest: DEV24 database name guard follows release version
+ok 290 - DEV24 database name guard follows release version
+  ---
+  duration_ms: 0.378671
+  type: 'test'
+  ...
+# Subtest: DEV25 audit sorting preserves raw timestamp and masked scoped data; validates sort keys
+ok 291 - DEV25 audit sorting preserves raw timestamp and masked scoped data; validates sort keys
+  ---
+  duration_ms: 1.863887
+  type: 'test'
+  ...
+# Subtest: DEV54 precise branch + location and inclusive WIB period; UI filtered rows match scoped API
+ok 292 - DEV54 precise branch + location and inclusive WIB period; UI filtered rows match scoped API
+  ---
+  duration_ms: 4.773921
+  type: 'test'
+  ...
+# Subtest: DEV30 friendly audit labels and unknown keys
+ok 293 - DEV30 friendly audit labels and unknown keys
+  ---
+  duration_ms: 0.641467
+  type: 'test'
+  ...
+# Subtest: DEV83 range reflects actual visible rows, including stale remote pages and short last pages
+ok 294 - DEV83 range reflects actual visible rows, including stale remote pages and short last pages
+  ---
+  duration_ms: 0.66377
+  type: 'test'
+  ...
+1..294
+# tests 294
+# suites 0
+# pass 294
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11604.79784

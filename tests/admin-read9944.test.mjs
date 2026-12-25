@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {seed,run,profiles} from '../src/domain.mjs';
+import {validLegalBankRead} from '../src/admin-read9944.mjs';
+import {startScopedRead} from '../src/scoped-read9923.mjs';
+const admin=profiles.find(x=>x.role==='Admin');
+const get=s=>run(s,admin,'GET','admin/legal-bank');
+test('DEV9944 legal read accepts actual seed and version-zero defaults without mutation',()=>{const s=seed(),before=structuredClone(s);assert.ok(validLegalBankRead(get(s)));assert.deepEqual(s,before);assert.ok(validLegalBankRead({legal:{version:0},company:{version:0,company_name:'VALORA Demo'},accounts:[],policy:'METADATA_ONLY'}));});
+test('DEV9944 legal read rejects missing or malformed account details and duplicates',()=>{const base=get(seed()),row={account_ref:'DEMO-BANK-001',bank:'Bank Demo A',holder:'Demo Company',active:true,usage:'TRANSFER',version:1};assert.ok(validLegalBankRead({...base,accounts:[row]}));for(const bad of [null,{}, {...base,policy:'LIVE'},{...base,legal:{}},{...base,accounts:[row,row]}, {...base,accounts:[{...row,bank:null}]},{...base,accounts:[{...row,active:'true'}]},{...base,accounts:[{...row,usage:'UNKNOWN'}]}])assert.equal(validLegalBankRead(bad),false);});
+test('DEV9944 malformed profile shows read error and retry only uses GET',async()=>{const calls=[],states=[];let payload={};const api=async(p,m)=>{calls.push([p,m]);return payload};await startScopedRead(api,'admin/legal-bank',x=>states.push(x),validLegalBankRead).done;assert.equal(states.at(-1).status,'error');assert.equal(states.at(-1).data,null);payload=get(seed());await startScopedRead(api,'admin/legal-bank',x=>states.push(x),validLegalBankRead).done;assert.equal(states.at(-1).status,'success');assert.deepEqual(calls,[['admin/legal-bank','GET'],['admin/legal-bank','GET']]);});

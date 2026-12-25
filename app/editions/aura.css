@@ -1,0 +1,109 @@
+/* 48:1469, 38:2759, 83:3448 */
+@media screen {
+ html[data-valora-theme=aura] {
+  --au-paper:#fbfaf8;--au-line:#e6e2de;--au-surface:#f1efed;--au-type:#242426;--au-lilac:#ece6f2;
+  --au-copy:'Instrument Sans Variable',sans-serif;--au-title:'Space Grotesk Variable',sans-serif;--au-code:'Geist Mono Variable',monospace;
+  & body,& .edition-shell-aura,& .v2-dialog {font-family:var(--au-copy);color:var(--au-type)}
+  & body .edition-shell-aura :is(input,select,textarea,button),& .v2-dialog :is(input,select,textarea,button){font-family:var(--au-copy)}
+  & body .edition-shell-aura :is(h1,h2,h3),& .v2-dialog h2 {font-family:var(--au-title);font-weight:550;letter-spacing:-.035em}
+  & .au-dock-label17 {display:none}
+  & .edition-shell-aura .sidebar .au-shell-nav20 button.active svg.au-icon {color:#242426!important}
+  & .au-exchange17 {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px}
+  & .v2-main .au-exchange17 .au-launch-card {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:#e0ebe5;box-shadow:none;padding:24px;border-radius:22px}
+  & .v2-main .au-exchange17 .au-launch-1 {background:#f0e2d9}
+  & .v2-main .au-exchange17 .au-launch-cta {margin-left:auto;width:auto;background:white;color:var(--au-type);white-space:nowrap}
+  & .v2-main .au-exchange17 button:hover {outline:1px solid #746b7c}
+  & .au-preflight17 {padding:22px;border-radius:22px;background:var(--au-paper);border:1px solid var(--au-line)}
+  & .au-preflight17 ol {list-style:decimal-leading-zero;padding-left:28px;margin:20px 0}
+  & .au-preflight17 li {padding:10px;font-weight:550}
+  & .au-preflight17 li::marker {color:#686271;font-family:var(--au-code)}
+  & .v2-main .au-field25 .au-field-control25>:is(select,input):not([type=checkbox],[type=radio],[type=file]) {border-radius:24px!important}
+  & .v2-main .au-field25:not(.v993-invalid) .au-field-control25>:is(select,input):not(:disabled,[type=checkbox],[type=radio],[type=file]) {background-color:var(--au-surface)!important}
+  & .v2-main .au-report-split25 .au-report-card19 {border-radius:15px;background:var(--au-surface);margin-block:4px;border:0}
+  & .v2-main .au-report-split25 .au-report-card19[aria-pressed=true] {background:var(--au-lilac)}
+  & .v2-main .au-report-split25 .au-report-card19:hover {outline:1px solid #82798c}
+  & .au-directory25 .v9941-journal-metrics .au-metric {border-radius:16px;padding:14px;min-height:0}
+  & .au-directory25 .v9941-journal-metrics .au-metric strong {font-size:clamp(18px,1.6vw,26px)}
+  @media(min-width:1240px){& .v2-main .au-feature25 .au-report-split25 {grid-template-columns:minmax(350px,36%) minmax(0,1fr)}}
+  @media(max-width:1100px){& .au-exchange17{grid-template-columns:minmax(0,1fr)}}
+  & .edition-shell-aura .sidebar .au-shell-nav20 button.active {background:white;color:var(--au-type);box-shadow:0 4px 16px #241d2a0a}
+  @media(min-width:1000px){
+   & .edition-shell-aura.v9-collapsed .sidebar .au-account20>div {display:none}
+   & .v2-shell.edition-shell-aura.v9-collapsed {grid-template-columns:78px minmax(0,1fr)}
+   & .edition-shell-aura.v9-collapsed .sidebar[data-shell-edition=aura] {width:78px;padding:10px 7px;background:#eeecea;border-radius:24px}
+   & .edition-shell-aura.v9-collapsed .sidebar .au-nav-group20 button {display:flex;flex-direction:column;justify-content:center;gap:4px;height:auto;min-height:54px;width:100%;padding:7px 2px;border-radius:16px}
+   & .edition-shell-aura.v9-collapsed .sidebar .au-nav-group20 button .au-dock-label17 {display:block;font:500 10px/1.2 var(--au-copy);white-space:normal;overflow-wrap:anywhere}
+  }
+  & .au-balance17 {min-width:0;border-radius:24px;padding:23px;background:linear-gradient(125deg,#f5efed,#e8e2ef 48%,#dfece6);display:flex;flex-direction:column;justify-content:center}
+  & .au-balance17 header {font-size:11px;font-weight:600}
+  & .au-balance17>strong {font:550 clamp(26px,2.6vw,44px)/1.2 var(--au-title);letter-spacing:-.055em;margin:16px 0 4px;overflow-wrap:anywhere}
+  & .au-balance17 dl {margin:18px 0 0;padding-top:14px;border-top:1px solid #27232919;display:flex;flex-wrap:wrap;gap:14px}
+  & .au-balance17 dl div {flex:auto}
+  & .au-balance17 dt {font-size:12px;color:#5c5663}
+  & .au-balance17 dd {font:550 20px/1.4 var(--au-title);margin:4px 0 0}
+  & .ad28-dashboard[data-role=teller] {display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  & .ad28-dashboard[data-role=teller]>.ad28-row {display:contents}
+  & .ad28-dashboard[data-role=teller] :is(.ad-launch17,.ad28-register,.ad28-status,.ad-market,.ad-trend,.ad28-shortcut-panel) {min-width:0;padding:20px;background:var(--au-paper);border:1px solid var(--au-line);border-radius:24px;box-shadow:none}
+  & .ad28-dashboard .ad-launch17 .ad-exchange-options {display:grid;grid-template-columns:1fr;gap:9px}
+  & .ad28-dashboard .ad-launch17 .ad-exchange-options button {display:flex;align-items:center;gap:12px;min-height:0;padding:12px 16px;border-radius:18px;background:linear-gradient(110deg,#edf3ef,#dfeae4);color:var(--au-type);box-shadow:none}
+  & .ad28-dashboard .ad-launch17 .ad-exchange-options button:nth-child(2){background:linear-gradient(110deg,#f7f0ed,#f0e3db)}
+  & .ad28-dashboard .ad-launch17 .ad-exchange-options button .ad-arrow {position:static;width:auto;height:auto;padding:9px 16px;margin-left:auto;background:white;font:600 13px var(--au-copy);border-radius:50px;white-space:nowrap}
+  & .ad28-dashboard .ad-launch17 .au-swap17 {background:white;border-radius:12px;padding:10px;display:flex}
+  & .ad28-dashboard .ad-launch17 .ad-exchange-copy {margin:0;gap:2px}
+  & .ad28-dashboard .ad-launch17 .ad-exchange-copy strong {font:550 20px var(--au-title)}
+  & .ad28-dashboard .ad-launch17 button:hover {outline:1px solid #746b7c}
+  @media(min-width:1100px){
+   & .ad28-dashboard[data-role=teller]{grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);grid-template-areas:"head head" "trade cash" "history queue" "rates links" "chart chart"}
+   & .ad28-dashboard[data-role=teller] .ad-page-head {grid-area:head}
+   & .au-balance17 {grid-area:cash}
+   & .ad28-dashboard[data-role=teller] .ad-launch17 {grid-area:trade}
+   & .ad28-dashboard[data-role=teller] .ad28-register {grid-area:history}
+   & .ad28-dashboard[data-role=teller] .ad28-status {grid-area:queue}
+   & .ad28-dashboard[data-role=teller] .ad-market {grid-area:rates}
+   & .ad28-dashboard[data-role=teller] .ad28-shortcut-panel {grid-area:links}
+   & .ad28-dashboard[data-role=teller] .ad-trend {grid-area:chart}
+  }
+  & .au-directory25 .au-directory-rail25 {padding:20px;background:var(--au-paper);border:1px solid var(--au-line);border-radius:24px}
+  & .au-directory25 .au-directory-register25 {min-width:0;border-radius:24px;background:var(--au-paper)}
+  & .au-table .au-register-grid24 {border-spacing:0 7px}
+  & .au-table .au-register-row24 td {background:var(--au-surface);padding-block:13px}
+  & .au-table .au-register-row24:nth-child(even) td {background:#faf8f6}
+  & .au-table .au-register-row24:hover td {background:var(--au-lilac)}
+  & .au-table .au-register-row24 td.v12-numeric .au-register-cell24 {font-family:var(--au-code);justify-content:flex-end;font-variant-numeric:tabular-nums}
+  & .au-field .au-field-control25 :is(select,input:not([type=checkbox],[type=radio],[type=file])){border-radius:24px;min-height:44px;background-color:var(--au-surface);border-color:#d9d5d1;padding-inline-start:16px}
+  & .au-field .au-field-control25 [aria-invalid=true]:is(select,input,textarea){border-color:#be423b}
+  & .au-field :is(input,select,textarea):focus-visible,& .au-button:focus-visible {outline:2px solid var(--au-type);outline-offset:3px}
+  & .au-field :is([type=checkbox],[type=radio]) {accent-color:var(--au-type)}
+  & .btn.au-button {border-radius:999px;min-height:40px}
+  & .v2-dialog {background:var(--au-surface);border:1px solid var(--au-line);border-radius:20px;box-shadow:0 24px 72px #30273926}
+  & .v9-toast {border-radius:20px;overflow-wrap:anywhere}
+  @media(max-width:560px){
+   & .ad28-dashboard .ad-launch17 .ad-exchange-options button {flex-wrap:wrap;padding:12px}
+   & .ad28-dashboard .ad-launch17 .au-swap17 {display:none}
+  }
+ }
+}
+
+/* V2.0 · Teller 1024 × 768 */
+@media screen and (min-width:1000px) and (max-width:1050px){
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller]{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:"head head" "trade cash" "history rates" "history queue" "links links" "chart chart";align-items:start}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .ad-page-head{grid-area:head}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .ad-launch17{grid-area:trade}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .au-balance17{grid-area:cash;background:#eae4ef}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .ad28-register{grid-area:history}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .ad-market{grid-area:rates}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .ad28-status{grid-area:queue}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .ad28-shortcut-panel{grid-area:links}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .ad-trend{grid-area:chart}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .ad-launch17 .ad-exchange-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .ad-launch17 .ad-exchange-options button{flex-direction:column;align-items:stretch;text-align:left}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .ad-launch17 .ad-exchange-options .ad-arrow{background:#242426;color:white;margin:0;text-align:center}
+ html[data-valora-theme=aura] .ad28-dashboard[data-role=teller] .ad-launch17 .au-swap17{display:none}
+}
+
+@media screen and (min-width:1000px) and (max-width:1024px){
+ html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-bottom20 .v9-collapse{display:flex}
+ html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .sidebar :is(.au-brand>span:nth-child(2),.side-label,.au-shell-search20,.au-shell-scope20,.au-shell-nav20 button>span:not(.au-dock-label17),.au-shell-bottom20 .v9-collapse>span){display:none}
+ html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .sidebar .au-shell-bottom20 button{max-width:100%}
+ html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .sidebar .au-account20{flex-wrap:wrap;justify-content:center}
+}

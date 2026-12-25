@@ -1,0 +1,30 @@
+{
+  "version": "0.99.100",
+  "release": "BETA 0.1 Alpha 1",
+  "mode": "SPLIT_LOCAL_REGRESSION",
+  "first_run": {
+    "completed_pass": 635,
+    "exit": "TIME_LIMIT",
+    "failed_observed": 0
+  },
+  "remainder": {
+    "pass": 221,
+    "failed": 0,
+    "exit": 0
+  },
+  "overlap": 3,
+  "unique_pass": 853,
+  "prior_baseline_preserved": 847,
+  "new_cases": [
+    "BETA1 route metadata is a static template, strips opaque identifiers and never accepts raw queries",
+    "BETA1 feedback is idempotent and server derives identity and version, with no financial mutation",
+    "BETA1 feedback denies spoofed metadata, unauthorized routes, absent consent and malformed input",
+    "BETA1 feedback owner visibility and independent tenant review with stale revision denial",
+    "BETA1 feedback bounded rate and pages, backup and canonical roundtrip",
+    "BETA1 feedback canonical migration constraints include the new collection throughout replays"
+  ],
+  "production_build": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "postgresql": "NOT_RUN",
+  "formal_uat": "NOT_RUN"
+}

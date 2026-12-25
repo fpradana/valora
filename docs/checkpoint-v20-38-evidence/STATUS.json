@@ -1,0 +1,41 @@
+{
+  "checkpoint": 38,
+  "candidate": {
+    "algorithm": "sha256",
+    "files": 848,
+    "digest": "ac0ec69a7bc31a53290360d08b597d881f80ce95818a9477c48254ae0abecfba"
+  },
+  "status": "DEVELOPMENT_DYNAMIC_RBAC_NOT_ACTIVE",
+  "release_accepted": false,
+  "unit": {
+    "inventory": 1290,
+    "shards": [
+      314,
+      326,
+      337,
+      313
+    ],
+    "all_exit": 0,
+    "single_run_gate": "NOT_RUN"
+  },
+  "targeted": {
+    "pass": 54,
+    "added": 8
+  },
+  "syntax": {
+    "pass": 709
+  },
+  "classic": {
+    "pass": 37
+  },
+  "journal": "IMPLEMENTED_SOURCE",
+  "dynamic_rbac": "PURE_FOUNDATION_ONLY",
+  "runtime": {
+    "production_build": "NOT_RUN",
+    "postgresql": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "security": "NOT_RUN",
+    "acceptance": "NOT_RUN"
+  },
+  "next": "CP39 persistence and provisioning, then full authorization migration"
+}

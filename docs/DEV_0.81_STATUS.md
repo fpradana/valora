@@ -1,0 +1,9 @@
+# DEV 0.81 — wide report completion checkpoint
+Baseline DEV 0.80; Windows verified baseline remains DEV 0.50. SIMULATION_ONLY.
+
+- ALL analytic report adds exact volume FC per line, draft creation date/time in WIB (not submission, approval or settlement), and creator ID. Legacy summary and extended views unchanged. Old stored snapshots remain immutable; live old hashes invalidate. No PII/name expansion, no official regulatory schema change. Query-double scoped parity verified by cumulative suite, real PG not run.
+- Internal PDF accepts up to 18 columns, uses A2 landscape with weighted widths for wide reports and A3 for up to 15 columns. Repeat headers and context; preserve row limit 500. A synthetic 28-row report rendered and inspected. First iteration exposed missing clock and broken resi; fixed both, re-rendered, extracted text and inspected again. A2 paper size is a deliberate design trade-off; use XLSX/HTML for small paper or large exports.
+- Report preview fieldset disables inputs while busy, report catalogue selection also disabled. Wide table pins first column and has scroll hint/focus ring. Numeric alignment extended for currency aggregates. Prepared additional rich browser assertions for header presence, overflow and sticky column; NOT_RUN.
+- Updated three register rows and 14-report field audit; 201 UAT scenarios documented, all NOT_RUN. No formal parity promotions.
+
+Evidence: 267/267 local Node tests (zero skips); JSX transpile syntax 8/8; 102 transactions, 44 shifts, 97 ledger entries; debit/credit 462798500 each. 31 existing PG integration cases remain prepared; real PG/build/full TS/browser NOT_RUN. No dependencies, schema migration, production gate or financial engine changes. Outstanding: broader visual UAT, all remaining field verification, canonical relational migration, master lifecycle, independent security review and PG/HTTP benchmarks. This is a development checkpoint, not a final QA-ready release.

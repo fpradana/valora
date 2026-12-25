@@ -1,0 +1,229 @@
+{
+  "checkpoint": 52,
+  "run_id": "25cee77c20d5427a939921030738753d",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "files": 882,
+    "digest": "e3c0127dd5b3d2173fd66cbdba34bc44ef420dc1361a5482afed80c649de9c83"
+  },
+  "stage_summary": {
+    "dependencies": "PASS",
+    "preflight": "PASS",
+    "json": "FAIL",
+    "postgresql": "NOT_RUN",
+    "evidence": "PASS"
+  },
+  "unit_http": {
+    "passed": 1395,
+    "total": 1395
+  },
+  "production_build": "PASS",
+  "typescript": "PASS",
+  "http_health": "PASS",
+  "standard_browser": {
+    "PASS": 233,
+    "FAIL": 28
+  },
+  "rich_browser": {
+    "FAIL": 4,
+    "PASS": 3
+  },
+  "rbac_browser": {
+    "PASS": 1,
+    "FAIL": 1
+  },
+  "rbac_not_run": 8,
+  "standard_failures": [
+    {
+      "name": "teller-01 DEV07 role dashboard, scope and viewport",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.v7-role-teller') to be visible\n    63 Ã— locator resolved to hidden <div class=\"v7-dashboard v7-role-teller\">â€¦</div>\n"
+    },
+    {
+      "name": "DEV11 KPI compact band label/value visibility",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('group', { name: 'Ringkasan indikator', exact: true }) to be visible\n"
+    },
+    {
+      "name": "DEV12 journal select caret inset and responsive filter",
+      "error": "Caret: {\"appearance\":\"none\",\"paddingRight\":43,\"backgroundImage\":\"none\",\"backgroundPosition\":\"0% 0%\"}"
+    },
+    {
+      "name": "teller-02 DEV07 role dashboard, scope and viewport",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.v7-role-teller') to be visible\n    62 Ã— locator resolved to hidden <div class=\"v7-dashboard v7-role-teller\">â€¦</div>\n"
+    },
+    {
+      "name": "manager-01 login & dashboard",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Kinerja cabang', exact: true }) to be visible\n"
+    },
+    {
+      "name": "manager-01 DEV07 role dashboard, scope and viewport",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.v7-role-manager') to be visible\n    63 Ã— locator resolved to hidden <div class=\"v7-dashboard v7-role-manager\">â€¦</div>\n"
+    },
+    {
+      "name": "owner-01 login & dashboard",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Ringkasan bisnis', exact: true }) to be visible\n"
+    },
+    {
+      "name": "owner-01 DEV07 role dashboard, scope and viewport",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.v7-role-owner') to be visible\n    63 Ã— locator resolved to hidden <div class=\"v7-dashboard v7-role-owner\">â€¦</div>\n"
+    },
+    {
+      "name": "compliance-01 login & dashboard",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Dashboard kepatuhan', exact: true }) to be visible\n"
+    },
+    {
+      "name": "compliance-01 DEV07 role dashboard, scope and viewport",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.v7-role-compliance') to be visible\n    63 Ã— locator resolved to hidden <div class=\"v7-dashboard v7-role-compliance\">â€¦</div>\n"
+    },
+    {
+      "name": "compliance-02 login & dashboard",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Dashboard kepatuhan', exact: true }) to be visible\n"
+    },
+    {
+      "name": "compliance-02 DEV07 role dashboard, scope and viewport",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.v7-role-compliance') to be visible\n    62 Ã— locator resolved to hidden <div class=\"v7-dashboard v7-role-compliance\">â€¦</div>\n"
+    },
+    {
+      "name": "admin-01 login & dashboard",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Beranda Admin Pusat', exact: true }) to be visible\n"
+    },
+    {
+      "name": "admin-01 DEV07 role dashboard, scope and viewport",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.v7-role-admin') to be visible\n    62 Ã— locator resolved to hidden <div class=\"v7-dashboard v7-role-admin\">â€¦</div>\n"
+    },
+    {
+      "name": "DEV09 synthetic document catalogue admin UI â€” DEV31 delayed refresh and duplicate submit",
+      "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Tambah jenis', exact: true })\n    - locator resolved to <button class=\"btn \" type=\"button\">Tambah jenis</button>\n  - attempting click action\n    2 Ã— waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n    - waiting 20ms\n    2 Ã— waiting for element to be visible, enabled and stable\n      - element is inert\n    - retrying click action\n      - waiting 100ms\n    29 Ã— waiting for element to be visible, enabled and stable\n       - element is inert\n     - retrying click action\n       - waiting 500ms\n"
+    },
+    {
+      "name": "DEV98 invoice number preview is nonreserving and direction specific",
+      "error": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByLabel('Jenis pratinjau nota', { exact: true })\n"
+    },
+    {
+      "name": "DEV38 cash reconciliation status filter and native read",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('aside nav').getByRole('button', { name: 'Kas & shift', exact: true })\n"
+    },
+    {
+      "name": "admin-01 logout invalidates browser session",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Keluar', exact: true })\n"
+    },
+    {
+      "name": "other-01 DEV07 role dashboard, scope and viewport",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.v7-role-teller') to be visible\n    62 Ã— locator resolved to hidden <div class=\"v7-dashboard v7-role-teller\">â€¦</div>\n"
+    },
+    {
+      "name": "DEV9915 admin section deep link, browser history and denied role route",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Ringkasan bisnis', exact: true }) to be visible\n"
+    },
+    {
+      "name": "DEV9952 audit restores portable page and sorting, strips private text, and validates GET",
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(reads.some(q=>q.get('page')==='2'&&q.get('limit')==='5'&&q.get('sort')==='at_asc'&&q.get('q')===''))\n"
+    },
+    {
+      "name": "DEV9955 delayed old-session 401 cannot expire newly authenticated workspace",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Ringkasan bisnis', exact: true }) to be visible\n"
+    },
+    {
+      "name": "DEV9997 invoice series and monotonic counter persist after refresh",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Pratinjau nomor nota simulasi', exact: true }) to be visible\n"
+    },
+    {
+      "name": "BETARC105 invoice period and direction scope persist with non-reserving preview",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.app-shell') to be visible\n"
+    },
+    {
+      "name": "BETARC106 custom invoice pattern persists and previews without reservation",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.app-shell') to be visible\n"
+    },
+    {
+      "name": "BETARC107 unsaved invoice presentation example and profile fallback persist",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.app-shell') to be visible\n"
+    },
+    {
+      "name": "BETARC123 Admin custom calendar filters and growth are read only",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Informasi KUPVA BB', exact: true }) to be visible\n"
+    },
+    {
+      "name": "BETARC122 Admin calendar trend includes zero days and switches metric read only",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('section.panel').filter({ has: getByRole('heading', { name: 'Aktivitas transaksi', exact: true }) }).getByRole('button', { name: 'Kalender WIB', exact: true }) to be visible\n"
+    }
+  ],
+  "runtime_errors": [
+    {
+      "user": "admin-01",
+      "kind": "pageerror",
+      "text": "resolveInvoicePresentation is not defined",
+      "url": "http://127.0.0.1:54047/workspace/settings"
+    },
+    {
+      "user": "admin-01",
+      "kind": "pageerror",
+      "text": "resolveInvoicePresentation is not defined",
+      "url": "http://127.0.0.1:54047/workspace/settings/invoice"
+    },
+    {
+      "user": "admin-01",
+      "kind": "pageerror",
+      "text": "resolveInvoicePresentation is not defined",
+      "url": "http://127.0.0.1:54047/workspace/settings"
+    },
+    {
+      "user": "admin-01",
+      "kind": "pageerror",
+      "text": "resolveInvoicePresentation is not defined",
+      "url": "http://127.0.0.1:54047/workspace/settings/invoice"
+    },
+    {
+      "user": "admin-01",
+      "kind": "pageerror",
+      "text": "resolveInvoicePresentation is not defined",
+      "url": "http://127.0.0.1:54047/workspace/settings/invoice"
+    },
+    {
+      "user": "admin-01",
+      "kind": "pageerror",
+      "text": "resolveInvoicePresentation is not defined",
+      "url": "http://127.0.0.1:54047/workspace/settings/invoice"
+    },
+    {
+      "user": "admin-01",
+      "kind": "pageerror",
+      "text": "resolveInvoicePresentation is not defined",
+      "url": "http://127.0.0.1:54047/workspace/settings/invoice"
+    }
+  ],
+  "rich_failures": [
+    {
+      "name": "owner-01 rich dashboard and viewport",
+      "status": "FAIL",
+      "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Ringkasan bisnis', exact: true }) to be visible\n"
+    },
+    {
+      "name": "manager-01 rich dashboard and viewport",
+      "status": "FAIL",
+      "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Kinerja cabang', exact: true }) to be visible\n"
+    },
+    {
+      "name": "compliance-01 rich dashboard and viewport",
+      "status": "FAIL",
+      "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Dashboard kepatuhan', exact: true }) to be visible\n"
+    },
+    {
+      "name": "admin-01 rich dashboard and viewport",
+      "status": "FAIL",
+      "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('heading', { name: 'Beranda Admin Pusat', exact: true }) to be visible\n"
+    }
+  ],
+  "rbac_result": [
+    {
+      "name": "Governance login with MFA",
+      "status": "PASS"
+    },
+    {
+      "name": "Classic permission editor",
+      "status": "FAIL"
+    }
+  ],
+  "postgresql": "NOT_RUN",
+  "formal_uat": "NOT_RUN",
+  "release_accepted": false
+}

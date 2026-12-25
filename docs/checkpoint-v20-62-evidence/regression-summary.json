@@ -1,0 +1,41 @@
+{
+  "target": 1440,
+  "full_regression_complete": true,
+  "shards": [
+    {
+      "shard": 1,
+      "tests": 347,
+      "pass": 347,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "shard": 2,
+      "tests": 362,
+      "pass": 362,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "shard": 3,
+      "tests": 369,
+      "pass": 369,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "shard": 4,
+      "tests": 362,
+      "pass": 362,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "targeted_pass": 9,
+  "v20_pass": 357,
+  "syntax_pass": 760
+}

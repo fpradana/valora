@@ -1,0 +1,16 @@
+# DEV 0.99.24 — Core Directory Read Lifecycle
+
+Cumulative from exact DEV 0.99.23 archive. Simulation only. Windows QA deferred by user; last fully verified Windows checkpoint 0.99.5 (526/526).
+
+## Implemented
+- Customer directory, active/archive journal, and review worklist now use the shared GET-only scoped read core, via an imperative directory reader compatible with the existing workspace shell. The reader cancels superseded reads and is canceled at workspace reset/unmount. Late canceled reads cannot commit their results. The existing navigation/mutation gate remains in place; this is not global navigation cancellation.
+- Validate paginated response envelope, page size/count consistency, row IDs and summary before committing data, filters, sort, pagination or route. This prevents malformed HTTP 200 data from appearing as a successful empty directory. Existing backend response contracts, authorization and server-side pagination remain unchanged.
+- Scoped directory feedback shows loading and, if a refresh fails while on that directory, a retry action. Last committed list and applied filter are retained. Retry invokes only the directory GET using the failed request parameters, never the surrounding mutation or export. First-entry failure retains existing workspace recovery behavior; a failed navigation from another page retains the previous page and global error.
+- Dedicated successful-empty messages for default CIF, active/archive journal and review queue, versus filtered no-results. Unapplied text remains separate from committed filters. Generic Table now accepts an optional empty message while preserving default behavior for other consumers.
+- Reload helper retains the committed filter and page for the three directories. New DirectoryFeedback component separates UI responsibility. No new routes, dependencies, API, database migrations, write logic or financial rules.
+
+## Verification
+445/445 local Node tests passed, zero skipped/cancelled/todo/failures (439 retained + 6 new). New tests cover actual sandbox response envelopes, malformed/inconsistent metadata, GET-only retry, late responses, session reset cancellation, and filtered/default empty messages. 77/77 application source files pass TypeScript parser syntax checks. Changed MJS scripts checked with node --check. This is not a production build or a TypeScript typecheck. One new browser test is prepared, not run: fault injection on CIF search, retaining committed rows, retry and reset, checking zero write requests. Target 680 = 445 local + 186 browser + 7 rich + 42 PG; 235 pending.
+
+## Limitations
+Only three additional directories use the shared core; other workspace reads and mutation-associated data loads remain partially centralized. Existing list controls remain subject to the previous busy gate; previous committed rows are deliberately retained and labeled during refresh/failure. Initial navigation failure uses existing recovery behavior, not the in-panel retry. Client cancellation is not server cancellation. Actual browser, production build, PostgreSQL integration, independent security review, formal UAT and production readiness unverified. Native router transitions, per-route component separation, global dirty guards, remaining filter URL persistence and CIF import deep links remain open.

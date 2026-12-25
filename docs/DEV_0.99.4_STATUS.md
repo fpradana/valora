@@ -1,0 +1,21 @@
+# DEV 0.99.4 — Workspace readiness hotfix & context restoration
+
+Source: exact DEV 0.99.3 Form UX Validation Overhaul source provided by user. Windows QA baseline: 513/515 (313 unit, 152/154 standard browser, 7/7 rich, 41/41 PostgreSQL), build and TypeScript pass, PG integration/backup/restore/scale pass, gate FAIL. The failed test names are `DEV993 login and shared modal required markers, keyboard focus and whitespace recovery` and `DEV993 import negative preflight and corrupt file recovery without API mutation`. Both failed waiting for the target heading (Nasabah, Import transaksi); zero reported browser console/HTTP errors. Neither scenario may be marked passed.
+
+## Changes in this focused checkpoint
+
+- Source inspection: login used `U(s)` before asynchronous `load('dashboard',s)` completed. `.app-shell` could become visible while `call()` still held its operation gate; clicking navigation then silently returned. This explains a plausible race consistent with both Windows failures; not a confirmed runtime reproduction in this environment.
+- Reuse the existing workspace boot/loading state during authenticated dashboard initialization; exit boot in `finally`. Keep the same API login, capability checks and serialization. During other pending operations, sidebar navigation/help communicates aria-disabled and does not trigger another operation; loading status uses an overlay on the existing topbar border without introducing a width-consuming element. No timeout extension, no automatic retries, no financial or auth policy changes. The previous error handling on initialization failure is preserved and requires broader runtime review.
+- Standard Playwright `signIn` waits for shell and `main[aria-busy="false"]`. The existing login/shared modal negative test now explicitly holds the role-dashboard response and asserts loading UI and no early shell, then continues through the original required/whitespace tests. Existing import negative assertions remain intact. Test count is unchanged (154 standard).
+- Browser failure diagnostics now resolve the page at failure time in the DEV993 scenarios; include heading, breadcrumb, busy, boot, shell, active navigation and field key, visible synthetic error text and screenshot filename. No input values, cookies or request bodies captured in diagnostics. Retain existing full-page synthetic screenshot practice.
+- Recovered original requirements and design source index: `docs/PROJECT_CONTEXT_REGISTER_DEV_0.99.4.md`. No original documents modified. No new migrations/dependencies, no changes to financial engine, domain rules, scope/authorization or release-gate targets.
+
+## Evidence and acceptance
+
+- Local unit/HTTP regression 313/313 PASS, zero failures/skips; JSX syntax 8/8 PASS. See `docs/test-results-dev994.txt` and `docs/syntax-results-dev994.txt`. Representative static Chromium layout fixture 5/5 PASS at 375, 768, 900, 1366, 1680px, see `docs/visual-pending-fixture-dev994.txt` and `scripts/visual-pending-fixture994.py`. These do not execute the Next.js React app or actual PG.
+- Windows full-stack build, full tsc, Playwright, PostgreSQL and scale on DEV 0.99.4: NOT_RUN. The new deterministic browser test is prepared, not executed. Target 515 cumulative checks, same as 0.99.3 (313 unit/HTTP + 154 standard browser + 7 rich + 41 PostgreSQL). Prior Windows results cannot be inherited as current version results.
+- This is a targeted stabilization checkpoint, not completion of the broad UI/UX audit, formal UAT or SINTA parity. 218 formal UAT NOT_RUN; 114 partial parity rows and 33 policy-blocked rows remain in historical register. D-01–20 OPEN; synthetic only. No release approval or production use.
+
+## Windows verification
+
+Extract the ZIP into a fresh folder, keep old version/data unchanged, then run `npm.cmd install`, `npm.cmd pkg get version` (must show `0.99.4`), and `./RUN_PG_ALL_QA.cmd` in PowerShell (`.\RUN_PG_ALL_QA.cmd` is the Windows form). Use disposable local QA databases only. Send full-stack QA ZIP and both PG summaries/logs from the same run ID; if failures remain, include screenshots and diagnostic state. Do not send passwords, real data or .env files. Do not mark a failed or blocked run as passed.

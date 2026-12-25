@@ -1,0 +1,212 @@
+[
+  {
+    "file": "beta-feedback.jsx",
+    "counts": {
+      "actions": 4,
+      "toolbar": 1
+    }
+  },
+  {
+    "file": "beta-lku.jsx",
+    "counts": {
+      "toolbar": 3
+    }
+  },
+  {
+    "file": "cash-chain.jsx",
+    "counts": {
+      "toolbar": 1,
+      "stack": 1,
+      "actions": 1
+    }
+  },
+  {
+    "file": "compliance.jsx",
+    "counts": {
+      "stack": 8,
+      "profile": 7,
+      "metrics": 3,
+      "actions": 10,
+      "tabs": 1
+    }
+  },
+  {
+    "file": "customer-context.jsx",
+    "counts": {
+      "actions": 1
+    }
+  },
+  {
+    "file": "customer-import.jsx",
+    "counts": {
+      "stack": 1
+    }
+  },
+  {
+    "file": "customer-workspace.jsx",
+    "counts": {
+      "actions": 5,
+      "metrics": 2,
+      "profile": 2,
+      "tabs": 1
+    }
+  },
+  {
+    "file": "dashboard-scope.jsx",
+    "counts": {
+      "actions": 1,
+      "tabs": 1
+    }
+  },
+  {
+    "file": "exchange-wizard.jsx",
+    "counts": {
+      "steps": 1,
+      "actions": 14,
+      "wizard": 1,
+      "toolbar": 2,
+      "stack": 6,
+      "editor": 3,
+      "profile": 1,
+      "total": 1
+    }
+  },
+  {
+    "file": "finance.jsx",
+    "counts": {
+      "stack": 1,
+      "actions": 5,
+      "metrics": 2,
+      "tabs": 1,
+      "toolbar": 1,
+      "profile": 1
+    }
+  },
+  {
+    "file": "idle-session.jsx",
+    "counts": {
+      "actions": 1
+    }
+  },
+  {
+    "file": "journal-worklist.jsx",
+    "counts": {
+      "metrics": 1,
+      "actions": 3
+    }
+  },
+  {
+    "file": "mfa-recovery-governance.jsx",
+    "counts": {
+      "stack": 1,
+      "actions": 3
+    }
+  },
+  {
+    "file": "mfa-security.jsx",
+    "counts": {
+      "stack": 1,
+      "actions": 1
+    }
+  },
+  {
+    "file": "operations.jsx",
+    "counts": {
+      "stack": 5,
+      "metrics": 2,
+      "toolbar": 2,
+      "catalog": 4,
+      "tabs": 1
+    }
+  },
+  {
+    "file": "operations18.jsx",
+    "counts": {
+      "toolbar": 3,
+      "actions": 3,
+      "stack": 2,
+      "metrics": 1
+    }
+  },
+  {
+    "file": "product10.jsx",
+    "counts": {
+      "stack": 2,
+      "actions": 1,
+      "toolbar": 1
+    }
+  },
+  {
+    "file": "product11.jsx",
+    "counts": {
+      "stack": 1,
+      "toolbar": 2
+    }
+  },
+  {
+    "file": "rate-bulk.jsx",
+    "counts": {
+      "actions": 2
+    }
+  },
+  {
+    "file": "rate-workspace.jsx",
+    "counts": {
+      "toolbar": 1,
+      "actions": 2
+    }
+  },
+  {
+    "file": "review-completion.jsx",
+    "counts": {
+      "actions": 1
+    }
+  },
+  {
+    "file": "stock-bulk.jsx",
+    "counts": {
+      "actions": 3,
+      "toolbar": 1
+    }
+  },
+  {
+    "file": "stock-chain.jsx",
+    "counts": {
+      "toolbar": 1
+    }
+  },
+  {
+    "file": "transaction-workspace.jsx",
+    "counts": {
+      "split": 1,
+      "stack": 3,
+      "actions": 1
+    }
+  },
+  {
+    "file": "underlying.jsx",
+    "counts": {
+      "stack": 2,
+      "actions": 4,
+      "toolbar": 1
+    }
+  },
+  {
+    "file": "valora.jsx",
+    "counts": {
+      "actions": 6,
+      "stack": 1,
+      "metrics": 2,
+      "tabs": 1,
+      "toolbar": 2,
+      "total": 1
+    }
+  },
+  {
+    "file": "workspace-editors.jsx",
+    "counts": {
+      "stack": 1,
+      "actions": 2
+    }
+  }
+]

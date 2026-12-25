@@ -1,0 +1,21 @@
+{
+  "input_sha256": "330423a7429a30927ca015102ec239b744b31571c2fe4cccd806ecfb3ab1ec30",
+  "original_files": 2897,
+  "missing_original_files": [],
+  "changed_original_files": [
+    "DELTA_V17_TO_V20.md",
+    "HANDOFF.md",
+    "README.md",
+    "app/components/finance.jsx",
+    "app/permission-governance/governance.jsx",
+    "src/domain.mjs",
+    "src/permission-financial-reconciliation-v20.mjs",
+    "src/permission-role-boundaries-v20.mjs",
+    "tests/v20-governance-settlement71.test.mjs",
+    "tests/v20-permission-coverage74.test.mjs",
+    "tests/v20-permission-governance45.test.mjs"
+  ],
+  "unchanged_original_files": 2886,
+  "public_files_unchanged": true,
+  "migrations_unchanged": true
+}

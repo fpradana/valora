@@ -1,0 +1,10 @@
+# CP62 — targeted Super Admin session control
+
+Baseline CP61; development hold, not release approval.
+
+- Tenant-scoped directory of active operational accounts and counts of stored canonical operational session records (including expired records). No credential or raw session identifier returned. Super Admin and foreign/inactive accounts excluded.
+- Preview binds account, credential/assignment versions, permission revision and the exact set of session record keys (SHA-256). Commit rejects stale revision or changed session set; requires fresh password and unused TOTP in the same write transaction. Audit event contains account, role, reason and count, not credentials or snapshot. Reason is operator-entered; do not enter sensitive information.
+- Revocation is targeted to one account; not an account suspension, password reset or cancellation of work. The account may authenticate again. Financial transactions, roles, assignments and balances are unchanged. In-flight work already committed is not reversed. Governance remains isolated; no new financial permission or impersonation.
+- Shared governance UI adds Kontrol sesi, preview, fresh MFA, confirmation and reload after uncertain response. Browser/build not executed. New PostgreSQL disposable runner `npm run qa:pg:rbac62` extends CP60 to nine cases, including session persistence and other-tenant session survival; not run against PostgreSQL here.
+- 6 new unit cases; existing HTTP integration extended. Targeted 9/9; all V2.0 tests 357/357; syntax 760/760. All 265 test files partitioned into four disjoint shards; 347 + 362 + 369 + 362 = 1,440 passes, no fail/skip/cancel. Targeted and V2.0 tests overlap with full suite. Release gate expected count updated to 1440; no waiver.
+- CP55 JSON and CP57 PostgreSQL historical runtime baselines remain unchanged. New candidate build/browser, PostgreSQL RBAC, dedicated security runtime, all-module dynamic permissions, Super Admin financial actions, final accounting policy and formal UAT are pending. No manual QA requested now; consolidate tests next batch.

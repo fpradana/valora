@@ -1,0 +1,4 @@
+// Synthetic preflight evidence only. Never use this as formal release acceptance.
+export const STAGES=Object.freeze(['unit','performance','seed-standard','standard-integrity','seed-rich','rich-integrity','cleanup']);
+export function createPreflightSummary(version){return {version,mode:'SYNTHETIC_PREFLIGHT_ONLY',status:'PREFLIGHT_INCOMPLETE',results:STAGES.map(name=>({name,status:'NOT_RUN',detail:''})),production_build:'NOT_RUN_BY_PREFLIGHT',browser:'NOT_RUN_BY_PREFLIGHT',postgresql:'NOT_RUN_BY_PREFLIGHT',formal_uat:'NOT_RUN',release_accepted:false};}
+export function finalizePreflight(summary){const passed=STAGES.every(name=>summary.results.filter(r=>r.name===name).length===1&&summary.results.find(r=>r.name===name).status==='PASS');summary.status=passed?'PREFLIGHT_PASS':'PREFLIGHT_FAIL';return passed;}

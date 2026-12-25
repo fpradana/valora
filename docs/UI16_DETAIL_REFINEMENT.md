@@ -1,0 +1,15 @@
+# VALORA UI 1.6 — detail refinement (0.99.139-ui.7)
+
+Baseline: UI 1.5, user assessment 6/10. Scope is presentation only, not workflow, data, routing, API, financial engine, database, or RBAC. Classic presentation intentionally unchanged. Preserve registry and theme-specific renderers. User references: supplied Purity dashboard/screens; Seto, Sense, and the dashboard video. This pass adapts visual principles to financial operations rather than copying screenshots.
+
+## Visual changes
+- Purity: compact headline, independent teal KPI tiles, teal transaction action and neutral secondary action; semantic status icons instead of decorative ordinals; horizontal shortcut group; dark inset chart with legible grid and series colors; uppercase light table headings, row separators; field focus and upload action color.
+- Aura: larger editorial title, neutral exchange surface with two iridescent transaction tiles, orb treatment, separate quick-action markup, peach/lavender focus card with subtle dot pattern, restrained neutral KPI cards, currency monograms and compact market rows; independently positioned upload controls and centered empty state; purple focus rings.
+- The Aura upload source order differs from Classic; the previous 36 px text track caused extreme text wrapping without document overflow. Explicit two-track/two-row layout corrects that conflict. Empty-state grid has explicit one-column tracks. Error-containing editor rows align fields at the top for both non-default themes.
+- No pseudo-element overflow on action tiles; decorative motifs are contained backgrounds. No invented financial measures. Classic dashboard markup unchanged in ten source snapshots.
+
+## Evidence and limitations
+Static source JSX snapshot harness: 30 role/state/theme combinations; 120/120 geometry checks (4 widths). Component/page snapshots: 9 combinations, 36/36 geometry checks. Dedicated detail checks: 8/8 width/theme cases, covering upload label width, dropzone height, Aura empty-state centering and desktop form alignment. 19/19 selected Node unit tests. Registry checks cover 20 renderer pairs and explicit override/strict dispatch. These checks do not establish aesthetic acceptance or runtime integration. No active Next.js runtime verified; snapshots use representative shell, synthetic data and initial state. Remaining feature-specific layout, route-specific spacing, state variants, and all 59 live routes still require individual visual review. No QA or beta release approval implied. No package lock was present in the UI 1.5 baseline; unchanged dependency declarations.
+
+## Reproduce source snapshot checks
+From root, use TypeScript installed locally or set VALORA_TYPESCRIPT_PATH. Run `node scripts/ui15-audit/render-source.cjs . <evidence>/previews`, `node scripts/ui15-audit/render-components.cjs . <evidence>/component-previews`, and the geometry scripts under scripts/ui15-audit with `<evidence>` as their argument. The detail audit under scripts/ui16-audit takes the same evidence folder argument; it requires Python Playwright and Chromium at /usr/bin/chromium. These scripts are static snapshot tools, not application runtime tests.

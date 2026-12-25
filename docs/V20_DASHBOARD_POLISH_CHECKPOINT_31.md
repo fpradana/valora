@@ -1,0 +1,9 @@
+# CP31 — Dashboard chart and responsive polish (iterations 90–92)
+
+Baseline CP30; build identity 0.99.139-ui.22 retained. No API, database, RBAC, financial calculation or seed changes.
+
+- **90 — Date-stable chart selection:** active shared VolumeChart remembers the selected business date rather than array position. When that date is outside the selected period, show the latest available row. Selection can reappear if its date is included again. Existing volume and count semantics retained; aria-pressed exposes selected date in Classic active renderer, Purity and Aura. Legacy frozen Classic charts unchanged.
+- **91 — Chart read integrity:** validate dates, unique day rows and nonnegative integral values without losing large monetary precision. Count mode requires directional counts to reconcile with total. Invalid input yields an explicit error, valid empty array retains empty-state copy. This is chart-level defense, not a validation of every upstream dashboard aggregate.
+- **92 — Dashboard surface responsive polish:** scoped wrapping of headings, priority labels, numeric values and actions; narrow content-width cards stack, period and legend controls wrap and receive focus outlines and minimum touch height. Existing theme colors and typography retained. The 500px content breakpoint is an implementation choice, not a newly measured Figma value.
+
+Verification: related 200/200 including six new tests; all 234 test files ran in four non-overlapping shards (257+366+310+315=1248, exit 0 each, no failures/skips). Syntax 692/692; CSS parse 14 qualified rules; frozen Classic manifest 37/37. No new Figma contexts. Runtime dependencies not installed, no Next.js build, Playwright, PostgreSQL, computed-style or visual verification. A sharded pass does not replace the single-invocation release gate. Evidence in docs/checkpoint-v20-31-evidence/.

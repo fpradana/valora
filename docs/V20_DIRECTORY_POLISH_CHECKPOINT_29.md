@@ -1,0 +1,9 @@
+# CP29 — Register feedback and pagination (iterations 84–86)
+
+Baseline CP28. Build identity 0.99.139-ui.22 unchanged. No API, database, RBAC or financial logic changes.
+
+- **84 — Local table pagination:** keep navigation available when a chosen smaller size yields multiple pages even though the result count is below the original page size. Keep the size selector reversible when a nondefault size is selected and filtering reduces results to a single nonempty page. Remote callbacks remain controlled as before. Active shared table only; frozen Classic table unchanged.
+- **85 — Directory read states:** suppress factual empty table results until the initial data envelope exists on active customer/journal/review and both audit branches, including the Classic V2 customer directory. Loaded empty envelopes still render the existing contextual empty copy. Existing data remains visible during refresh failures. Shared feedback ignores unknown statuses and disables absent retry handlers. Frozen Classic journal and feedback remain unchanged.
+- **86 — Register accessibility and responsive feedback:** stable sort button names, additional accessible descriptions of current direction and next action in active table and Aura card variants; shared directory loading/error containers wrap within register width, with full-width retry at <=600 px. This breakpoint is an implementation choice; no new Figma evidence or rendered accessibility verification.
+
+Verification: 46/46 targeted and 34/34 additional disjoint related tests (80/80 combined; 6 new tests), syntax 689/689, CSS parse PASS, 37/37 frozen Classic hashes unchanged. Regression shard 1 timed out after 186 passing TAP results, no failures recorded and no final summary; other shards not run. Inventory 1236 tests, not a full regression pass. Build, browser, PG, visual parity and UAT unverified. No new packages. Evidence in `docs/checkpoint-v20-29-evidence/`.

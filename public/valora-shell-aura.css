@@ -1,0 +1,51 @@
+@media screen {
+html[data-valora-theme=aura] .edition-shell-aura .sidebar[data-shell-edition=aura]{padding:18px 12px 12px;gap:0;overflow-y:auto;scrollbar-width:thin;min-width:0;background:#f8f6f3;box-shadow:0 8px 30px #3c322910}
+html[data-valora-theme=aura] .au-shell-brand20{display:flex;align-items:center;gap:5px;margin:0 0 17px;min-width:0}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-brand20 .brand{padding:0 5px;margin:0;min-width:0;flex:1}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-account20{display:flex;align-items:center;gap:9px;padding:10px 9px;margin:0;background:white;border:1px solid #ede8e3;border-radius:16px;min-width:0}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-account20 .avatar{width:36px;height:36px;flex:none;background:#e9ddeb;color:#42324d;font-weight:650}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-account20>div{min-width:0;flex:1;display:grid;gap:2px}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-account20 strong{font-size:12px;font-weight:650;overflow-wrap:anywhere;line-height:1.25}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-account20 small{font-size:10px;line-height:1.2}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-account20 .icon-btn{width:29px;height:29px;min-width:29px;border-radius:50%;color:#6b635f}
+html[data-valora-theme=aura] .au-shell-scope20{margin:9px 0 13px;min-width:0}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-scope20 .scope{margin:0;padding:9px 10px;border:0;background:#eee9e5;border-radius:13px}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-search20{margin:0 0 15px;background:#fff;padding:9px 11px;border:1px solid #e9e3df;border-radius:999px;min-height:38px}
+html[data-valora-theme=aura] .au-shell-nav20,:where(html:is([data-valora-theme=purity],[data-valora-theme=aura])) .au-nav-group20{display:flex;flex-direction:column;min-width:0}
+html[data-valora-theme=aura] .au-shell-nav20{gap:16px}
+html[data-valora-theme=aura] .au-nav-group20{gap:2px}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-nav-group20 .v6-group{margin:0 0 5px;padding:0 10px;font-size:10px;color:#766b64;letter-spacing:.035em;font-weight:650;text-transform:none}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-nav-group20 button{padding:9px 11px;min-height:39px;gap:10px;font-size:12px;text-align:left}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-nav-group20 button.active{background:#29282c;color:#fff;box-shadow:none}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-nav-group20 button.active svg{color:#fff}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-nav-group20 button.active .au-nav-indicator{background:#e8b8a2}
+html[data-valora-theme=aura] .au-shell-bottom20{display:grid;gap:8px;margin-top:14px;border-top:1px solid #e4ddd6;padding-top:10px}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-bottom20 .v2-side-help{margin:0}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-bottom20 .v9-collapse{margin:0;min-height:35px;color:#625b55;background:transparent;border:0;justify-content:flex-start;padding:5px 11px;gap:11px}
+html[data-valora-theme=aura] .edition-shell-aura .topbar:has(.au-header-path20){min-height:56px;height:auto;border-radius:999px;padding:8px 15px;gap:10px;background:#fcfaf8;border:1px solid #fff}
+html[data-valora-theme=aura] .au-header-path20 .v9919-breadcrumb,html[data-valora-theme=aura] .au-header-path20{min-width:0}
+html[data-valora-theme=aura] .edition-shell-aura .topbar .theme-settings-trigger{border-radius:999px;background:#eee9e5;border-color:transparent;gap:8px}
+html[data-valora-theme=aura] .edition-shell-aura :is(button,input,select,textarea):focus-visible{outline:2px solid #796395;outline-offset:2px}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar button[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+html[data-valora-theme=aura] .au-choice20{display:grid;grid-template-columns:1fr;gap:12px;padding:9px;border-radius:20px;background:#faf8f6;border-color:#ded8d3}
+html[data-valora-theme=aura] .au-choice20 .theme-real-preview{border-radius:14px;overflow:hidden;background:#ede8e3}
+html[data-valora-theme=aura] .au-choice20 .theme-choice-copy{gap:5px;padding:0 6px 7px}
+html[data-valora-theme=aura] .au-choice20 .theme-choice-copy strong{font-size:16px;letter-spacing:-.025em;color:#29282c}
+html[data-valora-theme=aura] .au-choice20 .au-choice-index20{font-size:10px;letter-spacing:.04em;color:#73645f;font-weight:600}
+html[data-valora-theme=aura] .au-choice20 input{top:16px;right:16px;accent-color:#29282c}
+html[data-valora-theme=aura] .au-choice20:has(input:checked){outline-color:#796395;border-color:#796395;background:#f3edf7}
+}
+@media screen and (min-width:1101px){html[data-valora-theme=aura] .edition-shell-aura:not(.v9-collapsed){grid-template-columns:220px minmax(0,1fr)}html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .au-shell-brand20{justify-content:center}html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .au-shell-scope20{display:none}html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .sidebar .au-account20{padding:8px 4px}html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .sidebar .au-shell-bottom20 .v9-collapse{justify-content:center;padding:8px}html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .sidebar .au-nav-group20 button{justify-content:center}}
+@media screen and (max-width:900px){html[data-valora-theme=aura] .edition-shell-aura .sidebar[data-shell-edition=aura]{padding:16px 13px;border-radius:0}html[data-valora-theme=aura] .edition-shell-aura .topbar:has(.au-header-path20){border-radius:0;padding:8px 12px}html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-bottom20 .v9-collapse{display:none}}
+@media screen and (max-width:760px){html[data-valora-theme=aura] .au-choice20{grid-template-columns:88px minmax(0,1fr);align-items:center;gap:9px;padding:9px 32px 9px 9px}html[data-valora-theme=aura] .au-choice20 input{top:10px;right:9px}html[data-valora-theme=aura] .au-choice20 .theme-choice-copy{padding:0}}
+@media screen {
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-search20{padding:0 10px;height:38px;min-height:38px;flex:none}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-search20 input{min-height:0;height:34px;padding:0 2px}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-shell-nav20{gap:14px;padding:0 1px 6px}
+html[data-valora-theme=aura] .au-nav-group20{flex:none}
+html[data-valora-theme=aura] .edition-shell-aura .sidebar .au-nav-group20 .v6-group{margin-bottom:6px}
+}
+@media screen and (min-width:1101px){html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .sidebar .au-shell-search20{display:none}}
+@media screen {html[data-valora-theme=aura] .edition-shell-aura .topbar .top-right>.avatar{background:#e9ddeb;border:1px solid #e2d4e6;color:#42324d}html[data-valora-theme=aura] .edition-shell-aura .topbar .top-right>.avatar:hover{background:#dfcee6}}
+/* Aura uses an editorial index in place of the analytical three-column picker. */
+@media screen and (min-width:761px){html[data-valora-theme=aura] .theme-options:has(.au-choice20){grid-template-columns:minmax(0,1fr);gap:12px}html[data-valora-theme=aura] .au-choice20{grid-template-columns:164px minmax(0,1fr);align-items:center;padding:10px 42px 10px 10px;gap:20px}html[data-valora-theme=aura] .au-choice20 .theme-choice-copy{padding:0 8px 0 0}html[data-valora-theme=aura] .au-choice20 .theme-choice-copy strong{font-size:19px}html[data-valora-theme=aura] .au-choice20 input{top:50%;right:17px;transform:translateY(-50%)}}

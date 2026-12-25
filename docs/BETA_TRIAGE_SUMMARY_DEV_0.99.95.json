@@ -1,0 +1,27 @@
+{
+  "source_version": "0.99.94",
+  "candidate": "0.99.95",
+  "rows": 188,
+  "modules": 31,
+  "prd_groups": 47,
+  "baseline_browser_cases": 242,
+  "historical": {
+    "PARTIAL": 114,
+    "AVAILABLE_SIM": 18,
+    "DIFFERENT_CONTROL": 23,
+    "POLICY_BLOCKED": 33
+  },
+  "beta_triage": {
+    "IMPROVED_SIM_RUNTIME": 2,
+    "PARTIAL_STEP_REVIEW": 104,
+    "PARTIAL_NEW_LOCAL": 3,
+    "SIM_STEP_ACCEPTANCE_PENDING": 18,
+    "ALTERNATIVE_STEP_ACCEPTANCE_PENDING": 23,
+    "REGULATORY_RESTRICTED": 3,
+    "SIM_RUNTIME_EVIDENCE": 3,
+    "SIM_WITH_POLICY_LIMIT": 23,
+    "MISSING_SIM": 9
+  },
+  "formal_uat": "NOT_RUN",
+  "note": "Domain source and baseline browser associations, not executed field-level acceptance. Original manual extract from preserved review queue; original PDF not reopened."
+}

@@ -1,0 +1,1002 @@
+[
+ [
+  "92:3791",
+  "Dashboard Teller"
+ ],
+ [
+  "92:3950",
+  "Jurnal transaksi"
+ ],
+ [
+  "92:4113",
+  "BNS — Pilih nasabah"
+ ],
+ [
+  "92:4264",
+  "BNS — Rincian valas"
+ ],
+ [
+  "97:4314",
+  "BNS — Pembayaran"
+ ],
+ [
+  "97:4461",
+  "BNS — Dokumen"
+ ],
+ [
+  "97:4609",
+  "BNS — Konfirmasi"
+ ],
+ [
+  "97:4758",
+  "BNS — Alokasi tidak sesuai"
+ ],
+ [
+  "97:4906",
+  "BNS — Pengajuan diterima (demo)"
+ ],
+ [
+  "99:4063",
+  "BNS — Dua metode (contoh)"
+ ],
+ [
+  "99:4201",
+  "BNS — Jurnal setelah pengajuan"
+ ],
+ [
+  "104:5416",
+  "BNB — Nasabah"
+ ],
+ [
+  "104:5533",
+  "BNB — Rincian valas"
+ ],
+ [
+  "104:5638",
+  "BNB — Pembayaran"
+ ],
+ [
+  "104:5754",
+  "BNB — Dokumen"
+ ],
+ [
+  "104:5861",
+  "BNB — Konfirmasi"
+ ],
+ [
+  "104:5983",
+  "BNB — Alokasi tidak sesuai"
+ ],
+ [
+  "104:6095",
+  "BNB — Pengajuan diterima"
+ ],
+ [
+  "104:6198",
+  "BNB — Dua metode (contoh)"
+ ],
+ [
+  "104:6310",
+  "BNB — Jurnal setelah pengajuan"
+ ],
+ [
+  "104:6545",
+  "BNB — Dialog pengajuan"
+ ],
+ [
+  "108:4644",
+  "Jurnal — Loading"
+ ],
+ [
+  "108:4767",
+  "Jurnal — Empty search"
+ ],
+ [
+  "108:4890",
+  "Jurnal — Fetch error"
+ ],
+ [
+  "109:5879",
+  "BNS — Dua metode — Dokumen"
+ ],
+ [
+  "109:5986",
+  "BNS — Dua metode — Konfirmasi"
+ ],
+ [
+  "109:6131",
+  "BNS — Dua metode — Dialog pengajuan"
+ ],
+ [
+  "109:6270",
+  "BNS — Dialog pengajuan"
+ ],
+ [
+  "109:6408",
+  "BNB — Dua metode — Dokumen"
+ ],
+ [
+  "109:6515",
+  "BNB — Dua metode — Konfirmasi"
+ ],
+ [
+  "109:6660",
+  "BNB — Dua metode — Dialog pengajuan"
+ ],
+ [
+  "152:5736",
+  "Penukaran valas"
+ ],
+ [
+  "152:6138",
+  "Import transaksi"
+ ],
+ [
+  "152:6607",
+  "Kurs & harga"
+ ],
+ [
+  "152:7093",
+  "Posisi inventaris"
+ ],
+ [
+  "152:7553",
+  "Posisi kas & shift"
+ ],
+ [
+  "152:8030",
+  "Direktori nasabah"
+ ],
+ [
+  "152:8465",
+  "Pusat bantuan"
+ ],
+ [
+  "152:8851",
+  "Detail transaksi"
+ ],
+ [
+  "152:9256",
+  "Papan kurs"
+ ],
+ [
+  "152:9694",
+  "Preferensi tampilan"
+ ],
+ [
+  "155:6231",
+  "Teller — Laporan shift"
+ ],
+ [
+  "159:6004",
+  "Nota transaksi"
+ ],
+ [
+  "159:6300",
+  "Saldo awal UKA"
+ ],
+ [
+  "159:6619",
+  "Inventory — Stock count"
+ ],
+ [
+  "159:6953",
+  "Inventory — Transfer UKA"
+ ],
+ [
+  "159:7280",
+  "Riwayat inventaris"
+ ],
+ [
+  "159:7600",
+  "Mutasi kas"
+ ],
+ [
+  "159:7904",
+  "Pengelolaan shift"
+ ],
+ [
+  "159:8200",
+  "Cash — Rekonsiliasi"
+ ],
+ [
+  "159:8502",
+  "Pembayaran tertunda"
+ ],
+ [
+  "159:8789",
+  "Preview batch impor"
+ ],
+ [
+  "159:9053",
+  "Profil KYC"
+ ],
+ [
+  "159:9321",
+  "Riwayat nasabah"
+ ],
+ [
+  "159:9592",
+  "Identitas nasabah"
+ ],
+ [
+  "161:6428",
+  "Inventory — Count saved"
+ ],
+ [
+  "161:6791",
+  "Inventory — Transfer validation"
+ ],
+ [
+  "161:7121",
+  "Inventory — Transfer draft saved"
+ ],
+ [
+  "161:7425",
+  "Cash — Reconciliation saved"
+ ],
+ [
+  "168:6690",
+  "Accounting — Jurnal clearing"
+ ],
+ [
+  "168:6834",
+  "Accounting — Detail jurnal"
+ ],
+ [
+  "176:6805",
+  "Login"
+ ],
+ [
+  "176:6837",
+  "Login gagal"
+ ],
+ [
+  "176:6870",
+  "Lupa kata sandi"
+ ],
+ [
+  "176:6891",
+  "Permintaan pemulihan"
+ ],
+ [
+  "176:6907",
+  "Sesi kedaluwarsa"
+ ],
+ [
+  "176:6922",
+  "Akses ditolak"
+ ],
+ [
+  "176:6937",
+  "Pilih akun demo"
+ ],
+ [
+  "176:6959",
+  "Login — sandi terlihat"
+ ],
+ [
+  "176:6991",
+  "Login — ingat perangkat"
+ ],
+ [
+  "182:9116",
+  "Dashboard Manager"
+ ],
+ [
+  "182:9307",
+  "Manager — Ringkasan review responsif"
+ ],
+ [
+  "182:9483",
+  "Owner — Executive overview"
+ ],
+ [
+  "182:9674",
+  "Owner — Ringkasan laporan responsif"
+ ],
+ [
+  "182:9850",
+  "Dashboard Compliance"
+ ],
+ [
+  "182:10041",
+  "Compliance — Ringkasan antrean responsif"
+ ],
+ [
+  "182:10217",
+  "Dashboard Admin"
+ ],
+ [
+  "182:10408",
+  "Admin — Ringkasan kontrol responsif"
+ ],
+ [
+  "200:10011",
+  "Import — File tidak valid"
+ ],
+ [
+  "200:10110",
+  "Import — Batas 501 baris"
+ ],
+ [
+  "200:10209",
+  "Import — Batas 500 baris"
+ ],
+ [
+  "200:10308",
+  "Import — Hasil parsial"
+ ],
+ [
+  "200:10407",
+  "Import — Retry grup tertahan"
+ ],
+ [
+  "204:12659",
+  "BNS — Threshold review"
+ ],
+ [
+  "204:12790",
+  "BNS — Underlying belum lengkap"
+ ],
+ [
+  "204:12923",
+  "BNS — Underlying validasi"
+ ],
+ [
+  "204:13049",
+  "BNS — Underlying lengkap"
+ ],
+ [
+  "204:13182",
+  "BNS — Threshold konfirmasi"
+ ],
+ [
+  "204:13313",
+  "BNS — Threshold diajukan"
+ ],
+ [
+  "204:13444",
+  "Manager — Threshold review"
+ ],
+ [
+  "204:13509",
+  "Manager — Threshold approval konfirmasi"
+ ],
+ [
+  "204:13565",
+  "Manager — Threshold disetujui"
+ ],
+ [
+  "204:13621",
+  "Manager — Threshold perbaikan"
+ ],
+ [
+  "204:13674",
+  "Manager — Threshold dikembalikan"
+ ],
+ [
+  "204:13729",
+  "Manager — Threshold penolakan"
+ ],
+ [
+  "204:13785",
+  "Manager — Threshold ditolak"
+ ],
+ [
+  "209:13051",
+  "Nasabah — Registrasi"
+ ],
+ [
+  "209:13239",
+  "Nasabah — Registrasi validasi"
+ ],
+ [
+  "209:13400",
+  "Nasabah — Registrasi berhasil"
+ ],
+ [
+  "209:13549",
+  "Nasabah — Ubah profil"
+ ],
+ [
+  "209:13717",
+  "Nasabah — Profil diperbarui"
+ ],
+ [
+  "209:13866",
+  "Nasabah — Merge CIF"
+ ],
+ [
+  "209:14031",
+  "Nasabah — Merge konfirmasi"
+ ],
+ [
+  "209:14182",
+  "Nasabah — Merge berhasil"
+ ],
+ [
+  "209:14331",
+  "Nasabah — Arsip konfirmasi"
+ ],
+ [
+  "209:14484",
+  "Nasabah — Arsip"
+ ],
+ [
+  "209:14633",
+  "Admin — Tambah pengguna"
+ ],
+ [
+  "209:14708",
+  "Admin — Pengguna validasi"
+ ],
+ [
+  "209:14773",
+  "Admin — Pengguna tersimpan"
+ ],
+ [
+  "209:14827",
+  "Admin — Ubah role dan scope"
+ ],
+ [
+  "209:14905",
+  "Admin — Permission konfirmasi"
+ ],
+ [
+  "209:14961",
+  "Admin — Permission tersimpan"
+ ],
+ [
+  "209:15015",
+  "Admin — Permission ditolak"
+ ],
+ [
+  "209:15069",
+  "Admin — Reset akses"
+ ],
+ [
+  "209:15127",
+  "Admin — Reset tercatat"
+ ],
+ [
+  "209:15178",
+  "Admin — Nonaktifkan akun"
+ ],
+ [
+  "209:15236",
+  "Admin — Akun nonaktif"
+ ],
+ [
+  "209:15290",
+  "Admin — Tambah cabang"
+ ],
+ [
+  "209:15354",
+  "Admin — Tambah loket"
+ ],
+ [
+  "209:15418",
+  "Admin — Organisasi tersimpan"
+ ],
+ [
+  "209:15472",
+  "Admin — Konfigurasi konfirmasi"
+ ],
+ [
+  "209:15528",
+  "Admin — Konfigurasi tersimpan"
+ ],
+ [
+  "211:12850",
+  "Cash — Ajukan adjustment"
+ ],
+ [
+  "211:12968",
+  "Cash — Adjustment diajukan"
+ ],
+ [
+  "211:13078",
+  "Cash — Adjustment review"
+ ],
+ [
+  "211:13143",
+  "Cash — Adjustment disetujui"
+ ],
+ [
+  "211:13198",
+  "Cash — Adjustment ditolak"
+ ],
+ [
+  "211:13253",
+  "Inventory — Konflik snapshot"
+ ],
+ [
+  "211:13388",
+  "Inventory — Transfer draft"
+ ],
+ [
+  "211:13535",
+  "Inventory — Transfer transit"
+ ],
+ [
+  "211:13670",
+  "Inventory — Transfer diterima"
+ ],
+ [
+  "211:13803",
+  "Accounting — Posting tertunda"
+ ],
+ [
+  "211:13863",
+  "Accounting — Retry posting"
+ ],
+ [
+  "211:13925",
+  "Accounting — Retry tercatat"
+ ],
+ [
+  "211:13980",
+  "Accounting — Periode terkunci"
+ ],
+ [
+  "211:14035",
+  "Shift — Penutupan tertahan"
+ ],
+ [
+  "215:15142",
+  "Master — Tambah valuta"
+ ],
+ [
+  "215:15223",
+  "Master — Valuta validasi"
+ ],
+ [
+  "215:15289",
+  "Master — Valuta tersimpan"
+ ],
+ [
+  "215:15353",
+  "Master — Ubah grade"
+ ],
+ [
+  "215:15432",
+  "Master — Grade tersimpan"
+ ],
+ [
+  "215:15496",
+  "goAML — Riwayat"
+ ],
+ [
+  "215:15552",
+  "goAML — Kandidat"
+ ],
+ [
+  "215:15622",
+  "goAML — Review draft"
+ ],
+ [
+  "215:15702",
+  "goAML — Draft tersimpan"
+ ],
+ [
+  "215:15761",
+  "goAML — Validasi tertahan"
+ ],
+ [
+  "215:15823",
+  "goAML — Prasyarat filing"
+ ],
+ [
+  "215:15885",
+  "Integrasi — Identifier pusat"
+ ],
+ [
+  "215:15964",
+  "Integrasi — Warisan cabang"
+ ],
+ [
+  "215:16031",
+  "Integrasi — Validasi identifier"
+ ],
+ [
+  "215:16100",
+  "Integrasi — Draft tersimpan"
+ ],
+ [
+  "215:16169",
+  "Report — Ekspor internal"
+ ],
+ [
+  "215:16232",
+  "Report — Ekspor tercatat"
+ ],
+ [
+  "215:16290",
+  "Kurs — Deviasi review"
+ ],
+ [
+  "215:16363",
+  "Kurs — Referensi tidak valid"
+ ],
+ [
+  "215:16418",
+  "Kurs — Deviasi konfirmasi"
+ ],
+ [
+  "215:16475",
+  "Kurs — Draft tercatat"
+ ],
+ [
+  "215:16530",
+  "LKU — Draft tahunan"
+ ],
+ [
+  "215:16668",
+  "LKU — Detail bulanan"
+ ],
+ [
+  "215:16739",
+  "LKU — Validasi saldo"
+ ],
+ [
+  "215:16801",
+  "LKU — Draft bulanan tersimpan"
+ ],
+ [
+  "215:16858",
+  "Master — Daftar grade"
+ ],
+ [
+  "215:16929",
+  "Master — Tambah grade"
+ ],
+ [
+  "215:17008",
+  "Master — Grade baru tercatat"
+ ],
+ [
+  "215:17072",
+  "Master — Tambah pecahan"
+ ],
+ [
+  "215:17144",
+  "Master — Pecahan validasi"
+ ],
+ [
+  "215:17210",
+  "Master — Pecahan tersimpan"
+ ],
+ [
+  "215:17274",
+  "LKU — Draft tahunan diperbarui"
+ ],
+ [
+  "215:17412",
+  "Settlement — Timeout"
+ ],
+ [
+  "215:17587",
+  "Settlement — Status ditemukan"
+ ],
+ [
+  "215:17759",
+  "Admin — Profil KUPVA"
+ ],
+ [
+  "215:17867",
+  "Admin — Perizinan KUPVA"
+ ],
+ [
+  "215:17959",
+  "Admin — Rekening KUPVA"
+ ],
+ [
+  "215:18040",
+  "Admin — Rekening validasi"
+ ],
+ [
+  "215:18115",
+  "Admin — Rekening tersimpan"
+ ],
+ [
+  "215:18182",
+  "Admin — Profil KUPVA tersimpan"
+ ],
+ [
+  "216:22721",
+  "Akuntansi"
+ ],
+ [
+  "216:22836",
+  "Review KYC"
+ ],
+ [
+  "216:22942",
+  "Screening & AML"
+ ],
+ [
+  "216:23048",
+  "Jejak audit"
+ ],
+ [
+  "216:23166",
+  "Pengguna dan akses"
+ ],
+ [
+  "216:23320",
+  "Organisasi"
+ ],
+ [
+  "216:23423",
+  "Master data"
+ ],
+ [
+  "216:23528",
+  "Konfigurasi sistem"
+ ],
+ [
+  "216:23632",
+  "Pengaturan nota"
+ ],
+ [
+  "216:23737",
+  "Dokumen"
+ ],
+ [
+  "216:23832",
+  "Legal & kebijakan"
+ ],
+ [
+  "216:23930",
+  "Watchlist sintetis"
+ ],
+ [
+  "216:24001",
+  "Case AML"
+ ],
+ [
+  "216:24071",
+  "Aturan screening"
+ ],
+ [
+  "216:24142",
+  "Arsip jurnal"
+ ],
+ [
+  "216:24336",
+  "Pemeriksaan transaksi — detail BNB (referensi nota)"
+ ],
+ [
+  "216:24424",
+  "Nota untuk review"
+ ],
+ [
+  "216:24508",
+  "Detail pengajuan KYC"
+ ],
+ [
+  "216:24588",
+  "Detail screening"
+ ],
+ [
+  "216:24663",
+  "Detail case AML"
+ ],
+ [
+  "216:24738",
+  "Tampilan & tema"
+ ],
+ [
+  "216:24884",
+  "Jurnal — drawer entry"
+ ],
+ [
+  "216:25134",
+  "Jurnal — detail drawer"
+ ],
+ [
+  "216:25411",
+  "Draft — simpan"
+ ],
+ [
+  "216:25646",
+  "Draft — dialog konfirmasi"
+ ],
+ [
+  "216:25893",
+  "Draft — toast sukses"
+ ],
+ [
+  "216:26135",
+  "Manager — Review queue"
+ ],
+ [
+  "216:26251",
+  "Manager — Review decision"
+ ],
+ [
+  "216:26346",
+  "Manager — Approval dialog"
+ ],
+ [
+  "216:26448",
+  "Manager — Request correction"
+ ],
+ [
+  "216:26550",
+  "Manager — Review approved"
+ ],
+ [
+  "216:26645",
+  "Manager — Returned for correction"
+ ],
+ [
+  "216:26738",
+  "Teller — Payment readiness (demo)"
+ ],
+ [
+  "216:26949",
+  "Compliance — KYC note entry"
+ ],
+ [
+  "216:27026",
+  "Compliance — KYC note required"
+ ],
+ [
+  "216:27102",
+  "Compliance — KYC note saved"
+ ],
+ [
+  "216:27176",
+  "Settlement — Pemeriksaan"
+ ],
+ [
+  "216:27386",
+  "Settlement — Saldo tidak cukup"
+ ],
+ [
+  "216:27596",
+  "Settlement — Hasil simulasi"
+ ],
+ [
+  "216:27808",
+  "Administration — Account scope"
+ ],
+ [
+  "216:27901",
+  "Administration — Scope preview"
+ ],
+ [
+  "216:27990",
+  "Settlement — Dialog konfirmasi"
+ ],
+ [
+  "216:28213",
+  "Manager — Report catalog"
+ ],
+ [
+  "216:28312",
+  "Manager — Branch monitoring"
+ ],
+ [
+  "216:28408",
+  "Manager — Report preview"
+ ],
+ [
+  "216:28506",
+  "Manager — Report snapshot"
+ ],
+ [
+  "216:28607",
+  "Owner — Aggregate report"
+ ],
+ [
+  "216:28678",
+  "Manager — Preferensi tampilan"
+ ],
+ [
+  "216:28799",
+  "Owner — Preferensi tampilan"
+ ],
+ [
+  "216:28919",
+  "Compliance — Preferensi tampilan"
+ ],
+ [
+  "216:29039",
+  "Compliance — Katalog laporan terbatas"
+ ],
+ [
+  "216:29128",
+  "Manager — Laporan ALL"
+ ],
+ [
+  "216:29236",
+  "Manager — Laporan CONSOLIDATED"
+ ],
+ [
+  "216:29333",
+  "Manager — Laporan SUMMARY"
+ ],
+ [
+  "216:29419",
+  "Manager — Laporan RATES"
+ ],
+ [
+  "216:29517",
+  "Manager — Laporan PAYMENT"
+ ],
+ [
+  "216:29615",
+  "Manager — Laporan DENOMINATION"
+ ],
+ [
+  "216:29716",
+  "Manager — Laporan UKA_STOCK"
+ ],
+ [
+  "216:29814",
+  "Compliance — Laporan THRESHOLD"
+ ],
+ [
+  "216:29909",
+  "Compliance — Laporan TKT"
+ ],
+ [
+  "216:29999",
+  "Compliance — Laporan TKM"
+ ],
+ [
+  "216:30085",
+  "Compliance — Laporan UNDERLYING"
+ ],
+ [
+  "216:30168",
+  "Compliance — Laporan SIPESAT"
+ ],
+ [
+  "216:30247",
+  "Compliance — Laporan LKU"
+ ],
+ [
+  "216:30336",
+  "Compliance — Laporan GOAML"
+ ],
+ [
+  "216:30428",
+  "Admin — Laporan internal"
+ ],
+ [
+  "216:30497",
+  "Admin — Monitoring cabang"
+ ],
+ [
+  "216:30566",
+  "Compliance — Review transaksi"
+ ],
+ [
+  "216:30625",
+  "Manager — Status pembayaran"
+ ],
+ [
+  "216:30685",
+  "Saldo awal UKA — Draft tersimpan"
+ ],
+ [
+  "216:30892",
+  "Pengaturan nota — Draft tersimpan"
+ ],
+ [
+  "216:30999",
+  "KYC — Catatan tersimpan"
+ ],
+ [
+  "216:31081",
+  "Screening — Catatan tersimpan"
+ ],
+ [
+  "216:31158",
+  "AML — Catatan tersimpan"
+ ]
+]

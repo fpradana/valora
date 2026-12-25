@@ -1,0 +1,68 @@
+{
+  "baseline": "0.99.3",
+  "version": "0.99.4",
+  "note": "Manifest excludes itself. No files deleted.",
+  "changed": [
+    {
+      "path": "README.md",
+      "status": "MODIFIED",
+      "sha256": "6621e6ff2f6ca474f1402a02b3ea787177d12b0794978fd4992b7addc2ceb58d"
+    },
+    {
+      "path": "app/components/valora.jsx",
+      "status": "MODIFIED",
+      "sha256": "b1e0defdd5c7a46c02e95454e1919b9cfc03e3d294526ddcaa77766ce0f8f1fb"
+    },
+    {
+      "path": "docs/DEV_0.99.4_STATUS.md",
+      "status": "ADDED",
+      "sha256": "b59a6fe1ba48b31e76a16d98d5ec6c4c6e8ab1abeb5aa854e60e260773729018"
+    },
+    {
+      "path": "docs/PROJECT_CONTEXT_REGISTER_DEV_0.99.4.md",
+      "status": "ADDED",
+      "sha256": "300b79886672d03cdaa6a3249bdd4c32f9ff1d5bd1685067882eae553685e67e"
+    },
+    {
+      "path": "docs/syntax-results-dev994.txt",
+      "status": "ADDED",
+      "sha256": "d58f1a7a930344491af65ef10825ac1b1b44713c5f9fa184e2586be8d507881f"
+    },
+    {
+      "path": "docs/test-results-dev994.txt",
+      "status": "ADDED",
+      "sha256": "fb7fdecd90216a194038cd5a2667592eff23e089d4b22f1265883324aaa95ed4"
+    },
+    {
+      "path": "docs/visual-pending-fixture-dev994.txt",
+      "status": "ADDED",
+      "sha256": "0ff4645b8602f8ede8353c6741547e4e0ed0e822b8ef20384bb9771dcb980266"
+    },
+    {
+      "path": "package.json",
+      "status": "MODIFIED",
+      "sha256": "dbc8af204c03591fc6606f3ee494fb861aae9fe8594c0d9896217420149a3c89"
+    },
+    {
+      "path": "public/valora.css",
+      "status": "MODIFIED",
+      "sha256": "e267c0bc0333c4f283708de9e52d52f013d7aa805ea1f64aa12ce3f925116b46"
+    },
+    {
+      "path": "scripts/qa-browser.mjs",
+      "status": "MODIFIED",
+      "sha256": "2cf88f6017d06c1f72da22a8f59d49be7e65ca1786cc2290911fa83b2bf4c846"
+    },
+    {
+      "path": "scripts/visual-pending-fixture994.py",
+      "status": "ADDED",
+      "sha256": "f3784dcca471256724972e71745a8137345ddee2132221023f4f1f41791630ba"
+    },
+    {
+      "path": "src/version.mjs",
+      "status": "MODIFIED",
+      "sha256": "24aea8f205a7dfa40e38a1b2447d4a33e680ac7faa46e03f6541159888d3568a"
+    }
+  ],
+  "deleted": []
+}

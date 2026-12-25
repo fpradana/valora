@@ -1,0 +1,12 @@
+PASS strict binding and native directory
+PASS idle extension and passive reads
+PASS session-bound enrollment cancellation
+PASS enrollment revokes prior sessions
+PASS password-only login denied and TOTP replay
+PASS concurrent single-use recovery code
+PASS maker-checker role and tenant isolation
+PASS independent approval and session revocation
+PASS recovery setup and concurrent completion
+PASS regeneration and old code revocation
+PASS MFA disable revokes sessions
+PASS idle expiry denies native reads and renewal

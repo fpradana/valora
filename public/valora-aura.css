@@ -1,0 +1,124 @@
+/* Aura: warm editorial workspace with independent bento geometry and component spacing. */
+@media screen {
+html[data-valora-theme=aura]{--theme-bg:#ebe9e7;--canvas:#ebe9e7;--theme-panel:#fff;--theme-ink:#242426;--theme-muted:#5c5b60;--theme-line:#e8e5e2;--theme-selected:#f1e9e5;--theme-control:12px;--theme-radius:24px;--ui-card-radius:24px;--ui-control-radius:12px;--theme-chart-a:#b35a36;--theme-chart-b:#8266af}
+html[data-valora-theme=aura] .v2-shell{background:radial-gradient(ellipse at 15% 100%,#f4c7ad 0,transparent 42%),radial-gradient(ellipse at 100% 95%,#ded0ef 0,transparent 45%),#dedfdf}
+html[data-valora-theme=aura] .v2-shell .workspace{background:linear-gradient(145deg,#f6f5f3ee,#f2f1efde);box-shadow:0 12px 45px #42382f0a;border-radius:30px;padding:0;min-width:0}
+html[data-valora-theme=aura] .v2-shell .sidebar{background:#f5f4f3ba;border:1px solid #fff9;border-radius:28px;padding:20px 12px 12px;gap:0}
+html[data-valora-theme=aura] .sidebar .brand{padding:0 8px 18px;margin:0;border:0}
+html[data-valora-theme=aura] .brandname{font-family:system-ui,sans-serif;font-weight:700;letter-spacing:-.08em;font-size:25px}
+html[data-valora-theme=aura] .sidebar .brandmark{background:radial-gradient(circle at 28% 25%,#fff3df,#e7aa8d 45%,#bd99cf 78%);border:1px solid #ffffffd0;color:#33262a;border-radius:50%;box-shadow:0 5px 14px #ba8e9a30}
+html[data-valora-theme=aura] .v2-shell .sidebar .v9-collapse{min-height:30px;margin:0 4px 12px;padding:4px 10px;background:#ffffff80;justify-content:flex-end;border:0}
+html[data-valora-theme=aura] .v2-shell .sidebar .scope{padding:10px 12px;margin:0 0 10px;border-radius:16px;background:#ffffffa0}
+html[data-valora-theme=aura] .v2-shell .sidebar .v6-menu-search{margin:0 0 8px;min-height:36px;padding:8px 12px}
+html[data-valora-theme=aura] .v2-shell .sidebar .nav{gap:2px}
+html[data-valora-theme=aura] .v2-shell .sidebar .nav .v6-group{padding:0 10px;margin:12px 0 4px;font-weight:600;font-size:10px;letter-spacing:.04em}
+html[data-valora-theme=aura] .v2-shell .sidebar .nav button{min-height:38px;margin:0;padding:8px 12px;gap:10px;font-size:13px;font-weight:500;color:#55545a}
+html[data-valora-theme=aura] .v2-shell .sidebar .nav button.active{font-weight:650;color:#202124;background:#fff;box-shadow:0 3px 10px #39312f08}
+html[data-valora-theme=aura] .v2-shell .sidebar .nav button.active svg{color:#a75135}
+html[data-valora-theme=aura] .v2-shell .sidebar .v2-side-help{min-height:38px;margin-top:8px;padding:8px 12px;border-radius:999px}
+html[data-valora-theme=aura] .v2-shell .sidebar .account{margin-top:6px;padding:10px;border-radius:20px}
+html[data-valora-theme=aura] .v2-shell .topbar{border:0;border-bottom:1px solid #dfdcd744;border-radius:28px 28px 0 0;background:#f5f4f2f5;min-height:58px;padding:12px 24px;box-shadow:none}
+html[data-valora-theme=aura] .v2-main{padding:22px 24px 28px;gap:20px}
+html[data-valora-theme=aura] .v2-main .heading{margin:0;gap:12px;align-items:center}
+html[data-valora-theme=aura] .v2-main .heading h1{font-size:clamp(27px,2.6vw,36px);letter-spacing:-.065em;line-height:1.12;font-weight:550}
+html[data-valora-theme=aura] .v2-main .heading p{margin:6px 0 0;font-size:13px;line-height:1.5}
+html[data-valora-theme=aura] .v2-main .panel{background:#fff;border:1px solid #fff;border-radius:24px;padding:24px;box-shadow:0 2px 10px #29212405}
+html[data-valora-theme=aura] .v2-main .panel-head{gap:12px;margin:0 0 18px;align-items:center}
+html[data-valora-theme=aura] .v2-main .panel-head h2{font-size:17px;font-weight:650;letter-spacing:-.035em;line-height:1.3}
+html[data-valora-theme=aura] .v2-main .panel-head p{font-size:12px;margin:5px 0 0;line-height:1.45}
+html[data-valora-theme=aura] .v2-main :is(.stack,.v9942-customer-directory,.v9941-journal,.v9943-operational){gap:16px}
+html[data-valora-theme=aura] :is(.v2-main,.v2-dialog) .field{gap:7px;min-width:0}
+html[data-valora-theme=aura] :is(.v2-main,.v2-dialog) .field label{font-size:12px;font-weight:600}
+html[data-valora-theme=aura] :is(.v2-main,.v2-dialog) .field :is(input,select,textarea):not([type=checkbox]):not([type=radio]){border-radius:12px;padding-inline:13px;background:#faf9f8;min-width:0}
+html[data-valora-theme=aura] :is(.v2-main,.v2-dialog) .field select{padding-right:34px}
+html[data-valora-theme=aura] :is(.v2-main,.v2-dialog) .field :is(input,select):not([type=checkbox]):not([type=radio]){min-height:42px}
+html[data-valora-theme=aura] :is(.v2-main,.v2-dialog) .btn{border-radius:999px;min-height:40px;padding:10px 16px;font-size:12px;font-weight:650;gap:8px}
+html[data-valora-theme=aura] :is(.v2-main,.v2-dialog) .btn.secondary{background:#f1f0ee;border:1px solid transparent;color:#29282c}
+html[data-valora-theme=aura] .v2-main .toolbar{background:#f4f3f1;border:0;border-radius:18px;padding:16px;gap:12px;margin:0 0 16px}
+html[data-valora-theme=aura] .v2-main :is(.actions,.v16-toolbar-actions,.v11-filter-actions){gap:8px}
+html[data-valora-theme=aura] .v2-main .table-wrap{border:0;border-radius:16px;margin:0}
+html[data-valora-theme=aura] .v2-main .table-wrap th{background:#f4f3f1;border-bottom:0;padding:11px 13px;font-size:11px;font-weight:650}
+html[data-valora-theme=aura] .v2-main .table-wrap td{background:#fff;padding:13px;line-height:1.5;border-bottom-color:#eeecea}
+html[data-valora-theme=aura] .v2-main .table-wrap th:first-child{border-radius:12px 0 0 12px}
+html[data-valora-theme=aura] .v2-main .table-wrap th:last-child{border-radius:0 12px 12px 0}
+html[data-valora-theme=aura] .v2-main .v7-pagination{padding:16px 0 0;gap:10px}
+html[data-valora-theme=aura] .v2-main :is(.v5-tabs,.v9945-compliance-tabs,.v21-workspace-tabs){background:transparent;border:0;padding:0;gap:7px}
+html[data-valora-theme=aura] .v2-main :is(.v5-tabs,.v9945-compliance-tabs,.v21-workspace-tabs) button{background:#ffffffb0;border:1px solid #e5e2de;border-radius:999px;padding:9px 15px;min-height:38px}
+html[data-valora-theme=aura] .v2-main :is(.v5-tabs,.v9945-compliance-tabs,.v21-workspace-tabs) button:is(.active,.selected,[aria-pressed=true]){box-shadow:none;background:#292a2d;color:#fff;border-color:#292a2d}
+html[data-valora-theme=aura] .v2-main :is(.grid4,.v9975-metric-band,.v9976-customer-band,.v9977-operational-band,.v9978-report-band,.v9979-governance-band){gap:12px}
+html[data-valora-theme=aura] .v2-main :is(.grid4,.v9976-customer-band,.v9977-operational-band,.v9978-report-band,.v9979-governance-band)>.metric:not(.hero){border:1px solid #fff;border-radius:22px;padding:18px;box-shadow:none;min-height:90px;gap:8px;background:#fff}
+html[data-valora-theme=aura] .v2-main .metric:not(.hero) strong{font-weight:550;font-size:clamp(20px,1.85vw,29px);letter-spacing:-.055em;line-height:1.13;overflow-wrap:anywhere}
+html[data-valora-theme=aura] .v2-main .metric .label{font-size:11px;font-weight:550;line-height:1.4}
+html[data-valora-theme=aura] .v2-main .v7-dashboard-metrics.v9975-metric-band .metric{padding:16px;min-height:118px;justify-content:space-between;gap:12px;border-radius:22px}
+html[data-valora-theme=aura] .v2-main .v7-dashboard-metrics.v9975-metric-band .metric:nth-child(1){background:radial-gradient(ellipse at 100% 0%,#fbe8c3 0,transparent 60%),linear-gradient(145deg,#edb493,#f4d2b9);border-color:#fff8}
+html[data-valora-theme=aura] .v2-main .v7-dashboard-metrics.v9975-metric-band .metric:nth-child(2){background:radial-gradient(ellipse at 90% 5%,#f1edfd 0,transparent 65%),linear-gradient(145deg,#d3c5ed,#e7ddf6);border-color:#fff8}
+html[data-valora-theme=aura] .v2-main .v7-dashboard-metrics .metric .v11-metric-head .iconbox{background:#ffffffa0;color:#493d42;width:26px;height:26px}
+html[data-valora-theme=aura] .theme-dashboard-composition{gap:14px;align-items:start}
+html[data-valora-theme=aura] .theme-dashboard-composition>.heading{padding:0 3px 8px;margin:0}
+html[data-valora-theme=aura] .theme-dashboard-composition .v7-dashboard>div>.panel{height:auto;padding:22px}
+html[data-valora-theme=aura] .v7-dashboard .v7-primary .exchange-cards{gap:10px}
+html[data-valora-theme=aura] .v7-dashboard .v7-primary .exchange-card{background:#28292d;color:white;min-height:138px;padding:16px;border-radius:19px;gap:5px}
+html[data-valora-theme=aura] .v7-dashboard .v7-primary .exchange-card.alt{background:#f0ede9;color:#28292d}
+html[data-valora-theme=aura] .v7-dashboard .v7-primary .exchange-card:not(.alt) :is(.v9939-exchange-code,h2,p){color:#fff}
+html[data-valora-theme=aura] .v7-dashboard .v7-primary .exchange-card.alt :is(.v9939-exchange-code,h2,p){color:#28292d}
+html[data-valora-theme=aura] .v7-dashboard .v7-primary .exchange-card h2{font-weight:600;font-size:19px;letter-spacing:-.04em;margin:3px 0}
+html[data-valora-theme=aura] .v7-dashboard .v7-primary .exchange-card p{font-size:12px;line-height:1.4;margin:0}
+html[data-valora-theme=aura] .v7-dashboard .v7-primary .exchange-card strong{font-size:11px;color:#252629;background:#fff;margin-top:7px;padding:6px 9px}
+html[data-valora-theme=aura] .v7-dashboard .v9975-teller-shortcuts{margin:10px 0 0;padding:0;gap:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-valora-theme=aura] .v7-dashboard .v9975-teller-shortcuts .btn{min-height:34px;padding:7px 10px;justify-content:center;white-space:normal}
+html[data-valora-theme=aura] .v7-role-teller .v7-secondary .kv{padding:9px 0;border-color:#efedeb;line-height:1.35}
+html[data-valora-theme=aura] .v7-role-teller .v7-secondary .kv strong{background:#f1efed;border-radius:999px;min-width:24px;text-align:center;padding:3px 7px;font-size:12px}
+html[data-valora-theme=aura] .v2-main .v9940-progress{padding:18px;background:#ffffffa8;border:1px solid #fff;border-radius:24px}
+html[data-valora-theme=aura] .v2-main .v86-wizard-steps{gap:8px}
+html[data-valora-theme=aura] .v2-main .v86-wizard-steps .step{min-height:44px;padding:8px 12px;gap:7px}
+html[data-valora-theme=aura] .v2-main .v9940-transaction-total{border:0;border-radius:18px;background:linear-gradient(130deg,#f4e0d0,#e9e1f2);padding:20px}
+html[data-valora-theme=aura] .v2-main .v9940-transaction-total :is(strong,span){color:#332b30}
+html[data-valora-theme=aura] .v2-main .v5-report-card{padding:18px;border-radius:20px;border-color:#eeece9;background:#faf9f7;gap:9px}
+html[data-valora-theme=aura] .v2-main .v5-report-card.selected{background:#f0e7e1;border-color:#d5b9a9}
+html[data-valora-theme=aura] .v2-main :is(.v9976-profile-section,.v50-profile-group,.v9944-config-values){padding:18px;border:0;border-radius:18px;background:#f5f4f2;gap:14px}
+html[data-valora-theme=aura] .v2-main .v9976-profile-sections{gap:12px}
+html[data-valora-theme=aura] .v2-main .v11-upload-area{padding:18px;border-radius:20px;gap:14px;background:#f5f4f2}
+html[data-valora-theme=aura] .v2-dialog{padding:26px;border:1px solid #fff;border-radius:28px;box-shadow:0 20px 65px #342d3a26}
+html[data-valora-theme=aura] .v2-dialog .v86-dialog-head{margin-bottom:20px;padding-bottom:14px}
+html[data-valora-theme=aura] .v2-dialog .actions{gap:10px;margin-top:22px}
+}
+@media screen and (min-width:1100px){html[data-valora-theme=aura] .v2-shell{padding:14px;gap:14px}html[data-valora-theme=aura] .v2-shell:not(.v9-collapsed){grid-template-columns:204px minmax(0,1fr)}html[data-valora-theme=aura] .v2-shell .sidebar{top:14px;height:calc(100vh - 28px)}html[data-valora-theme=aura] .v2-shell .topbar{top:14px}html[data-valora-theme=aura] .theme-dashboard-composition:has(.v7-role-teller)>.v7-dashboard-metrics{grid-column:span 5;grid-template-columns:repeat(2,minmax(0,1fr));align-self:start}html[data-valora-theme=aura] .theme-dashboard-composition .v7-role-teller .v7-primary{grid-column:span 7}html[data-valora-theme=aura] .theme-dashboard-composition .v7-role-teller .v7-secondary{grid-column:span 4}html[data-valora-theme=aura] .theme-dashboard-composition .v7-role-teller .v7-tertiary{grid-column:span 8}html[data-valora-theme=aura] .theme-dashboard-composition .v7-role-teller .v7-quaternary{grid-column:1/-1}}
+@media screen and (max-width:1099px){html[data-valora-theme=aura] .v2-main{padding:18px;gap:16px}html[data-valora-theme=aura] .v2-shell .topbar{padding:10px 16px;border-radius:0}html[data-valora-theme=aura] .v2-main .panel{padding:20px}html[data-valora-theme=aura] .v2-shell .sidebar.v2-mobile-open{border-radius:0;background:#f8f7f6}}
+@media screen and (max-width:600px){html[data-valora-theme=aura] .v2-main{padding:12px;gap:14px}html[data-valora-theme=aura] .v2-main .panel,html[data-valora-theme=aura] .theme-dashboard-composition .v7-dashboard>div>.panel{padding:15px;border-radius:20px}html[data-valora-theme=aura] .v2-main .toolbar{padding:12px;gap:10px}html[data-valora-theme=aura] .v2-main .v7-dashboard-metrics.v9975-metric-band .metric{padding:12px;min-height:96px;border-radius:17px}html[data-valora-theme=aura] .v2-main .metric:not(.hero) strong{font-size:18px}html[data-valora-theme=aura] .v2-main .v7-dashboard .exchange-card{padding:14px}html[data-valora-theme=aura] .v2-dialog{padding:16px}}
+/* Teller is a real bento composition: rates stack with activity; no forced equal-height blank cards. */
+@media screen and (min-width:1250px){
+ html[data-valora-theme=aura] .theme-dashboard-composition:has(.v7-role-teller)>.v7-dashboard-metrics{grid-column:1/6;grid-row:2;align-self:stretch;grid-auto-rows:1fr}
+ html[data-valora-theme=aura] .theme-dashboard-composition .v7-role-teller .v7-primary{grid-column:6/-1;grid-row:2}
+ html[data-valora-theme=aura] .theme-dashboard-composition .v7-role-teller .v7-secondary{grid-column:1/5;grid-row:3/5}
+ html[data-valora-theme=aura] .theme-dashboard-composition .v7-role-teller .v7-tertiary{grid-column:5/-1;grid-row:3}
+ html[data-valora-theme=aura] .theme-dashboard-composition .v7-role-teller .v7-quaternary{grid-column:5/-1;grid-row:4}
+ html[data-valora-theme=aura] .v7-role-teller .v7-primary>.panel{padding:18px 20px}
+ html[data-valora-theme=aura] .v7-role-teller .v7-primary .panel-head{margin-bottom:12px}
+ html[data-valora-theme=aura] .v7-role-teller .v7-primary .exchange-card{padding:14px;min-height:128px}
+ html[data-valora-theme=aura] .v7-role-teller .v9975-teller-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:9px}
+ html[data-valora-theme=aura] .v2-main .v7-dashboard-metrics.v9975-metric-band .metric{min-height:116px;padding:16px;justify-content:space-between}
+ html[data-valora-theme=aura] .theme-dashboard-composition .v7-role-teller .v7-secondary>.panel{height:100%}
+ html[data-valora-theme=aura] .v7-role-teller .v7-secondary .kv{padding:12px 0}
+}
+@media screen {
+ html[data-valora-theme=aura] .v2-main .v9942-customer-directory>.panel:has(.v16-customer-filter),html[data-valora-theme=aura] .v2-main .v9941-journal>.panel:has(.v7-journal-filter){background:#f8f7f5;padding:20px;border-color:#fff;box-shadow:none}
+ html[data-valora-theme=aura] .v2-main :is(.v16-customer-filter,.v7-journal-filter){background:transparent;padding:0;margin:0;gap:12px}
+ html[data-valora-theme=aura] :is(.v2-main,.v2-dialog) .field :is(input,select,textarea):not([aria-invalid=true]):not(.invalid):not([type=checkbox]):not([type=radio]){border-color:#d3d0cd}
+ html[data-valora-theme=aura] :is(.v2-main,.v2-dialog) .field :is(input,select,textarea):focus-visible{outline:2px solid #766189;outline-offset:2px}
+ html[data-valora-theme=aura] .v2-main .v7-role-teller .v7-quaternary>.panel{padding:18px 22px}
+}
+@media screen and (max-width:600px){html[data-valora-theme=aura] .v2-main .v9942-customer-directory>.panel:has(.v16-customer-filter),html[data-valora-theme=aura] .v2-main .v9941-journal>.panel:has(.v7-journal-filter){padding:14px}}
+@media screen {
+ html[data-valora-theme=aura] .v2-main .v9940-wizard .heading h1{color:#252629}
+ html[data-valora-theme=aura] .v2-main .v9940-wizard .v86-wizard-steps{gap:8px}
+ html[data-valora-theme=aura] .v2-main .v9940-wizard .v86-wizard-steps .step{border-radius:999px;color:#55545a;padding:8px 12px}
+ html[data-valora-theme=aura] .v2-main .v9940-wizard .v86-wizard-steps .step i{color:#4c4b50;border-color:#ded9d4}
+ html[data-valora-theme=aura] .v2-main .v9940-wizard .v86-wizard-steps .step.active{background:#28292d;color:white;border-color:#28292d}
+ html[data-valora-theme=aura] .v2-main .v9940-wizard .v86-wizard-steps .step.active i{background:white;color:#28292d;border-color:white}
+ html[data-valora-theme=aura] .v2-main .v9940-wizard .v86-wizard-steps .step.done i{background:#eee5f2;color:#685285;border-color:#e1d7e8}
+ html[data-valora-theme=aura] .v2-main .v9940-wizard :is(.v9940-progress-caption,.v9940-total-caption,.v9940-selection-label,.v7-line-total small,.v9975-next-hint){color:#5c5b60}
+ html[data-valora-theme=aura] .v2-main .v9940-wizard :is(.v9940-progress-caption strong,.v7-line-total strong){color:#252629}
+ html[data-valora-theme=aura] .v2-main .v9940-wizard :is(.v7-fx-row,.v9940-payment-row){border-color:#e4e0dd;background:#faf9f7;border-radius:16px}
+}
+@media screen and (min-width:1500px){html[data-valora-theme=aura] .v2-main .v9975-wizard .v9940-progress .v86-wizard-steps{grid-template-columns:minmax(0,1fr)}html[data-valora-theme=aura] .v2-main .v9975-wizard .v9940-progress .v86-wizard-steps .step{border-radius:12px}}
+@media screen and (max-width:600px){html[data-valora-theme=aura] .v2-main .v9940-wizard .v86-wizard-steps .step{padding:5px}}

@@ -1,0 +1,38 @@
+[
+  {
+    "file": "manager-aura-rich",
+    "minSort": 30,
+    "overflow": false,
+    "pass": true
+  },
+  {
+    "file": "manager-purity-rich",
+    "minSort": 32,
+    "overflow": false,
+    "pass": true
+  },
+  {
+    "file": "owner-aura-rich",
+    "minSort": 30,
+    "overflow": false,
+    "pass": true
+  },
+  {
+    "file": "owner-purity-rich",
+    "minSort": 32,
+    "overflow": false,
+    "pass": true
+  },
+  {
+    "file": "teller-aura-rich",
+    "minSort": 30,
+    "overflow": false,
+    "pass": true
+  },
+  {
+    "file": "teller-purity-rich",
+    "minSort": 32,
+    "overflow": false,
+    "pass": true
+  }
+]

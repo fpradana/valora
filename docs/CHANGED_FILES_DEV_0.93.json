@@ -1,0 +1,20 @@
+[
+  "README.md",
+  "docs/BACKLOG_DEV_0.93.csv",
+  "docs/CHANGED_FILES_DEV_0.93.json",
+  "docs/DEV_0.93_STATUS.md",
+  "docs/SINTA_FEATURE_PARITY_DEV_0.93.csv",
+  "docs/UAT_MATRIX_DEV_0.93.csv",
+  "docs/jsx-syntax-dev93.txt",
+  "docs/seed-validation-dev93.txt",
+  "docs/test-results-dev93.txt",
+  "migrations/0016_rate_shadow_fields.sql",
+  "package.json",
+  "scripts/migrate.mjs",
+  "src/pg-store.mjs",
+  "src/relational-balances93.mjs",
+  "src/relational-projection.mjs",
+  "src/version.mjs",
+  "tests/postgres.integration.mjs",
+  "tests/relational-balances93.test.mjs"
+]

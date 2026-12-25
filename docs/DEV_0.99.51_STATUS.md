@@ -1,0 +1,16 @@
+# DEV 0.99.51 — Conditional Wizard Validation & KYC Context
+
+Baseline: DEV 0.99.50. Synthetic-only development checkpoint. DG-13 P0 and A16 from original VALORA PRD v0.2 Post Audit were re-read. FR-11–13 are related; no formal UAT or historical parity promotion.
+
+## Implementation
+- Selected CIF context automatically loads existing customer detail and KYC GET endpoints in parallel at step 1 (Nasabah), using the shared cancellable read lifecycle. Validates customer identity, history amount fields, KYC status/version, document counts and existing freshness hint. Mismatched CIF response fails closed as a read error. No new authorization boundary or clearance logic.
+- Read failure is separate from missing profile; retry is GET only. Existing detailed profile/history dialog remains, using already validated data. Known archived CIF blocks advancing; server still checks archived CIF at write/submit. Missing or failed KYC read is advisory, not a new condition for blocking simulated trades.
+- Search <3 characters retains the inline error and focuses the search input; blank search continues showing active scoped customers by default. Existing no-result/reset behavior retained. Changing the selected CIF with edited representative fields now confirms discard. Registration of a representative reuses conditional form validation before POST (including synthetic reference format and length checks).
+- Final confirmation checks the persisted draft across all earlier stages, not uncommitted input. Checks representative/relationship, unique rate IDs, denomination × pieces × rate and total using BigInt, payment leg validity and equality of split allocation, source/purpose, TKM indicators and required synthetic document checklist. Earliest affected step is identified and offered as a repair route. Server remains authoritative for current rate/version, stock, permissions, duplicate protection and actual submit. The preflight does not repair financial data or change any domain rule.
+- Existing KYC freshness hint is displayed as a sandbox advisory at 180 days; no claim that this equals six calendar months or a legal rule. No configurable freshness policy or in-wizard customer registration flow added. Current customer endpoint still includes full scoped history; future pagination/minimal context contract desirable.
+
+## Evidence
+- 563/563 local tests, 0 fail/cancelled/skipped/todo; six new tests including 12 real sandbox BNS/BNB combinations of presence and TKM, exact allocation, malformed draft, cross-scope, age boundary, short/no-result search, cancellation and retry.
+- App syntax 87/87; browser script syntax checked. One Playwright scenario prepared for automatic selected CIF context with wrong-CIF response and GET retry; not executed. No visual fixture generated. Production Next.js build, actual browser, PostgreSQL integration, formal UAT and independent security audit NOT RUN.
+- Cumulative QA target 833 = 563 local + 221 browser + 7 rich + 42 PostgreSQL. Windows QA deferred as agreed.
+- No dependency, SQL migration, API contract, domain/financial engine or access-policy changes. No regulator submissions or real PII. DG-13 remains partial; A16 and 218 formal UAT are not executed. See DG13_WIZARD_ACCEPTANCE_DEV_0.99.51.csv and PRD_TRACE_DEV_0.99.51.csv.

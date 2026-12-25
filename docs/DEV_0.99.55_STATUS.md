@@ -1,0 +1,20 @@
+# DEV 0.99.55 — Workspace Navigation Lifecycle Isolation
+
+Baseline DEV 0.99.54. DG-14 / architecture prerequisite. Synthetic-only checkpoint; no native router.push migration in this increment. The shared App Router layout and 59 existing explicit route patterns remain unchanged.
+
+## Implemented
+- Client session epoch invalidates late response, response JSON parsing, and transport errors after clear/rebind/auth transition. A delayed old-session 401 cannot invoke onExpired in the new session. Current-session expiry behavior is preserved. This does not cancel the server-side mutation or prove it failed. Previously dispatched command keys in tab storage are retained until explicit recovery; no automatic replay. A previously dispatched response that no longer belongs to the active client epoch now rejects with AbortError, not success. Status lookup intentionally still returns null if the tracked record disappeared.
+- Workspace reset invalidates the old history queue and clears committed history pointer, rollback target, restoration token, and operation gate; old queue callbacks cannot clear a newer gate. Session-bound boot/login/dialog completion checks prevent obsolete completion from overriding the new session.
+- Read fence captures generation and current restore token before async reads, checks after awaits before applying data and route context. Applied in central loader, rates, customer/transaction/invoice detail, wizard resume, and entity restoration. Superseded reads are ignored; they may still execute on server. Directory reader cancellation remains in place. Not a comprehensive cancellation layer for all child components or transport requests.
+- Latest Back/Forward destination is serialized, old queue can be discarded on session reset. Manual History API, beforeunload guard and existing rollback behavior remain. No new query or route parameters. No DB/API contract, financial engine, dependency or access-policy changes.
+
+## Verification
+- Initial full regression 585/587; two old recovery cases conflicted with the epoch fence. Preserved null result for invalidated status lookup and updated the prior durable-command test to expect AbortError for a late write result (all durable storage, amount, ledger and no-replay assertions retained). Initial log preserved.
+- Final 587/587 local tests, 0 fail/skip/cancel/todo; 6 new tests for valid/current session expiry, delayed old success/401, reset during JSON parsing/network failure, stale write versus new pending key, cancelled history queue and captured read fence. App parse syntax 87/87, selected module and browser script syntax checked. Tests use deferred fetch doubles, not running Next.js.
+- One additional browser scenario prepared, NOT RUN, old delayed 401 during a new login. Target 862 = 587 local + 226 browser + 7 rich + 42 PG. Actual Next.js build, TypeScript typecheck, browser/PG, formal UAT and independent security audit remain pending. Do not treat this as production readiness. Windows QA deferred per user's instruction.
+
+## Native router migration plan (not implemented)
+1. Verify current explicit routes and shared layout under production Next.js runtime, including direct URLs, refresh, Back/Forward, dirty and busy guard, repeated same URL, and rapid navigation. Establish browser baseline first.
+2. Design a single router adapter for approved push/replace and committed route tracking; separate route intent from data commit. Preserve private query exclusion and explicit safe canonicalization. Do not write Next internal history metadata or assume its stability.
+3. Move read-only list navigation pilot behind adapter; validate guard rejection and error recovery under App Router transitions. Avoid automatic POST from route entry. Keep legacy transport until pilot passes actual browser regression.
+4. Extend to tab and entity navigation, wizard deep link and stored-draft resume, review origin and snapshot restoration. Confirm old session/old route responses cannot commit, then remove redundant state/history paths with actual browser evidence. DG-14 remains partial.

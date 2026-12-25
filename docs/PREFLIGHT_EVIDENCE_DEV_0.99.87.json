@@ -1,0 +1,52 @@
+{
+  "version": "0.99.87",
+  "mode": "SYNTHETIC_LOCAL_SPLIT_EVIDENCE",
+  "single_run_preflight": "INTERRUPTED",
+  "results": [
+    {
+      "stage": "unit",
+      "status": "PASS",
+      "passed": 789,
+      "failed": 0
+    },
+    {
+      "stage": "performance",
+      "status": "PASS"
+    },
+    {
+      "stage": "seed-standard",
+      "status": "PASS"
+    },
+    {
+      "stage": "seed-rich",
+      "status": "PASS",
+      "evidence": "independent retry"
+    },
+    {
+      "stage": "rich-integrity",
+      "status": "PASS",
+      "evidence": "independent retry"
+    },
+    {
+      "stage": "temporary_cleanup",
+      "status": "PASS"
+    },
+    {
+      "stage": "production_build",
+      "status": "NOT_RUN"
+    },
+    {
+      "stage": "browser",
+      "status": "NOT_RUN"
+    },
+    {
+      "stage": "postgresql",
+      "status": "NOT_RUN"
+    },
+    {
+      "stage": "formal_uat",
+      "status": "NOT_RUN"
+    }
+  ],
+  "release_accepted": false
+}

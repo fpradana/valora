@@ -1,0 +1,3 @@
+import {DomainError} from './domain.mjs';
+export function pageParams(q={}){if(q.page===undefined&&q.limit===undefined)return null;const p=String(q.page??'1'),l=String(q.limit??'25');if(!/^[1-9]\d{0,5}$/.test(p)||!/^[1-9]\d{0,2}$/.test(l)||Number(l)>100)throw new DomainError('INVALID_PAGINATION','Halaman positif, limit 1–100.',422);return {page:Number(p),limit:Number(l)}}
+export function paginate(rows,q,project=x=>x){const p=pageParams(q);if(!p)return rows.map(project);const total=rows.length,offset=(p.page-1)*p.limit;return {items:rows.slice(offset,offset+p.limit).map(project),total,page:p.page,limit:p.limit,pages:Math.ceil(total/p.limit)}}

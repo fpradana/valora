@@ -1,0 +1,41 @@
+✔ CP75 BNS BANK simulation, handover, Manager reconciliation and shift release (56.313203ms)
+✔ CP75 BNB BANK simulation, handover, Manager reconciliation and shift release (21.737967ms)
+✔ CP77 BANK rejects invalid reference, cash details, extra fields, stale preview, self approval and wrong context without mutation (14.546313ms)
+✔ CP77 corrupt settlement event or clearing evidence prevents physical handover (43.288943ms)
+✔ CP77 corrupt BANK proof after handover blocks Manager acknowledgment and shift close (10.390913ms)
+✔ CP74 stock count record is exact and Editor only for authorized roles (67.664533ms)
+✔ CP74 registration and merger role ceilings agree with UI and API under all levels (73.149717ms)
+✔ CP74 count domain preserves maker-checker and financial balances (10.62064ms)
+✔ CP74 HTTP count record, permission downgrade and independent review (548.410285ms)
+✖ CP76 operational acknowledgment routes preserve Manager ceiling at every access level (2.209629ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 986.316744
+
+✖ failing tests:
+
+test at tests/v20-permission-coverage74.test.mjs:10:1
+✖ CP76 operational acknowledgment routes preserve Manager ceiling at every access level (2.209629ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/174810df04e9/work/tests/v20-permission-coverage74.test.mjs:17:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,35 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import argparse, json, os
+P=argparse.ArgumentParser();P.add_argument('--out',required=True);A=P.parse_args();out=Path(A.out);out.mkdir(parents=True,exist_ok=True)
+root=Path(__file__).resolve().parents[1];css='\n'.join((root/'public'/n).read_text() for n in ['valora.css','valora-ux.css','valora-ui.css'])
+def panel(title,body,sub='Data sintetis · simulasi'):
+ return f'<section class="panel"><div class="panel-head v2-panel-head"><div><h2>{title}</h2><p>{sub}</p></div></div>{body}</section>'
+def field(label,val='',typ='text'):return f'<label class="field"><span>{label}</span><input type="{typ}" value="{val}"></label>'
+def btn(t):return f'<button class="btn secondary">{t}</button>'
+def table(cols,rows):return '<div class="v7-table"><div class="table-wrap" tabindex="0"><table><thead><tr>'+''.join(f'<th>{c}</th>' for c in cols)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{v}</td>' for v in row)+'</tr>' for row in rows)+'</tbody></table></div></div>'
+def kv(k,v):return f'<div class="kv"><span>{k}</span><strong>{v}</strong></div>'
+def wrap(title,body):return f'<div class="app-shell v2-shell"><aside class="sidebar"><div class="brand">valora. / FX</div><div class="nav"><button class="active">{title}</button></div></aside><div class="workspace"><header class="topbar"><div class="crumb">Workspace / {title}</div><div class="demo-label">SIMULASI</div></header><main class="main v2-main"><div class="heading"><h1>{title}</h1></div>{body}</main></div></div>'
+rate_table=table(['Cabang','Valuta','Pecahan','Grade','Beli IDR','Jual IDR','Stok tersedia','Status','Aksi'],[['Jakarta','USD','100','A','Rp16.250','Rp16.400','24','Aktif',btn('Detail USD')+btn('Ubah')]])
+board='<div class="v6-rate-board"><div class="v6-eyebrow">PAPAN KURS · SIMULASI</div><div class="v6-rates-grid"><div class="v6-rate-tile"><div><strong>USD</strong><span>100 · Grade A · Jakarta</span></div><div><small>Beli</small><b>Rp16.250</b></div><div><small>Jual</small><b>Rp16.400</b></div></div></div><small>Harga indikatif internal</small></div>'
+rates=lambda b:wrap('Kurs & harga','<div class="v9960-rate-workspace">'+panel('Kurs per pecahan','<div class="toolbar v9960-rate-filter">'+field('Cari valuta / pecahan / grade')+field('Cabang pada daftar kurs')+field('Status harga')+'</div><div class="v9960-rate-status"><p class="muted">Posisi saat dimuat · seluruh cabang berizin.</p>'+btn('Perbarui posisi stok')+'</div><p role="status">1 dari 1 pecahan</p>'+b+rate_table)+'</div>')
+invoice=panel('Nota transaksi simulasi','<div class="v8-invoice-preview"><small>SIMULASI · TEMPLATE V1</small><h2>NOTA SIMULASI</h2><p>Terima kasih</p></div>'+table(['Valuta','Pecahan','Grade','Lembar','Subtotal IDR'],[['USD','100','A','10','Rp16.400.000']])+'<div class="v72-invoice-meta">'+kv('Tanggal bisnis','9 Des 2026')+kv('Cabang / loket','Jakarta / L01')+'</div>'+kv('Total IDR','Rp16.400.000')+'<h3>Ringkasan valuta</h3>'+table(['Valuta','Volume FC','Subtotal IDR'],[['USD','1.000','Rp16.400.000']])+'<h3>Alokasi dan realisasi</h3>'+table(['Metode','Alokasi IDR','Realisasi IDR'],[['Tunai','Rp16.400.000','Rp16.400.000']])+'<div class="notice">Nota simulasi, bukan bukti pembayaran.</div><div class="actions">'+btn('Kembali')+btn('Cetak / PDF')+'<button class="btn">Unduh PDF internal</button></div>')
+login='<div class="login"><div class="login-left"><div class="brand">valora. / FX</div><div><h1>Ruang kerja finansial<br>yang lebih presisi.</h1><p>Penukaran valas, kontrol cabang dan jejak operasional.</p></div><small>VALORA / FX · BETA</small></div><div class="login-right"><form class="v2-login"><h1>Selamat datang</h1><p class="muted">Masuk ke workspace simulasi</p><div class="notice">Akun dan data hanya untuk pengujian.</div>'+field('Username *','teller-01')+field('Kata sandi *','','password')+'<button class="btn" type="submit">Masuk</button><div class="v2-demo-accounts"><strong>Akun pengujian</strong>'+btn('teller-01')+btn('manager-01')+'</div></form></div></div>'
+helpbody=panel('Mulai menguji VALORA','<div class="notice">Lingkungan latihan beta.</div><ol class="ui-guide-steps"><li>Periksa kurs, stok dan kas unit aktif.</li><li>Buka Penukaran valas, pilih BNS atau BNB, lengkapi dokumen dan konfirmasi.</li><li>Periksa jurnal dan status transaksi.</li></ol><p class="ui-guide-note">Jika menemukan bug, pilih Feedback dan gunakan langkah reproduksi sintetis.</p>')
+ledger=panel('Jurnal akuntansi',table(['Tanggal','Akun','Debit','Kredit','Referensi'],[['09/12/2026','Kas IDR','Rp16.400.000','Rp0','DEMO-001'],['09/12/2026','Persediaan USD','Rp0','Rp16.400.000','DEMO-001']]))
+audit=panel('Jejak audit','<div class="toolbar v25-audit-toolbar">'+field('Cari event, aktor atau referensi')+btn('Cari')+btn('Reset')+'</div>'+table(['Waktu','Aktor','Event','Referensi'],[['09/12/2026 10:00','teller-01','DRAFT_CREATED','DEMO-001']]))
+dialog='<dialog class="v2-dialog v9-drawer" open><div class="v2-panel-head v86-dialog-head"><h2>Detail pecahan USD</h2><button class="icon-btn" aria-label="Tutup">×</button></div><div class="stack">'+kv('Valuta','USD')+kv('Kurs jual','Rp16.400')+rate_table+'</div><div class="actions">'+btn('Tutup')+'</div></dialog>'
+fixtures={'rates':rates(''),'rates-board':rates(board),'invoice':wrap('Nota transaksi simulasi',invoice),'help':wrap('Pusat bantuan',helpbody),'accounting':wrap('Akuntansi simulasi',ledger),'audit':wrap('Jejak audit',audit),'login':login,'drawer':wrap('Kurs & harga',panel('Kurs per pecahan',rate_table))+dialog}
+results=[]
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
+ for width in [375,600,768,900,1366,1680]:
+  page=b.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+  for name,body in fixtures.items():
+   page.set_content('<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'</style><body>'+body+'</body></html>')
+   stats=page.evaluate('''()=>{let visible=e=>e.getClientRects().length, fit=e=>e.scrollWidth<=e.clientWidth+2; return {viewport:fit(document.documentElement),panels:[...document.querySelectorAll('.panel')].filter(visible).every(fit),tableScroll:[...document.querySelectorAll('.table-wrap')].filter(visible).every(e=>e.clientWidth>0),controlWidth:[...document.querySelectorAll('.field input')].filter(visible).every(e=>e.getBoundingClientRect().width<=e.parentElement.getBoundingClientRect().width+2)}}''')
+   results.append({'mode':name,'width':width,**stats,'pass':all(stats.values())}); print(width,name,'PASS' if all(stats.values()) else 'FAIL',stats,flush=True)
+   if width in (375,1366):page.screenshot(path=str(out/f'{name}-{width}.png'),full_page=True)
+  page.close()
+ b.close()
+(out/'summary.json').write_text(json.dumps(results,indent=2));print(sum(x['pass'] for x in results),'/',len(results),'passed');raise SystemExit(not all(x['pass'] for x in results))

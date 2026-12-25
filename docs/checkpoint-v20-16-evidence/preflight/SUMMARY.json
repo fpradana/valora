@@ -1,0 +1,74 @@
+{
+  "version": "0.99.139-ui.22",
+  "mode": "SYNTHETIC_PREFLIGHT_ONLY",
+  "status": "PREFLIGHT_PASS",
+  "results": [
+    {
+      "name": "unit",
+      "status": "PASS",
+      "detail": "",
+      "started_at": "2026-12-12T11:22:14.955Z",
+      "elapsed_ms": 32039
+    },
+    {
+      "name": "performance",
+      "status": "PASS",
+      "detail": "",
+      "started_at": "2026-12-12T11:22:46.996Z",
+      "elapsed_ms": 227
+    },
+    {
+      "name": "seed-standard",
+      "status": "PASS",
+      "detail": "",
+      "started_at": "2026-12-12T11:22:47.223Z",
+      "elapsed_ms": 164
+    },
+    {
+      "name": "standard-integrity",
+      "status": "PASS",
+      "detail": "",
+      "started_at": "2026-12-12T11:22:47.387Z",
+      "elapsed_ms": 96
+    },
+    {
+      "name": "seed-rich",
+      "status": "PASS",
+      "detail": "",
+      "started_at": "2026-12-12T11:22:47.484Z",
+      "elapsed_ms": 722
+    },
+    {
+      "name": "rich-integrity",
+      "status": "PASS",
+      "detail": "",
+      "started_at": "2026-12-12T11:22:48.206Z",
+      "elapsed_ms": 92
+    },
+    {
+      "name": "cleanup",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "dependency-next",
+      "status": "MISSING",
+      "detail": "Presence only; not runtime verification"
+    },
+    {
+      "name": "dependency-typescript",
+      "status": "MISSING",
+      "detail": "Presence only; not runtime verification"
+    },
+    {
+      "name": "dependency-playwright",
+      "status": "MISSING",
+      "detail": "Presence only; not runtime verification"
+    }
+  ],
+  "production_build": "NOT_RUN_BY_PREFLIGHT",
+  "browser": "NOT_RUN_BY_PREFLIGHT",
+  "postgresql": "NOT_RUN_BY_PREFLIGHT",
+  "formal_uat": "NOT_RUN",
+  "release_accepted": false
+}

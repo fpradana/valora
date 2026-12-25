@@ -1,0 +1,43 @@
+{
+  "target": 1454,
+  "test_files": 268,
+  "full_regression_complete": false,
+  "shards": [
+    {
+      "shard": 1,
+      "complete": false,
+      "top_level_ok_lines": 305,
+      "not_ok_lines": 0,
+      "tests": null
+    },
+    {
+      "shard": 2,
+      "complete": true,
+      "top_level_ok_lines": 365,
+      "not_ok_lines": 0,
+      "tests": 365
+    },
+    {
+      "shard": 3,
+      "complete": false,
+      "top_level_ok_lines": 237,
+      "not_ok_lines": 0,
+      "tests": null
+    },
+    {
+      "shard": 4,
+      "complete": false,
+      "top_level_ok_lines": 298,
+      "not_ok_lines": 0,
+      "tests": null
+    }
+  ],
+  "recorded_top_level_ok": 1205,
+  "targeted_pass": 114,
+  "new_tests_pass": 8,
+  "syntax_pass": 769,
+  "pg_rbac_runtime": "NOT_RUN",
+  "security_runtime": "NOT_RUN",
+  "browser_runtime": "NOT_RUN",
+  "formal_uat": "NOT_RUN"
+}

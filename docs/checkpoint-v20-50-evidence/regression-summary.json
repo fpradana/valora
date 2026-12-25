@@ -1,0 +1,44 @@
+{
+  "shards": [
+    {
+      "tests": 325,
+      "pass": 325,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 366,
+      "pass": 366,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 351,
+      "pass": 351,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 339,
+      "pass": 339,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "tests": 1381,
+  "passed": 1381,
+  "failed": 0,
+  "method": "four disjoint shards",
+  "postgresql": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "windows": "NOT_RUN",
+  "formal_uat": "NOT_RUN"
+}

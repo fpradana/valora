@@ -1,0 +1,2 @@
+const integer=v=>{if(typeof v==='bigint')return v;if(typeof v==='number'&&Number.isSafeInteger(v))return BigInt(v);if(typeof v==='string'&&/^(?:Rp\s*)?-?\d+(?:\.\d{3})*$/.test(v))return BigInt(v.replace(/^Rp\s*/,'').replaceAll('.',''));return null};
+export function compareCells(a,b){let x=integer(a),y=integer(b);if(x!==null&&y!==null)return x===y?0:x<y?-1:1;return String(a??'').localeCompare(String(b??''),'id',{numeric:true,sensitivity:'base'})}

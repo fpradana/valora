@@ -1,0 +1,26 @@
+{
+  "before-purity": {
+    "filterHeight": 285.59375,
+    "filterColumns": "189.594px 189.594px 189.609px 189.594px 189.609px",
+    "firstRow": 69,
+    "actionHeight": 44
+  },
+  "before-aura": {
+    "filterHeight": 621.921875,
+    "filterColumns": "219.109px",
+    "firstRow": 66,
+    "actionHeight": 44
+  },
+  "candidate-purity": {
+    "filterHeight": 227.59375,
+    "filterColumns": "326px 326px 326px",
+    "firstRow": 55,
+    "actionHeight": 32
+  },
+  "candidate-aura": {
+    "filterHeight": 604.140625,
+    "filterColumns": "202px",
+    "firstRow": 60,
+    "actionHeight": 32
+  }
+}

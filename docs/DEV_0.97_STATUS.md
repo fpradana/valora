@@ -1,0 +1,17 @@
+# DEV 0.97 — Acceptance evidence & parity audit
+
+This checkpoint changes QA/acceptance tooling, not application behavior. Stable Windows baseline remains DEV 0.84 HF1 (458/458). No database schema, domain rules, role, UI, dependency, or production gate change from DEV 0.96. Version updated for isolated QA.
+
+## Actual work
+- Reopened original 211-page manual. All 188 registered titles match their page; all 750 numbered instruction texts (186 pages × four and two pages × three) match the left-column text after whitespace/case and duplicate punctuation normalization. This is textual source verification, NOT visual field-by-field acceptance. `pdftotext` extraction used full page for title and 360×540pt left crop for instructions.
+- All 188 rows have existing file paths in their original source reference. Existence is not proof of semantic implementation. No status was promoted: 18 AVAILABLE_SIM, 23 DIFFERENT_CONTROL, 114 PARTIAL, 33 POLICY_BLOCKED.
+- Explicit supporting links from recorded named test results to 138 manual pages (98 partial, 23 alternative, 17 available) and 44 UAT scenarios. These are sometimes group/module-level evidence, NOT full page-level test coverage. 17 non-policy pages have no newly associated supporting evidence; 33 policy-blocked pages deliberately have no supporting acceptance link. 174 UAT scenarios have no new explicit evidence link. All 218 formal UAT remain NOT_RUN.
+- Evidence manifest `scripts/fixtures/acceptance97.json` includes original manual, QA ZIP, PG log and 0.96 local test log SHA-256; exact historical test names and run identity. Windows 0.84 HF1: 272 unit, 146 browser, 7 rich browser, 33 PG; local 0.96: 294 unit. No raw QA log paths, credentials or customer values copied into manifest. Hashes are provenance references, not independent signature/authentication.
+- `npm.cmd run qa:acceptance` verifies manifest structure, count, uniqueness, exact historical evidence names and non-promotion rules. It does not run UI or verify a live external source or independently authenticate historical logs. `scripts/rebuild-acceptance97.py` optionally regenerates the manifest and CSVs from the original manual, QA ZIP and PG log, with Python and pdftotext; no new runtime dependency.
+- CSVs: `SINTA_FEATURE_PARITY_DEV_0.97.csv` retains all original columns; `BACKLOG_DEV_0.97.csv` provides a concise prioritized view; `UAT_MATRIX_DEV_0.97.csv` retains original scenarios and adds supporting references.
+
+## Actual local verification
+296/296 backend/unit tests pass; all 294 old test names retained. Two new tests verify the acceptance trace and reject malformed/misrepresented evidence. Rich synthetic seed: 102 transactions, 44 shifts, 97 ledger entries, debit and credit 462798500, zero imbalance. No source JSX changed from 0.96. See logs. Current Windows full build, browser, full TypeScript, PG migration and rollback tests NOT_RUN. Expected cumulative total 296 + 149 standard browser + 7 rich browser + 41 PG = 493; this is a target, not a result.
+
+## Next
+See `NEXT_GAP_QUEUE_DEV_0.97.md`. Do not label partial workflow as complete. Do not change financial write/canonical database path until 0.96 changes have passed actual PostgreSQL integration. The next functional work can continue in simulation only. Before a release candidate, run cumulative Windows QA (`npm.cmd install`, `npm.cmd pkg get version`, `RUN_PG_ALL_QA.cmd`) in a new folder and then explicitly execute manual UAT, recording per-step evidence and deviations. Production gate locked.

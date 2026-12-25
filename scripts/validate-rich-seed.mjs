@@ -1,0 +1,7 @@
+import {readFileSync} from 'node:fs';import {join} from 'node:path';import assert from 'node:assert/strict';import {validateState} from '../src/backup.mjs';
+import {localPgUrl} from '../src/storage-config.mjs';
+let s;if(process.env.DATABASE_URL){localPgUrl(process.env.DATABASE_URL,'qa');const {PgStore}=await import('../src/pg-store.mjs');const store=new PgStore();try{s=await store.execute(x=>validateState(x))}finally{await store.close()}}else{if(!process.env.VALORA_DATA_DIR)throw Error('Explicit isolated VALORA_DATA_DIR required');s=validateState(JSON.parse(readFileSync(join(process.env.VALORA_DATA_DIR,'demo-state.json'),'utf8')));}
+const ts=s.transactions.filter(t=>t.tenant==='demo'),days=[...new Set(ts.map(t=>t.business_date))].sort(),branches=[...new Set(ts.map(t=>t.branch))].sort();
+assert.equal(ts.length,102);assert.equal(days.length,15);assert.equal(branches.length,3);assert.equal(s.shifts.filter(t=>t.status==='CLOSED').length,42);assert.equal(s.ledger_entries.length,97);
+const ledger=s.ledger_entries.flatMap(x=>x.lines),debit=ledger.reduce((a,x)=>a+BigInt(x.debit),0n),credit=ledger.reduce((a,x)=>a+BigInt(x.credit),0n);assert.equal(debit,credit);
+console.log(JSON.stringify({mode:'SYNTHETIC_ONLY',transactions:ts.length,business_days:days.length,first_date:days[0],last_date:days.at(-1),branches,shifts:s.shifts.length,ledger_entries:s.ledger_entries.length,debit:String(debit),credit:String(credit),invariants:'PASS'},null,2));

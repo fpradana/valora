@@ -1,0 +1,8 @@
+# DEV 0.82 — administrative audit and receiver lifecycle
+Baseline DEV 0.81; last Windows verified baseline DEV 0.50. SIMULATION_ONLY.
+
+- Company profile, legal profile and bank reference audit now records changed field names, not field values. Admin read view exposes latest 50 tenant events, actor, timestamp, version and bank record ID. Old events without change metadata are marked unknown. Unknown legal/bank write fields rejected. Existing shadow verifier with intentionally partial state remains compatible.
+- Receiver registration remains an append-only data-entry suggestion scoped to CIF and teller location. Maker can deactivate/reactivate with reason and both draft and registration version checks. Default search hides inactive; explicit management directory includes them. No effect on existing selected draft, transaction history, review policy or financial state. This is not a global identity master or authority validation.
+- UI exposes administrative history and management status. Syntax checked; actual browser not run. Extended one existing browser test and prepared one additional PostgreSQL test. No claims of passing those tests.
+- 269/269 local Node tests (zero skips); 8/8 JSX syntax; rich seed 102 transactions, 44 shifts, 97 ledger entries, debit=credit=462798500. Five parity/backlog rows annotated; 203 UAT scenarios documented, all NOT_RUN. No formal parity promotions.
+- No schema migration, new dependency, financial policy or production gate changes. PostgreSQL, production build, full TS, browser, HTTP PG benchmark, security audit, full canonical migration and remaining manual/UI verification still open. This is a checkpoint, not a fully verified release.

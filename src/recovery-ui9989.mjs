@@ -1,0 +1,14 @@
+// Browser-safe validation. No storage or logging of credentials or one-time material.
+const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+const hex=/^[a-f0-9]{64}$/;
+export const recoveryBootstrap=path=>path==='auth/mfa/recovery/start'||path==='auth/mfa/recovery/finish';
+export function recoveryRows(data){
+ if(!Array.isArray(data)||data.some(r=>!r||typeof r.account_id!=='string'||typeof r.username!=='string'||!uuid.test(r.request_id)||typeof r.maker!=='string'||typeof r.reason!=='string'||!['PENDING','APPROVED','INVALID_OR_EXPIRED'].includes(r.status)||!Number.isFinite(Date.parse(r.expires_at))||!['Teller','Manager','Compliance'].includes(r.role)||!(r.reviewer===null||typeof r.reviewer==='string')))throw Error('Daftar pemulihan tidak valid. Muat ulang.');
+ if(new Set(data.map(r=>r.request_id)).size!==data.length)throw Error('Referensi pemulihan duplikat. Muat ulang.');
+ return data.map(({account_id,username,role,request_id,maker,reviewer,reason,status,expires_at})=>({account_id,username,role,request_id,maker,reviewer,reason,status,expires_at}));
+}
+export function recoveryActionErrors(action,values){const e={};if(!['request','approve','cancel'].includes(action))throw Error('Tindakan tidak valid.');if(!values.account_id?.trim())e.account_id='Akun sasaran wajib diisi.';if(action==='request'&&(values.reason?.trim().length<10||values.reason?.trim().length>160||!values.reason))e.reason='Alasan pemulihan 10–160 karakter.';if(!values.password)e.password='Kata sandi wajib diisi.';if(!/^\d{6}$/.test(values.code||''))e.code='Masukkan 6 digit kode autentikator.';return e;}
+export function grantResponse(data,expected){if(data?.ok!==true||data.request_id!==expected||!hex.test(data.recovery_grant||'')||data.expires_in!==600)throw Error('Respons grant tidak dapat dipastikan. Jangan ulangi persetujuan. Periksa daftar pemulihan.');return data.recovery_grant;}
+export function recoverySetupResponse(data){if(data?.ok!==true||!(/^[A-Z2-7]{32}$/.test(data.secret_base32||''))||data.algorithm!=='SHA1'||data.digits!==6||data.period!==30||!Number.isInteger(data.expires_in)||data.expires_in<1||data.expires_in>300)throw Error('Respons pendaftaran ulang tidak valid. Jangan ulangi otomatis.');return {secret:data.secret_base32,seconds:data.expires_in};}
+export function targetRecoveryErrors(values,setup){const e={};if(!values.username?.trim())e.username='Username wajib diisi.';if(!values.password)e.password='Kata sandi wajib diisi.';if(!hex.test(values.recovery_grant||''))e.recovery_grant='Masukkan grant 64 karakter heksadesimal.';if(setup&&!/^\d{6}$/.test(values.code||''))e.code='Masukkan 6 digit kode autentikator baru.';return e;}
+export const uncertainRecovery=e=>e?.code==='OPERATION_OUTCOME_UNKNOWN'||e?.status>=500||e?.name==='AbortError'||e?.code==='TAB_DATA_STALE'||!e?.status;
