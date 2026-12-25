@@ -10,3 +10,5 @@ CP89 added synthetic customer registration, independent stock transfer receipt a
 Preserve canonical identity, role ceilings, tenant/branch/location isolation, MFA, revision/snapshot/replay guards, financial atomicity and independent approval. Preserve Classic/Purity/Aura and static demo. Production HOLD; browser/manual/Windows QA deferred.
 
 Read AGENTS.md and task-specific files. Historical evidence in HANDOFF.md and docs/checkpoint-v20-89-evidence/. Do not merge main. Next: CI batch gate and financial contract audit.
+
+CI V2: explicit [batch-gate] commit marker triggers consolidated regression and disposable PostgreSQL matrix. Initial validation requested; results pending. No business logic changed.
