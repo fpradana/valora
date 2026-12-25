@@ -28,6 +28,20 @@ jobs:
       - run: npm ci
       - run: node --test tests/cp82-rbac-boundaries.test.mjs
       - run: npm run build
+      - name: Production HTTP smoke
+        run: |
+          npm run start -- --port 3100 > /tmp/valora-smoke.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error --max-time 5 http://127.0.0.1:3100/ -o /tmp/valora-smoke.html; then
+              test -s /tmp/valora-smoke.html
+              exit 0
+            fi
+            sleep 2
+          done
+          tail -n 30 /tmp/valora-smoke.log
+          exit 1
       - if: ${{ always() }}
         run: npx --no-install tsc --noEmit
   regression:
