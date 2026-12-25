@@ -1,7 +1,7 @@
 name: VALORA baseline
 on:
   push:
-    branches: ['work/cp80-cp84', 'work/cp85-cp89']
+    branches: ['work/cp80-cp84', 'work/cp85-cp89', 'work/cp90-cp94']
   workflow_dispatch:
     inputs:
       full_regression:
@@ -45,7 +45,7 @@ jobs:
       - if: ${{ always() }}
         run: npx --no-install tsc --noEmit
   regression:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.full_regression }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.full_regression) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[batch-gate]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -55,4 +55,15 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm test
+      - name: Consolidated regression
+        run: |
+          set +e
+          node --test --test-reporter=tap --test-concurrency=8 tests/*.test.mjs > /tmp/valora-regression.tap 2>&1
+          status=$?
+          tail -n 15 /tmp/valora-regression.tap
+          exit "$status"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-tap
+          path: /tmp/valora-regression.tap
