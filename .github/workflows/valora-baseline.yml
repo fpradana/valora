@@ -1,7 +1,7 @@
 name: VALORA baseline
 on:
   push:
-    branches: ['work/cp80-cp84']
+    branches: ['work/cp80-cp84', 'work/cp85-cp89']
   workflow_dispatch:
     inputs:
       full_regression:
