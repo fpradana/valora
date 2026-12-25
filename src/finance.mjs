@@ -49,6 +49,19 @@ export function previewCashMovementDecision(s,u,requestId,decision){
  const {c,next}=planCashMovement(s,u,r);
  return {request:structuredClone(r),decision,before_idr:c.amount,after_idr:money(next)};
 }
+// Internal primitive: caller must supply canonical actor and execute in a locked write transaction.
+export function decideCashMovementRequest(s,u,requestId,decision,expectedPreview){
+ const preview=previewCashMovementDecision(s,u,requestId,decision);
+ must(JSON.stringify(preview)===JSON.stringify(expectedPreview),'STALE_VERSION','Preview berubah.');
+ const r=s.cash_movement_requests.find(x=>x.id===requestId);
+ const movement=decision==='APPROVE'?applyCashMovement(s,u,r):null;
+ r.status=decision==='APPROVE'?'APPROVED':'REJECTED';
+ r.checker=u.id;
+ r.decided_at=now();
+ r.movement_id=movement?.id??null;
+ ev(s,r,u,'CASH_MOVEMENT_DECIDED',{request_id:r.id,decision,maker:r.maker,movement_id:r.movement_id});
+ return structuredClone(r);
+}
 function applyCashMovement(s,u,b){const {c,a,kind,reason,evidence,next}=planCashMovement(s,u,b);let x={id:id(),tenant:c.tenant,branch:c.branch,location:c.location,direction:kind,amount_idr:money(a),before_idr:c.amount,after_idr:money(next),reason,evidence,actor:u.id,at:now()};c.amount=x.after_idr;s.cash_movements.push(x);let e=ev(s,x,u,'CASH_'+kind,{movement_id:x.id,cash_balance:{before_idr:x.before_idr,after_idr:x.after_idr}});ledger(s,x,e,kind==='DEPOSIT'?'CASH_PHYSICAL':'INTERNAL_FUNDING_CLEARING',kind==='DEPOSIT'?'INTERNAL_FUNDING_CLEARING':'CASH_PHYSICAL',x.amount_idr);return x}
 export function financeWrite(s,u,path,b){initFinance(s);let [r,key,op]=path.split('/');if(path==='shifts/open'){if(!canManageAdminShift(s,u,path))role(u,['Teller','Manager']);return openScopedShift(s,u,b)}
 if(r==='shifts'&&op==='close'){if(!canManageAdminShift(s,u,path))role(u,['Teller','Manager']);return closeScopedShift(s,u,key,b)}
