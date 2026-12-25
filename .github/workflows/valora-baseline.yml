@@ -26,6 +26,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: node --test tests/cp82-rbac-boundaries.test.mjs
       - run: npm run build
       - if: ${{ always() }}
         run: npx --no-install tsc --noEmit
