@@ -1,3 +1,9 @@
+# CP80–81 — GitHub engineering and runtime gates (IN PROGRESS)
+
+Dedicated branch work/cp80-cp84 from CP79. AGENTS.md now mandates impact-based QA, concise logs and full regression gates. Baseline CI uses Node 22, npm cache, production build and typecheck; optional full regression. PostgreSQL workflow prepares a disposable PostgreSQL 16 service and existing CP74 RBAC runner, with sanitized summary artifact. No application or financial logic changed. CP79 historical results are not fresh CI evidence. Build run 51771064994 triggered; final result not yet recorded. PostgreSQL workflow prepared, NOT RUN; manual dispatch requires workflow availability on default branch or equivalent authorized trigger. CP74 runner is historical scope, not CP79 BANK-specific runtime coverage; case-count contract requires verification. Smoke, browser, Windows and manual QA remain NOT RUN. No production authorization. Next: inspect CI results, fix actual blockers, verify PG runner and add CP79-specific coverage before claiming CP81 completion.
+
+---
+
 # CP79 — Consolidated CP75–79 Super Admin BANK rehearsal, RBAC, and QA (development hold)
 
 Base: CP74(1). CP75 adds own-shift BNS/BNB single-leg synthetic BANK settlement and handover using existing BANK_CLEARING and no cash movement. CP76 preserves Manager-only operational acknowledgment and existing Accounting Viewer/Editor plus advanced approval boundaries. CP77 validates settlement evidence and its exact clearing entry before handover and independent acknowledgment. CP78 adds targeted domain/HTTP and negative coverage. CP79 packages the final full source and evidence.
