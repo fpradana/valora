@@ -1,5 +1,11 @@
 name: VALORA PostgreSQL rehearsal
 on:
+  push:
+    branches: ['work/cp80-cp84']
+    paths:
+      - '.github/workflows/valora-postgres.yml'
+      - 'scripts/qa-pg-rbac74.mjs'
+      - 'scripts/qa-pg-rbac-cases74.mjs'
   workflow_dispatch:
 permissions:
   contents: read
