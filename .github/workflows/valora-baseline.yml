@@ -1,0 +1,43 @@
+name: VALORA baseline
+on:
+  push:
+    branches: ['work/cp80-cp84']
+  workflow_dispatch:
+    inputs:
+      full_regression:
+        description: Run full unit and HTTP regression
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: valora-baseline-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - if: ${{ always() }}
+        run: npx --no-install tsc --noEmit
+  regression:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.full_regression }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
