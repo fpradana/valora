@@ -5,7 +5,7 @@ import {governanceRehearsalEnabled} from './permission-pg-config-v20.mjs';
 import {sessionAccount} from './session-identity-v20.mjs';
 // Isolated JSON or disposable PostgreSQL governance rehearsal. No access to legacy business routes.
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
-import {governanceMakerDirectory,governanceMakerPreview,governanceMakerCommit,DomainError,governanceReviewDirectory,governanceReviewPreview,governanceReviewCommit,governanceRateDirectory,governanceRatePreview,governanceRateCommit,governanceCustomerDirectory,governanceCustomerPreview,governanceCustomerCommit,governanceBalanceDirectory,governanceStockMinimumPreview,governanceStockMinimumCommit} from './domain.mjs';
+import {governanceMakerDirectory,governanceMakerPreview,governanceMakerCommit,DomainError,governanceReviewDirectory,governanceReviewPreview,governanceReviewCommit,governanceReviewRejectPreview,governanceReviewRejectCommit,governanceRateDirectory,governanceRatePreview,governanceRateCommit,governanceCustomerDirectory,governanceCustomerPreview,governanceCustomerCommit,governanceCustomerRegisterDirectory,governanceCustomerRegisterPreview,governanceCustomerRegisterCommit,governanceBalanceDirectory,governanceStockMinimumPreview,governanceStockMinimumCommit,governanceStockTransferDirectory,governanceStockTransferPreview,governanceStockTransferCommit} from './domain.mjs';
 import {checkCredentials,publicUser,revoke} from './auth.mjs';
 import {verifyMfa,mfaStatus} from './mfa9985.mjs';
 import {sessionIsLive,idleFields,idleSessionSeconds} from './idle-session9988.mjs';
@@ -66,6 +66,15 @@ export function governanceCommand(s,token,binding,method,path,body,now=Date.now(
   const checked=checkCredentials(s,a.username,password,now,u=>u.id===a.id?verify(s,u,mfa_code,now):{error:'AUTH_FAILED',status:401,message:'Akun tidak sesuai.'},true);
   if(checked.error)return checked;return governanceCustomerCommit(s,a,request,true);
  }
+ if(method==='GET'&&path==='permissions/admin/customer-register')return governanceCustomerRegisterDirectory(s,a);
+ const customerRegisterFields=['expected_revision','branch','label','type','reason'];
+ if(method==='POST'&&path==='permissions/admin/customer-register-preview'){fields(body,customerRegisterFields);return governanceCustomerRegisterPreview(s,a,body);}
+ if(method==='POST'&&path==='permissions/admin/customer-register'){
+  fields(body,[...customerRegisterFields,'snapshot','password','mfa_code']);const {password,mfa_code,...request}=body;
+  const preview=governanceCustomerRegisterPreview(s,a,request);if(preview.snapshot!==request.snapshot)fail('CUSTOMER_REGISTER_PREVIEW_CONFLICT','Preview berubah. Review kembali.',409);
+  const checked=checkCredentials(s,a.username,password,now,u=>u.id===a.id?verify(s,u,mfa_code,now):{error:'AUTH_FAILED',status:401,message:'Akun tidak sesuai.'},true);
+  if(checked.error)return checked;return governanceCustomerRegisterCommit(s,a,request,true);
+ }
  if(method==='GET'&&path==='permissions/admin/balances')return governanceBalanceDirectory(s,a);
  const stockFields=['expected_revision','stock_id','expected_hash','minimum','reason'];
  if(method==='POST'&&path==='permissions/admin/stock-minimum-preview'){fields(body,stockFields);return governanceStockMinimumPreview(s,a,body);}
@@ -74,6 +83,15 @@ export function governanceCommand(s,token,binding,method,path,body,now=Date.now(
   const preview=governanceStockMinimumPreview(s,a,request);if(preview.snapshot!==request.snapshot)fail('STOCK_PREVIEW_CONFLICT','Preview berubah. Review kembali.',409);
   const checked=checkCredentials(s,a.username,password,now,u=>u.id===a.id?verify(s,u,mfa_code,now):{error:'AUTH_FAILED',status:401,message:'Akun tidak sesuai.'},true);
   if(checked.error)return checked;return governanceStockMinimumCommit(s,a,request,true);
+ }
+ if(method==='GET'&&path==='permissions/admin/stock-transfers')return governanceStockTransferDirectory(s,a);
+ const transferFields=['expected_revision','transfer_id','expected_hash','evidence','reason'];
+ if(method==='POST'&&path==='permissions/admin/stock-transfer-preview'){fields(body,transferFields);return governanceStockTransferPreview(s,a,body);}
+ if(method==='PUT'&&path==='permissions/admin/stock-transfer-receive'){
+  fields(body,[...transferFields,'snapshot','password','mfa_code']);const {password,mfa_code,...request}=body;
+  const preview=governanceStockTransferPreview(s,a,request);if(preview.snapshot!==request.snapshot)fail('STOCK_TRANSFER_PREVIEW_CONFLICT','Preview berubah. Review kembali.',409);
+  const checked=checkCredentials(s,a.username,password,now,u=>u.id===a.id?verify(s,u,mfa_code,now):{error:'AUTH_FAILED',status:401,message:'Akun tidak sesuai.'},true);
+  if(checked.error)return checked;return governanceStockTransferCommit(s,a,request,true);
  }
  if(method==='GET'&&path==='permissions/admin/operator')return operatorDirectory(s,a);
  const operatorFields=['expected_revision','expected_version','action','branch','location','actual_idr','reason'];
@@ -101,6 +119,13 @@ export function governanceCommand(s,token,binding,method,path,body,now=Date.now(
   const preview=governanceReviewPreview(s,a,request);if(preview.snapshot!==request.snapshot)fail('REVIEW_PREVIEW_CONFLICT','Preview berubah. Review kembali.',409);
   const checked=checkCredentials(s,a.username,password,now,u=>u.id===a.id?verify(s,u,mfa_code,now):{error:'AUTH_FAILED',status:401,message:'Akun tidak sesuai.'},true);
   if(checked.error)return checked;return governanceReviewCommit(s,a,request,true);
+ }
+ if(method==='POST'&&path==='permissions/admin/review-reject-preview'){fields(body,reviewFields);return governanceReviewRejectPreview(s,a,body);}
+ if(method==='PUT'&&path==='permissions/admin/review-reject'){
+  fields(body,[...reviewFields,'snapshot','password','mfa_code']);const {password,mfa_code,...request}=body;
+  const preview=governanceReviewRejectPreview(s,a,request);if(preview.snapshot!==request.snapshot)fail('REVIEW_PREVIEW_CONFLICT','Preview berubah. Review kembali.',409);
+  const checked=checkCredentials(s,a.username,password,now,u=>u.id===a.id?verify(s,u,mfa_code,now):{error:'AUTH_FAILED',status:401,message:'Akun tidak sesuai.'},true);
+  if(checked.error)return checked;return governanceReviewRejectCommit(s,a,request,true);
  }
  if(method==='GET'&&path==='permissions/admin/sessions')return sessionDirectory(s,a);
  const revokeFields=['expected_revision','account_id','reason'];

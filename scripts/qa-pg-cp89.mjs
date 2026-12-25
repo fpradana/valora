@@ -1,0 +1,103 @@
+// Runs only against a newly created local database containing synthetic data.
+import pg from 'pg';
+import {randomBytes} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {mkdirSync, writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {localPgUrl} from '../src/storage-config.mjs';
+import {VERSION} from '../src/version.mjs';
+import {candidateFingerprint, assertCandidate} from './candidate-source-v20.mjs';
+
+const id = process.env.VALORA_QA_RUN_ID ?? randomBytes(16).toString('hex');
+if (!/^[a-f0-9]{32}$/.test(id)) throw Error('Invalid QA run ID');
+const db = 'valora_qa' + VERSION.split('.')[1] + '_' + randomBytes(8).toString('hex');
+const out = join('QA_CP89_PG_RESULTS', id);
+mkdirSync('QA_CP89_PG_RESULTS', {recursive: true});
+mkdirSync(out);
+const fingerprint = candidateFingerprint();
+const report = {
+  checkpoint: 89, version: VERSION, run_id: id, source_fingerprint: fingerprint,
+  mode: 'DISPOSABLE_PG_CP89', migration: 'NOT_RUN', cases: [], cleanup: 'NOT_RUN',
+  release_accepted: false,
+};
+let pool;
+let created = false;
+let phase = 'setup';
+try {
+  if (process.env.VALORA_PG_QA_CONFIRM !== 'CREATE_DISPOSABLE_LOCAL_DATABASE') {
+    throw Error('Confirmation required');
+  }
+  const admin = localPgUrl(process.env.VALORA_PG_QA_ADMIN_URL, 'admin');
+  pool = new pg.Pool({connectionString: admin.href, max: 1, connectionTimeoutMillis: 5000});
+  await pool.query('CREATE DATABASE ' + db);
+  created = true;
+  const target = new URL(admin);
+  target.pathname = '/' + db;
+  const env = {
+    ...process.env,
+    DATABASE_URL: target.href,
+    VALORA_STORAGE: 'postgresql',
+    VALORA_MODE: 'simulation',
+    VALORA_SESSION_BINDING_MODE: 'required',
+    VALORA_ALLOW_PERSONA: '0',
+    VALORA_PG_RBAC_REHEARSAL: '0',
+    VALORA_RBAC_REHEARSAL: '0',
+    VALORA_SUPER_ADMIN_REHEARSAL: '0',
+    VALORA_DEMO_PASSWORD: randomBytes(24).toString('hex'),
+    VALORA_MFA_KEY_HEX: randomBytes(32).toString('hex'),
+    VALORA_MFA_LEGACY_KEY_HEX: '',
+    VALORA_MFA_PREVIOUS_KEYS_JSON: '',
+    VALORA_SESSION_TTL_SECONDS: '28800',
+    VALORA_IDLE_SESSION_SECONDS: '0',
+  };
+  delete env.VALORA_PG_QA_ADMIN_URL;
+  delete env.VALORA_TEST_DATABASE_URL;
+  delete env.VALORA_DATA_DIR;
+
+  phase = 'migration';
+  const migration = spawnSync(process.execPath, ['scripts/migrate.mjs'], {env, timeout: 120000});
+  report.migration = migration.status === 0 ? 'PASS' : 'FAIL';
+  if (migration.status !== 0) throw Error('Migration failed');
+
+  phase = 'cases';
+  const result = spawnSync(process.execPath, ['scripts/qa-pg-cases89.mjs'], {
+    encoding: 'utf8', timeout: 240000,
+    env: {
+      ...env, VALORA_CP89_CHILD: 'ISOLATED_DATABASE_ONLY', VALORA_PG_RBAC_REHEARSAL: '1',
+      VALORA_RBAC_REHEARSAL: '1', VALORA_SUPER_ADMIN_REHEARSAL: '1',
+    },
+  });
+  const lines = (result.stdout || '').trim().split(/\r?\n/).filter(Boolean);
+  const summary = JSON.parse(lines.at(-1));
+  report.cases = summary.cases;
+  if (result.status !== 0 || report.cases.length !== 8 || report.cases.some(c => c.status !== 'PASS')) {
+    throw Error('Incomplete runtime cases');
+  }
+} catch (error) {
+  report.failure_phase = phase;
+  report.error_type = error.name;
+  process.exitCode = 1;
+} finally {
+  if (created) {
+    try {
+      await pool.query('DROP DATABASE ' + db);
+      report.cleanup = 'PASS';
+    } catch {
+      report.cleanup = 'FAIL';
+      report.remaining_database = db;
+      process.exitCode = 1;
+    }
+  }
+  if (pool) await pool.end();
+  try {
+    assertCandidate(fingerprint);
+    report.source_integrity = 'PASS';
+  } catch {
+    report.source_integrity = 'FAIL';
+    process.exitCode = 1;
+  }
+  report.exit_code = process.exitCode ?? 0;
+  writeFileSync(join(out, 'SUMMARY.json'), JSON.stringify(report, null, 2) + '\n');
+  const passed = report.cases.filter(c => c.status === 'PASS').length;
+  console.log(`CP89 PG ${passed}/8 PASS, migration ${report.migration}, cleanup ${report.cleanup}. ${out}`);
+}

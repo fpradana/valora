@@ -1,0 +1,50 @@
+{
+  "checkpoint": 89,
+  "version": "0.99.139-ui.22",
+  "run_id": "1784854e960c27220e88ed46e72aec93",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "files": 1013,
+    "digest": "2f520cb95b9345de2d0b1c002ebd6cc493f5aaa8fa80c10e541c6f8d1e81f630"
+  },
+  "mode": "DISPOSABLE_PG_CP89",
+  "migration": "PASS",
+  "cases": [
+    {
+      "name": "fixture-and-governance-login",
+      "status": "PASS"
+    },
+    {
+      "name": "cp86-customer-register-persist",
+      "status": "PASS"
+    },
+    {
+      "name": "cp86-negative-isolation-stale-replay",
+      "status": "PASS"
+    },
+    {
+      "name": "cp87-stock-transfer-receive-persist",
+      "status": "PASS"
+    },
+    {
+      "name": "cp87-negative-self-approval-stale-replay-and-ceilings",
+      "status": "PASS"
+    },
+    {
+      "name": "cp88-bns-review-reject-persist",
+      "status": "PASS"
+    },
+    {
+      "name": "cp88-bnb-review-reject-persist",
+      "status": "PASS"
+    },
+    {
+      "name": "cp88-negative-self-maker-tkm-stale-replay",
+      "status": "PASS"
+    }
+  ],
+  "cleanup": "PASS",
+  "release_accepted": false,
+  "source_integrity": "PASS",
+  "exit_code": 0
+}

@@ -43,6 +43,7 @@
     "qa:pg:rbac60": "node scripts/qa-pg-rbac60.mjs",
     "qa:pg:rbac62": "node scripts/qa-pg-rbac62.mjs",
     "qa:pg:bank84": "node scripts/qa-pg-bank84.mjs",
+    "qa:pg:cp89": "node scripts/qa-pg-cp89.mjs",
     "qa:pg:rbac74": "node scripts/qa-pg-rbac74.mjs",
     "qa:pg:rbac73": "node scripts/qa-pg-rbac73.mjs",
     "qa:pg:rbac72": "node scripts/qa-pg-rbac72.mjs",

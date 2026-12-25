@@ -1,3 +1,34 @@
+## CP86–89 complete — Super Admin scoped master data, stock transfer receipt, review reject, and PostgreSQL QA (development hold)
+
+- Base: `8fe441d` (CP85 inventory) on `work/cp85-cp89`. Preserves CP84 evidence (`docs/checkpoint-v20-84-evidence/`, `scripts/qa-pg-bank84.mjs`), CP74 runners, static demo, Classic/Purity/Aura editions, existing migrations, and production security boundaries.
+- **CP86 (Master data)**: Added scoped synthetic customer registration for Super Admin via `GET permissions/admin/customer-register`, `POST permissions/admin/customer-register-preview`, and `POST permissions/admin/customer-register`. Enforces explicit active tenant-owned branch selection, unique server-generated `CIF-DEMO-*`, nonmutating preview, current policy revision, state-bound snapshot and replay protection, fresh password + unused MFA, and canonical `CUSTOMER_REGISTERED` actor audit. Preserves cash, stock, transactions, and ledger. Integrated into `GovernanceCustomerPanel` across Classic, Purity, and Aura.
+- **CP87 (Cash and inventory)**: Audited cash movement, stock adjustment, and stock transfer contracts in [CP87 audit](docs/checkpoint-v20-87-cash-inventory-audit.md). Cash movement (`POST cash/movements`), stock adjustment (`POST stock/:id/adjust`, `POST stock/adjust/bulk`), and unilateral stock transfer dispatch (`POST stock/transfers`) remain **blocked** for Super Admin because they lack a pre-mutation maker-checker or independent approval gate. Implemented narrowly scoped independent stock transfer receipt (`GET permissions/admin/stock-transfers`, `POST permissions/admin/stock-transfer-preview`, `PUT permissions/admin/stock-transfer-receive`) reusing shared `applyStockTransferReceive` with strict `maker !== receiver` independence, verified dispatch event, active branch/location/rate checks, `inventoryChain` `CHAIN_MATCH`, fresh MFA, and snapshot/replay protection; cash, ledger, transactions, and source stock remain unchanged. Integrated into `GovernanceBalancePanel` across Classic, Purity, and Aura.
+- **CP88 (Transaction workflows)**: Audited remaining Super Admin transaction gaps in [CP88 audit](docs/checkpoint-v20-88-transaction-audit.md). Extended independent transaction review with `REJECT` via `POST permissions/admin/review-reject-preview` and `PUT permissions/admin/review-reject` (keeping CP68 `APPROVE` routes intact), reusing shared `applyReviewDecision` with nonmutating BNS reservation-release preview (`stock_releases`), `inventoryChain` `CHAIN_MATCH`, fresh MFA, and canonical `REVIEW_DECISION` audit. Cash, ledger, and physical stock remain unchanged. Integrated into `GovernanceReviewPanel` across Classic, Purity, and Aura. No new accounting formulas, final posting rules, or real bank integration.
+- **CP89 (Quality gate)**:
+  - Targeted tests: 37/37 PASS (`tests/cp86-governance-customer-register.test.mjs`, `tests/cp87-governance-stock-transfer.test.mjs`, `tests/cp88-governance-review-reject.test.mjs`, plus CP66/67/68 and `theme-isolation.test.mjs`).
+  - PostgreSQL 16 persistence verification (`npm run qa:pg:cp89`, Node v22.23.5): **8/8 PASS** (fresh migration, independent `PgStore` readback, `readback.integrity()` PASS, source integrity PASS, database cleanup PASS). Covers CP86–88 persistence, tenant/branch/location isolation, stale revision/version/hash, snapshot and MFA replay, maker-checker independence, and legacy role ceiling preservation. Evidence: [sanitized CP89 PostgreSQL summary](docs/checkpoint-v20-89-evidence/postgres-cp89-summary.json).
+  - Consolidated full regression: **1,555/1,555 PASS** across 292 test files in one run (0 failed, 0 skipped, 0 cancelled).
+  - Syntax / TypeScript / Production build: `npm run qa:syntax` 840/840 PASS, `npx tsc --noEmit` PASS, `npm run build` (Next.js 16.5.1) PASS (51/51 static pages + dynamic routes).
+- **Remaining gaps & blockers**: Unilateral Super Admin cash movement, stock adjustment, and stock transfer dispatch remain blocked pending dual-control design; multi-line/multi-leg/partial/mixed settlement, TKM/representative/import review, final journal posting (`PENDING_POLICY` / HPP / COA), real bank integration, browser E2E across all three editions, manual QA, and Windows packaging remain deferred.
+
+Reproduce with Node 22.9+ and a disposable local PostgreSQL 16 service:
+
+```sh
+npm ci
+node --test tests/cp86-governance-customer-register.test.mjs \
+  tests/cp87-governance-stock-transfer.test.mjs \
+  tests/cp88-governance-review-reject.test.mjs \
+  tests/v20-governance-customers66.test.mjs \
+  tests/v20-governance-balances67.test.mjs \
+  tests/v20-governance-review68.test.mjs \
+  tests/theme-isolation.test.mjs
+VALORA_PG_QA_CONFIRM=CREATE_DISPOSABLE_LOCAL_DATABASE \
+  VALORA_PG_QA_ADMIN_URL='postgresql://postgres:<local-password>@127.0.0.1:5432/postgres' \
+  npm run qa:pg:cp89
+npm run qa:syntax && npx tsc --noEmit && npm run build
+node --test --test-reporter=tap --test-concurrency=8 tests/*.test.mjs
+```
+
 ## CP82–84 complete — BANK rehearsal and Dynamic RBAC
 
 - Tested source commit `8414bd22cd640225d26faf7734ab1d4ec6fc7f13` on `work/cp80-cp84`, based on `d0032ed5a323784b77f7064d6847cb72e3949d50`. CP74's two runner files match the baseline byte for byte. Its verified 19/19 is historical evidence from CI run 51775025255.
