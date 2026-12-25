@@ -1,0 +1,38 @@
+name: VALORA PostgreSQL rehearsal
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rbac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-disposable-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      VALORA_PG_QA_CONFIRM: CREATE_DISPOSABLE_LOCAL_DATABASE
+      VALORA_PG_QA_ADMIN_URL: postgresql://postgres:ci-disposable-only@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run qa:pg:rbac74
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: postgres-rbac-summary
+          path: QA_CP74_PG_RBAC_RESULTS/**/SUMMARY.json
+          if-no-files-found: warn
