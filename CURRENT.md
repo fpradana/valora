@@ -11,4 +11,6 @@ Preserve canonical identity, role ceilings, tenant/branch/location isolation, MF
 
 Read AGENTS.md and task-specific files. Historical evidence in HANDOFF.md and docs/checkpoint-v20-89-evidence/. Do not merge main. Next: CI batch gate and financial contract audit.
 
-CI V2: explicit [batch-gate] commit marker triggers consolidated regression and disposable PostgreSQL matrix. Initial validation requested; results pending. No business logic changed.
+CI V2: explicit [batch-gate] commit marker triggers consolidated regression and disposable PostgreSQL matrix. Validated on 1ce057aa03c6fdaafa8f05e2a3f85cbd2156e7e4: baseline run 51794611189 and PostgreSQL run 51794611349 SUCCESS. Regression 1555/1555, zero failed/skipped/cancelled; build/typecheck/smoke and all three PostgreSQL runners PASS. No business logic changed.
+
+CP90 financial planning: reuse CP87/88 audit rather than repeating it. Prioritize a staged independent approval contract for cash movement; partial/mixed settlement and final posting remain policy-blocked until approved rules exist. Do not invent accounting policy.
