@@ -11,7 +11,7 @@ const must=(c,code,msg,status=409)=>{if(!c)throw new DomainError(code,msg,status
 const role=(u,roles)=>must(roles.includes(u.role),'SCOPE_DENIED','Aksi tidak tersedia untuk role ini.',403);
 const str=(x)=>{must(typeof x==='string'&&x.trim().length>0&&x.length<=200,'FIELD_REQUIRED','Alasan/bukti sintetis wajib diisi.',422);return x.trim()};
 const amount=x=>{must(typeof x==='string'&&/^[1-9]\d{0,17}$/.test(x),'INVALID_NUMBER','Nominal harus bilangan bulat positif.',422);return BigInt(x)};
-export const financeCollections=['shifts','cash_movements','stock_transfers','ledger_entries','correction_cases'];
+export const financeCollections=['shifts','cash_movements','stock_transfers','ledger_entries','correction_cases','cash_movement_requests'];
 export function initFinance(s){for(const k of financeCollections)s[k]??=[];return s}
 function scoped(s,u,k,key){let r=s[k].find(r=>r.id===key&&inScope(u,r));must(r,'NOT_FOUND','Objek tidak ditemukan.',404);return r}
 function loc(s,u,l,branch){return scopedCashLocation(s,u,l,branch)}
@@ -25,6 +25,18 @@ export function openScopedShift(s,u,b){let c=loc(s,u,b.location,b.branch);must(!
 export function closeScopedShift(s,u,key,b){let sh=scoped(s,u,'shifts',key),c=loc(s,u,sh.location,sh.branch);must(sh.status==='OPEN','SHIFT_CLOSED','Shift sudah ditutup.');must(s.accounts?.[sh.operator]?.role!=='SuperAdmin'||u.id===sh.operator,'SCOPE_DENIED','Shift Super Admin harus ditutup oleh operator sendiri.',403);if(['Admin','SuperAdmin'].includes(u.role))must(!s.transactions.some(t=>sameLoc(t,sh)&&t.shift_id===sh.id&&t.creator===u.id&&t.workflow==='DRAFT'),'SHIFT_DRAFT_PENDING','Arsipkan atau ajukan draft shift ini sebelum menutup shift.');must(u.role==='Manager'||sh.operator===u.id,'SCOPE_DENIED','Bukan operator shift.',403);must(!s.transactions.some(t=>sameLoc(t,sh)&&t.workflow==='SUBMITTED'),'SHIFT_PENDING','Selesaikan transaksi operasional tertunda dahulu.');must(b.actual_idr===c.amount,'SHIFT_VARIANCE','Selisih harus diselesaikan sebelum tutup.');sh.status='CLOSED';sh.closed_at=now();sh.closing_idr=c.amount;ev(s,sh,u,'SHIFT_CLOSED',{shift_id:sh.id,cash_balance:{before_idr:c.amount,after_idr:c.amount}}).at=sh.closed_at;return sh}
 export function applyStockTransferReceive(s,u,x,dst,evidence){must(x.status==='IN_TRANSIT','TRANSFER_CLOSED','Transfer sudah diterima.');must(x.maker!==u.id,'SELF_APPROVAL','Penerima harus berbeda dari pengirim.',403);str(evidence);const before=stockBalance(dst);dst.physical=money(BigInt(dst.physical)+BigInt(x.pieces));x.status='RECEIVED';x.receiver=u.id;x.received_at=now();ev(s,{...x,location:dst.location},u,'STOCK_TRANSFER_RECEIVED',{transfer_id:x.id,pieces:x.pieces,stock_movements:[stockMovement(dst,before)]});return x}
 function planCashMovement(s,u,b){let c=loc(s,u,b.location,b.branch),a=amount(b.amount_idr),kind=b.direction;must(['DEPOSIT','WITHDRAW'].includes(kind),'INVALID_ENUM','Arah kas tidak valid.',422);must(c.amount===b.expected_idr,'STALE_VERSION','Saldo berubah.');let reason=str(b.reason),evidence=str(b.evidence);let next=BigInt(c.amount)+(kind==='DEPOSIT'?a:-a);must(next>=0n,'CASH_SHORT','Kas tidak mencukupi.');return {c,a,kind,reason,evidence,next}}
+// Internal rehearsal request primitive; not exposed through HTTP.
+export function stageCashMovementRequest(s,u,b){
+ role(u,['Manager','Admin']);
+ must(b.synthetic===true,'SYNTHETIC_ONLY','Hanya simulasi.',422);
+ must(typeof b.branch==='string'&&b.branch.trim()&&typeof b.location==='string'&&b.location.trim(),'FIELD_REQUIRED','Cabang dan loket wajib.',422);
+ const {c,a,kind,reason,evidence}=planCashMovement(s,u,b);
+ initFinance(s);
+ const request={id:id(),tenant:c.tenant,branch:c.branch,location:c.location,direction:kind,amount_idr:money(a),expected_idr:c.amount,reason,evidence,synthetic:true,maker:u.id,status:'REQUESTED',created_at:now()};
+ s.cash_movement_requests.push(request);
+ ev(s,request,u,'CASH_MOVEMENT_REQUESTED',{request_id:request.id});
+ return structuredClone(request);
+}
 function applyCashMovement(s,u,b){const {c,a,kind,reason,evidence,next}=planCashMovement(s,u,b);let x={id:id(),tenant:c.tenant,branch:c.branch,location:c.location,direction:kind,amount_idr:money(a),before_idr:c.amount,after_idr:money(next),reason,evidence,actor:u.id,at:now()};c.amount=x.after_idr;s.cash_movements.push(x);let e=ev(s,x,u,'CASH_'+kind,{movement_id:x.id,cash_balance:{before_idr:x.before_idr,after_idr:x.after_idr}});ledger(s,x,e,kind==='DEPOSIT'?'CASH_PHYSICAL':'INTERNAL_FUNDING_CLEARING',kind==='DEPOSIT'?'INTERNAL_FUNDING_CLEARING':'CASH_PHYSICAL',x.amount_idr);return x}
 export function financeWrite(s,u,path,b){initFinance(s);let [r,key,op]=path.split('/');if(path==='shifts/open'){if(!canManageAdminShift(s,u,path))role(u,['Teller','Manager']);return openScopedShift(s,u,b)}
 if(r==='shifts'&&op==='close'){if(!canManageAdminShift(s,u,path))role(u,['Teller','Manager']);return closeScopedShift(s,u,key,b)}
