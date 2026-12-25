@@ -1,3 +1,25 @@
+## CP82–84 complete — BANK rehearsal and Dynamic RBAC
+
+- Tested source commit `8414bd22cd640225d26faf7734ab1d4ec6fc7f13` on `work/cp80-cp84`, based on `d0032ed5a323784b77f7064d6847cb72e3949d50`. CP74's two runner files match the baseline byte for byte. Its verified 19/19 is historical evidence from CI run 51775025255.
+- CP84 BANK runner on PostgreSQL 16 and Node 24.22.3 passed 11/11. Fresh migration, independent readback, source integrity and database cleanup passed. BNS/BNB each verify exact `BANK_CLEARING`, unchanged cash, physical handover, Manager acknowledgment, shift close and release. Negative cases cover invalid settlement and clearing evidence, stale context, MFA and domain replay, unauthorized approval, and tenant/branch/loket isolation. Journal remains `PENDING_POLICY`. See [sanitized PostgreSQL evidence](docs/checkpoint-v20-84-evidence/postgres-bank-summary.json).
+- [RBAC audit](docs/checkpoint-v20-84-rbac-audit.md) aligns the rehearsal client and server with the domain's Manager/Admin ceiling for cash movement and stock adjustment and transfer commands. Classic uses the same Manager-only acknowledgment panel as Purity and Aura.
+- Targeted 46/46 passed. Consolidated regression passed 1,540/1,540 across 289 files in one run, with zero failures, skips or cancellations. The branch baseline workflow handles the post-push build, typecheck and startup smoke.
+- Remaining gaps include indirect endpoint and per-record permission coverage across all roles, remaining legacy Viewer controls, and browser verification of all three editions. Manual QA and Windows packaging are deferred. Production RBAC, final posting and real bank integration remain outside this rehearsal.
+
+Reproduce from the tested commit with Node 22.9+ and a disposable local PostgreSQL 16 service.
+
+```sh
+npm ci
+node --test tests/cp82-rbac-boundaries.test.mjs tests/theme-isolation.test.mjs \
+  tests/v20-bank-rehearsal75.test.mjs tests/v20-permission-coverage74.test.mjs \
+  tests/v20-permission-runtime40.test.mjs tests/v20-governance-settlement71.test.mjs \
+  tests/v20-operational-reconciliation72.test.mjs tests/v20-permission-governance45.test.mjs
+VALORA_PG_QA_CONFIRM=CREATE_DISPOSABLE_LOCAL_DATABASE \
+  VALORA_PG_QA_ADMIN_URL='postgresql://postgres:<local-password>@127.0.0.1:5432/postgres' \
+  npm run qa:pg:bank84
+node --test --test-reporter=tap --test-concurrency=8 tests/*.test.mjs
+```
+
 ## CP80 complete / CP82 targeted QA verified
 
 - Baseline CI #15 (51783033594), commit 3dee011228b8b6196fd32461c49ae709eff3f2dc: dependency install, 3 targeted RBAC tests, production build, root HTTP startup smoke, TypeScript all PASS. Full regression skipped intentionally.

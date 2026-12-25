@@ -1,0 +1,62 @@
+{
+  "checkpoint": 84,
+  "version": "0.99.139-ui.22",
+  "run_id": "4756d106f6227698e61e8aa2663944fe",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "files": 1008,
+    "digest": "599e2c7d62c7438911868336fef6cf927f073ffe582f786cbf75befe243407aa"
+  },
+  "mode": "DISPOSABLE_PG_BANK",
+  "migration": "PASS",
+  "cases": [
+    {
+      "name": "Synthetic policy, scoped identities and MFA provisioning",
+      "status": "PASS"
+    },
+    {
+      "name": "BNS own shift and independent transaction approval",
+      "status": "PASS"
+    },
+    {
+      "name": "BNS exact BANK clearing, stale context and settlement replay",
+      "status": "PASS"
+    },
+    {
+      "name": "BNS physical handover rejects corrupt clearing evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "BNS independent acknowledgment, scope, invalid evidence and replay",
+      "status": "PASS"
+    },
+    {
+      "name": "BNS shift closes and assignment releases with zero cash movement",
+      "status": "PASS"
+    },
+    {
+      "name": "BNB own shift and independent transaction approval",
+      "status": "PASS"
+    },
+    {
+      "name": "BNB exact BANK clearing, stale context and settlement replay",
+      "status": "PASS"
+    },
+    {
+      "name": "BNB physical handover rejects corrupt clearing evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "BNB independent acknowledgment, scope, invalid evidence and replay",
+      "status": "PASS"
+    },
+    {
+      "name": "BNB shift closes and assignment releases with zero cash movement",
+      "status": "PASS"
+    }
+  ],
+  "cleanup": "PASS",
+  "release_accepted": false,
+  "source_integrity": "PASS",
+  "exit_code": 0
+}
