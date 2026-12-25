@@ -26,7 +26,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: node --test tests/cp82-rbac-boundaries.test.mjs
+      - run: node --test tests/cp82-rbac-boundaries.test.mjs tests/cp91-cash-request.test.mjs
       - run: npm run build
       - name: Production HTTP smoke
         run: |
