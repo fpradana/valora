@@ -6,6 +6,10 @@ export function appliedReportParameters(filter){
  if(!filter||typeof filter!=='object'||Array.isArray(filter))return [];
  return Object.entries(filterLabels).filter(([k])=>typeof filter[k]==='string'&&filter[k]!=='').map(([k,label])=>({key:k,label,value:k==='from'||k==='to'?formatWib(filter[k]):Object.hasOwn(values[k]||{},filter[k])?values[k][filter[k]]:filter[k]}));
 }
+// Parameters the PDF and printable HTML headers do not already spell out.
+export function exportExtraParameterText(filter){
+ return appliedReportParameters(filter).filter(p=>['view','layout','usd_equivalent'].includes(p.key)).map(p=>p.label+': '+p.value).join(' | ');
+}
 const metricLabels={transactions:'Transaksi unik',submitted_idr:'Volume diajukan',realized_idr:'Pembayaran aktual',paid:'Lunas',handed_over:'Serah fisik',rows:'Jumlah baris',selected_subtotal_idr:'Subtotal pecahan terpilih',selected_allocated_idr:'Alokasi metode terpilih',selected_realized_idr:'Realisasi metode terpilih'};
 export function reportMetricItems(metrics){
  if(!metrics||typeof metrics!=='object'||Array.isArray(metrics))return [];
