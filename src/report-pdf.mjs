@@ -2,7 +2,7 @@
 import {literal} from './invoice-pdf.mjs';
 import {exportExtraParameterText} from './analytics-polish9978.mjs';
 export function makeReportPdf(x,meta){
- if(!x||!Array.isArray(x.columns)||!x.columns.length||x.columns.length>(meta.code==='ALL'&&x.columns.includes('Nasabah (snapshot)')?19:18)||!Array.isArray(x.rows)||x.rows.length>500||x.rows.some(r=>!Array.isArray(r)||r.length!==x.columns.length))throw Error('PDF internal: maksimal 500 baris dan 18 kolom (19 untuk Semua Transaksi). Persempit filter atau gunakan XLSX/HTML.');
+ if(!x||!Array.isArray(x.columns)||!x.columns.length||x.columns.length>((meta.code==='ALL'||(meta.code==='CONSOLIDATED'&&meta.filter?.layout==='LINES'))&&x.columns.includes('Nasabah (snapshot)')?19:18)||!Array.isArray(x.rows)||x.rows.length>500||x.rows.some(r=>!Array.isArray(r)||r.length!==x.columns.length))throw Error('PDF internal: maksimal 500 baris dan 18 kolom (19 untuk Semua Transaksi atau rincian Konsolidasi). Persempit filter atau gunakan XLSX/HTML.');
  const wide=x.columns.length>15,W=wide?1684:1190,H=wide?1190:842,L=35,R=W-35,fs=9,lh=12;
  const weights=wide?x.columns.map(c=>({'Resi':118,'Tanggal':80,'Cabang':55,'Loket':55,'Jenis':52,'CIF':105,'Valuta':55,'Pecahan':65,'Grade':52,'Lembar':65,'Kurs aktual':78,'Subtotal IDR':100,'Workflow':119,'Pembayaran':82,'Serah fisik':95,'Volume FC':72,'Waktu dibuat WIB':130,'Operator (ID)':110,'Nasabah (snapshot)':145}[c]||90)):x.columns.map(()=>1);
  const weightTotal=weights.reduce((a,b)=>a+b,0),widths=weights.map(w=>(R-L)*w/weightTotal),starts=widths.map((_,i)=>L+widths.slice(0,i).reduce((a,b)=>a+b,0)),chars=widths.map(w=>Math.max(1,Math.floor((w-10)/(fs*.6))));
