@@ -22,3 +22,16 @@ test('CP95A Purity and Aura printable HTML escapes and prints the shared paramet
  const source=readFileSync(new URL('../app/components/operations.jsx',import.meta.url),'utf8');
  assert.ok(source.includes("esc(exportExtraParameterText(preview.filter))"));
 });
+
+test('CP95 PDF extra header wraps within page and reserves table clearance',()=>{
+ const filter={view:'ANALYTIC',layout:'LINES',usd_equivalent:'RECORDED'};
+ const output=pdf(filter);
+ assert.ok(output.includes(exportExtraParameterText(filter)));
+ const longFilter={view:'ANALYTIC',layout:'LINES',usd_equivalent:'X'.repeat(220)};
+ const long=pdf(longFilter);
+ const lines=[...long.matchAll(/BT \/F1 10 Tf 1 0 0 1 35\.00 ([\d.]+) Tm \(([^\n]*)\) Tj ET/g)].filter(m=>m[2].startsWith('Tampilan:')||/^X+$/.test(m[2]));
+ assert.ok(lines.length>=2);
+ for(const line of lines)assert.ok(line[2].length*6<=1120);
+ const table=Number(long.match(/35 ([\d.]+) 1120 [\d.]+ re f/)[1]);
+ assert.ok(table<Number(lines.at(-1)[1])-14);
+});
