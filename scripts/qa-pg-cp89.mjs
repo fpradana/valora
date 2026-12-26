@@ -8,6 +8,8 @@ import {localPgUrl} from '../src/storage-config.mjs';
 import {VERSION} from '../src/version.mjs';
 import {candidateFingerprint, assertCandidate} from './candidate-source-v20.mjs';
 
+const cp91=process.argv.includes('--cp91');
+const expectedCases=cp91?9:8;
 const id = process.env.VALORA_QA_RUN_ID ?? randomBytes(16).toString('hex');
 if (!/^[a-f0-9]{32}$/.test(id)) throw Error('Invalid QA run ID');
 const db = 'valora_qa' + VERSION.split('.')[1] + '_' + randomBytes(8).toString('hex');
@@ -16,7 +18,7 @@ mkdirSync('QA_CP89_PG_RESULTS', {recursive: true});
 mkdirSync(out);
 const fingerprint = candidateFingerprint();
 const report = {
-  checkpoint: 89, version: VERSION, run_id: id, source_fingerprint: fingerprint,
+  checkpoint: cp91?91:89, version: VERSION, run_id: id, source_fingerprint: fingerprint,
   mode: 'DISPOSABLE_PG_CP89', migration: 'NOT_RUN', cases: [], cleanup: 'NOT_RUN',
   release_accepted: false,
 };
@@ -63,14 +65,14 @@ try {
   const result = spawnSync(process.execPath, ['scripts/qa-pg-cases89.mjs'], {
     encoding: 'utf8', timeout: 240000,
     env: {
-      ...env, VALORA_CP89_CHILD: 'ISOLATED_DATABASE_ONLY', VALORA_PG_RBAC_REHEARSAL: '1',
+      ...env, VALORA_CP91_PG:cp91?'1':'0', VALORA_CP89_CHILD: 'ISOLATED_DATABASE_ONLY', VALORA_PG_RBAC_REHEARSAL: '1',
       VALORA_RBAC_REHEARSAL: '1', VALORA_SUPER_ADMIN_REHEARSAL: '1',
     },
   });
   const lines = (result.stdout || '').trim().split(/\r?\n/).filter(Boolean);
   const summary = JSON.parse(lines.at(-1));
   report.cases = summary.cases;
-  if (result.status !== 0 || report.cases.length !== 8 || report.cases.some(c => c.status !== 'PASS')) {
+  if (result.status !== 0 || report.cases.length !== expectedCases || report.cases.some(c => c.status !== 'PASS')) {
     throw Error('Incomplete runtime cases');
   }
 } catch (error) {
@@ -99,5 +101,5 @@ try {
   report.exit_code = process.exitCode ?? 0;
   writeFileSync(join(out, 'SUMMARY.json'), JSON.stringify(report, null, 2) + '\n');
   const passed = report.cases.filter(c => c.status === 'PASS').length;
-  console.log(`CP89 PG ${passed}/8 PASS, migration ${report.migration}, cleanup ${report.cleanup}. ${out}`);
+  console.log(`CP${cp91?91:89} PG ${passed}/${expectedCases} PASS, migration ${report.migration}, cleanup ${report.cleanup}. ${out}`);
 }

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {dispatch} from '../src/api.mjs';
 import {initAuth} from '../src/auth.mjs';
+import {stageCashMovementRequest,previewCashMovementDecision,decideCashMovementRequest} from '../src/finance.mjs';
 import {inventoryChain} from '../src/stock-chain9964.mjs';
 import {totp} from '../src/mfa9985.mjs';
 import {pgPermissionRehearsalEnabled} from '../src/permission-pg-config-v20.mjs';
@@ -283,6 +284,25 @@ try {
     await request('POST', 'permissions/admin/review-reject-preview', root, {...req, expected_revision: 0}, 409, 'PERMISSION_REVISION_CONFLICT');
     await request('POST', 'transactions/' + t.id + '/review', root, {expected_version: t.version, decision: 'REJECT', reason: 'bypass'}, 401);
     assert.equal((await readback.integrity()).status, 'PASS');
+  });
+  if(process.env.VALORA_CP91_PG==='1')await check('cp91-internal-cash-request-persistence-and-replay', async () => {
+    const {maker,checker,before}=await readback.execute(s=>({
+      maker:Object.values(s.accounts).find(a=>a.role==='Manager'&&a.tenant==='demo'&&a.active)?.id,
+      checker:Object.values(s.accounts).find(a=>a.role==='Admin'&&a.tenant==='demo'&&a.active)?.id,
+      before:s.cash.find(x=>x.tenant==='demo'&&x.branch==='JKT'&&x.location==='L01').amount,
+    }));
+    assert(maker&&checker);
+    const r=await fixtures.execute(s=>stageCashMovementRequest(s,s.accounts[maker],{synthetic:true,branch:'JKT',location:'L01',direction:'DEPOSIT',amount_idr:'1000',expected_idr:before,reason:'CP91 PG',evidence:'Synthetic'}),true);
+    const preview=await readback.execute(s=>previewCashMovementDecision(s,s.accounts[checker],r.id,'APPROVE'));
+    await assert.rejects(fixtures.execute(s=>decideCashMovementRequest(s,s.accounts[maker],r.id,'APPROVE',preview),true));
+    const results=await Promise.allSettled([fixtures,readback].map(store=>store.execute(s=>decideCashMovementRequest(s,s.accounts[checker],r.id,'APPROVE',preview),true)));
+    assert.equal(results.filter(x=>x.status==='fulfilled').length,1);
+    const persisted=await readback.execute(s=>({request:s.cash_movement_requests.find(x=>x.id===r.id),cash:s.cash.find(x=>x.tenant==='demo'&&x.branch==='JKT'&&x.location==='L01'),decisions:s.events.filter(e=>e.kind==='CASH_MOVEMENT_DECIDED'&&e.data.request_id===r.id)}));
+    assert.equal(persisted.request.status,'APPROVED');
+    assert.equal(persisted.request.checker,checker);
+    assert.equal(persisted.cash.amount,String(BigInt(before)+1000n));
+    assert.equal(persisted.decisions.length,1);
+    assert.equal((await readback.integrity()).status,'PASS');
   });
 } catch (error) {
   process.exitCode = 1;

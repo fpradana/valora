@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {seed} from '../src/domain.mjs';
 import {stageCashMovementRequest,previewCashMovementDecision,decideCashMovementRequest} from '../src/finance.mjs';
+import {validateState} from '../src/backup.mjs';
 import {encodeState,decodeState} from '../src/state-codec.mjs';
 const actor={id:'manager-test',role:'Manager',tenant:'demo',branch:'JKT',location:'L01'};
 const input={synthetic:true,branch:'JKT',location:'L01',direction:'DEPOSIT',amount_idr:'1000',expected_idr:'85000000',reason:'Synthetic test',evidence:'TEST-CP91'};
@@ -99,4 +100,30 @@ test('CP91 missing identities and ambiguous request IDs fail closed',()=>{
  const invalid=structuredClone(s);
  assert.throws(()=>previewCashMovementDecision(s,checker,r.id,'REJECT'));
  assert.deepEqual(s,invalid);
+});
+
+
+test('CP91 preview belongs to one checker and active scope is required',()=>{
+ const s=seed(),r=stageCashMovementRequest(s,actor,input);
+ const preview=previewCashMovementDecision(s,checker,r.id,'APPROVE');
+ const before=structuredClone(s);
+ assert.throws(()=>decideCashMovementRequest(s,{...checker,id:'other-checker'},r.id,'APPROVE',preview));
+ assert.deepEqual(s,before);
+ s.org_locations.find(x=>x.tenant==='demo'&&x.location==='L01').active=false;
+ const inactive=structuredClone(s);
+ assert.throws(()=>decideCashMovementRequest(s,checker,r.id,'APPROVE',preview));
+ assert.throws(()=>stageCashMovementRequest(s,actor,input));
+ assert.deepEqual(s,inactive);
+});
+
+test('CP91 withdrawal approval and persisted evidence validation',()=>{
+ const s=seed(),r=stageCashMovementRequest(s,actor,{...input,direction:'WITHDRAW'});
+ validateState(s);
+ const preview=previewCashMovementDecision(s,checker,r.id,'APPROVE');
+ assert.equal(preview.after_idr,'84999000');
+ decideCashMovementRequest(s,checker,r.id,'APPROVE',preview);
+ validateState(s);
+ for(const corrupt of [state=>state.cash_movement_requests[0].checker=actor.id,state=>state.cash_movements[0].amount_idr='1',state=>state.ledger_entries[0].lines[0].account='OTHER',state=>state.events.pop()]){
+  const copy=structuredClone(s);corrupt(copy);assert.throws(()=>validateState(copy));
+ }
 });

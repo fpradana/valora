@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: ['qa:pg:rbac74', 'qa:pg:bank84', 'qa:pg:cp89']
+        runner: ['qa:pg:rbac74', 'qa:pg:bank84', 'qa:pg:cp89 -- --cp91']
     services:
       postgres:
         image: postgres:16
@@ -35,7 +35,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm run "${{ matrix.runner }}"
+      - run: npm run ${{ matrix.runner }}
       - name: Sanitized summaries
         if: always()
         run: find . -maxdepth 4 -path './QA_*_PG*/*/SUMMARY.json' -type f -exec cat {} +
