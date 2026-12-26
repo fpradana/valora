@@ -1,12 +1,12 @@
 # VALORA active context
 Branch: work/cp90-cp94
-Verified base: bba28b20c6e6a3fe8290a8a4eaded33601cbe5ca
-Tested SHA: 3e7c54e8bf658d0c13dbb6e5126f469ada7457c3
-Status: CP91 integration candidate; development HOLD.
 
-CP91 staged cash HTTP and shared Classic/Purity/Aura UI implemented for distinct canonical Manager/Admin cash Editors in opt-in policy rehearsal. Active scope, policy revision, session snapshot, fresh password/unused TOTP, immutable request evidence, atomic decision and command recovery enforced. Super Admin ineligible; legacy direct routes preserve ceilings. Static demo unchanged. CP92 staged stock remains blocked; CP93 prior correction safeguards preserved.
+## CP91 migration recovery — automated gate PASS
 
-Targeted 68/68 PASS, no failed/skipped/cancelled. Six changed runtime/PG scripts syntax and diff check PASS. Evidence D:/AI/Sandbox/valora-cp91-final-targeted.tap and latest HANDOFF.md. Combined PG runner expects 10 cases including HTTP lifecycle and concurrency. Full regression, build, typecheck, smoke and PostgreSQL batch CI pending. Browser/manual/Windows QA deferred.
-CI: https://github.com/fpradana/valora/actions/workflows/valora-baseline.yml ; https://github.com/fpradana/valora/actions/workflows/valora-postgres-batch.yml
+- Tested SHA: 21b65e81fbd5df125a130b83dff26789f2256f68. Baseline run 51931521330: regression 1570/1570, targeted 18/18, build/typecheck/HTTP smoke PASS. PostgreSQL run 51931521296: CP74 19/19, BANK84 11/11, CP91 combined 10/10; migration, cleanup and source integrity PASS.
+- Root cause: CP91 canonical collection missing from replay SQL whitelist. scripts/migration-plan9999.mjs upgrades only the exact CP90 whitelist before strict validation; historical SQL unchanged. Regression covers idempotent transformation and tampered/missing/duplicate collections.
+- Remaining: actual SQL migration rerun against populated CP91 database not explicitly verified; browser/manual/Windows QA deferred. CP92 authorization policy blocked; CP93 partial; CP94 acceptance pending. Production HOLD, no main merge. CP95A separate candidate, not merged.
 
-Next: verify batch CI and browser/manual QA before acceptance. Staged mutations require enrolled TOTP, current cash Editor policy and distinct accounts. Production HOLD; no final posting, partial/mixed settlement, CP95 or main merge.
+CP91 staged cash HTTP/UI remains opt-in synthetic rehearsal, distinct canonical Manager/Admin cash Editors, active scope, session/revision-bound snapshot, fresh password and unused TOTP, atomic decision and command recovery. Super Admin ineligible; legacy ceilings and frozen themes unchanged.
+
+Next: populated database migration replay QA, CP93 scope audit, CP94 evidence consolidation. No release or main merge.
