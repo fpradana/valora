@@ -25,3 +25,9 @@ Tested implementation source: `7af53a082445a0569fc253fd8415c3c45832059b` from CP
 - Reviewed 18-140–20-155: ALL search and existing report filters/reset, SUMMARY date/bucket filters and live drilldown, saved exports and PDF parameters are present. Exact SINTA layouts, consolidated LINES customer-name column, regulatory formats, and detailed transaction panel acceptance remain open. No changes to columns, financial calculations, recorded USD reference or formal acceptance.
 
 Fresh local evidence: targeted report/recap/export/theme regression 32/32, syntax 852/852, TypeScript PASS; separate PostgreSQL 19 cluster on loopback, fresh migration and focused CP97D integration 1/1 including SQL projection, drilldown, persistence and integrity PASS. Cluster stopped after testing. CI PostgreSQL 16 gate and full regression/build/smoke pending batch push. Browser/manual acceptance NOT_RUN. Raw logs: `D:/AI/Sandbox/cp97d-targeted.tap`, `cp97d-syntax.log`, `cp97d-tsc.log`, `cp97d-pg.tap`, `cp97d-migrate.log` (same directory). CP92 policy-blocked; Production/Commercial HOLD.
+
+## CP97E — Consolidated analytic LINES historical customer display
+
+The CP97D batch was independently confirmed: baseline GitHub Actions run 51968848320 SUCCESS with 1598/1598 regression and build PASS; PostgreSQL run 51968848324 all 3 jobs SUCCESS. Prior overlay statements marked pending refer to earlier handoff, not final CP97D status.
+
+New bounded delta: CONSOLIDATED analytic `layout=LINES` now appends `Nasabah (snapshot)`, sourced from historical `transaction.customer_label`, to every per-denomination row. Shared ALL report output and CONSOLIDATED aggregate columns are unchanged. Added a focused regression for column/row alignment, historical labels, unchanged aggregate shape, source-change fingerprint, and XLSX literal contents. New CP97E CI is pending. Formal SINTA UAT still `NOT_RUN`; precise full layout/column parity is NOT claimed. Existing frozen Classic component unchanged.
