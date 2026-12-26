@@ -60,6 +60,9 @@ jobs:
           set +e
           node --test --test-reporter=tap --test-concurrency=8 tests/*.test.mjs > /tmp/valora-regression.tap 2>&1
           status=$?
+          if [ "$status" -ne 0 ]; then
+            grep -E '^not ok |^[[:space:]]+(failureType|code|operator|location):' /tmp/valora-regression.tap | head -n 100 || true
+          fi
           tail -n 15 /tmp/valora-regression.tap
           exit "$status"
       - if: always()
