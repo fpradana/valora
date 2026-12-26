@@ -106,3 +106,12 @@ test('CP97E consolidated LINES include historical customer snapshot column witho
  assert.match(zipped,/Nasabah \(snapshot\)/);
  assert.match(zipped,/Straße CP97D/);
 });
+
+test('CP97F searched drilldown validates historical name or receipt and limits projection',()=>{
+ const {s,t}=fixture();const p=read(s,{search:'straße'}),g=p.rows[0][0],d=drill(s,p);
+ assert.equal(d.items[0].customer_label,'Straße CP97D');assert.ok(validGroupDetail(d,p,g));
+ for(const label of ['Unrelated',null,123]){const bad=structuredClone(d);bad.items[0].customer_label=label;assert.equal(validGroupDetail(bad,p,g),false);}
+ const missing=structuredClone(d);delete missing.items[0].customer_label;assert.equal(validGroupDetail(missing,p,g),false);
+ const receipt=read(s,{search:t.invoice_no}),rd=drill(s,receipt);rd.items[0].customer_label=null;assert.ok(validGroupDetail(rd,receipt,receipt.rows[0][0]));
+ const unfiltered=read(s,{});assert.ok(drill(s,unfiltered).items.every(x=>!Object.hasOwn(x,'customer_label')));
+});
