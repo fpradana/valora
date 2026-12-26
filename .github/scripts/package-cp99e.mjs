@@ -27,6 +27,9 @@ const extractedDir=join(out,'extracted');
 
 // 1. Source fingerprint, isolated copy (copyQaCandidate re-fingerprints), equality.
 const sourceFingerprint=candidateFingerprint(source);
+// Bind this checkpoint's inherited CI evidence to the exact verified source bytes.
+const VERIFIED_CP99_DIGEST='8fbd60a43e9d27d89e80fddbb4f0e50c1e6ae67d0e7a740d63daed2a67adc72f';
+if(sourceFingerprint.digest!==VERIFIED_CP99_DIGEST)fail('CP99 verified source fingerprint mismatch; new source requires fresh evidence');
 const candidateFingerprintResult=copyQaCandidate(source,candidateDir);
 if(!sameCandidate(candidateFingerprintResult,sourceFingerprint))fail('Candidate fingerprint differs from source');
 
