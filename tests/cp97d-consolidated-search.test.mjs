@@ -88,3 +88,21 @@ test('CP97D immutable export, fingerprint and applied search',()=>{
   assert.equal(validStoredReport({...snap,filter:{...snap.filter,search:'CHANGED'}}),false);
  }
 });
+
+test('CP97E consolidated LINES include historical customer snapshot column without changing aggregate columns',()=>{
+ const {s,t}=fixture();
+ const detail=read(s,{layout:'LINES',search:'straße'});
+ assert.equal(detail.columns.at(-1),'Nasabah (snapshot)');
+ assert.equal(detail.columns.length,detail.rows[0].length);
+ assert.equal(detail.rows.length,t.lines.length);
+ assert.ok(detail.rows.every(row=>row.at(-1)==='Straße CP97D'));
+ const aggregate=read(s,{search:'straße'});
+ assert.ok(!aggregate.columns.includes('Nasabah (snapshot)'));
+ const original=read(s,{layout:'LINES',search:'straße'});
+ t.customer_label='Modified after preview';
+ assert.notEqual(read(s,{layout:'LINES',search:t.invoice_no}).preview_hash,original.preview_hash);
+ assert.equal(original.rows[0].at(-1),'Straße CP97D');
+ const zipped=new TextDecoder().decode(makeXlsx([detail.columns,...detail.rows],'Transaksi Konsolidasi'));
+ assert.match(zipped,/Nasabah \(snapshot\)/);
+ assert.match(zipped,/Straße CP97D/);
+});
