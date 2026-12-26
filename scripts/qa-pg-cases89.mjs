@@ -1,5 +1,6 @@
 // Exercises the production API dispatcher on PostgreSQL and reads persistence through an independent PgStore.
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {dispatch} from '../src/api.mjs';
 import {initAuth,createSession} from '../src/auth.mjs';
@@ -339,6 +340,16 @@ try {
     await request('POST','cash/requests/decision',checker,commit,409);
     const persisted=await readback.execute(s=>({cash:s.cash.find(x=>x.tenant==='demo'&&x.location==='L01').amount,request:s.cash_movement_requests.find(x=>x.id===r.id)}));
     assert.equal(persisted.cash,String(BigInt(before)-1000n));assert.equal(persisted.request.status,'APPROVED');
+    assert.equal((await readback.integrity()).status,'PASS');
+  });
+  if(process.env.VALORA_CP91_PG==='1')await check('cp91-populated-database-migration-replay',async()=>{
+    const snapshot=store=>store.execute(s=>structuredClone({requests:s.cash_movement_requests,cash:s.cash,movements:s.cash_movements,ledger:s.ledger_entries,events:s.events,stock:s.stock,transactions:s.transactions}));
+    const before=await snapshot(readback);
+    assert(before.requests.length>=2);
+    assert(before.requests.every(r=>r.status==='APPROVED'));
+    const result=spawnSync(process.execPath,['scripts/migrate.mjs'],{env:process.env,timeout:120000});
+    assert.equal(result.status,0,'Populated disposable migration replay failed');
+    assert.deepEqual(await snapshot(readback),before);
     assert.equal((await readback.integrity()).status,'PASS');
   });
 } catch (error) {
