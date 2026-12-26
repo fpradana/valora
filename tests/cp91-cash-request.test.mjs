@@ -81,3 +81,22 @@ test('CP91 decision denies self review, foreign scope, tampered preview and stal
  assert.throws(()=>decideCashMovementRequest(s,checker,r.id,'APPROVE',preview));
  assert.deepEqual(s,stale);
 });
+
+test('CP91 missing identities and ambiguous request IDs fail closed',()=>{
+ const s=seed(),initial=structuredClone(s);
+ assert.throws(()=>stageCashMovementRequest(s,{...actor,id:' '},input));
+ assert.deepEqual(s,initial);
+ const r=stageCashMovementRequest(s,actor,input);
+ const before=structuredClone(s);
+ assert.throws(()=>previewCashMovementDecision(s,{...checker,id:' '},r.id,'APPROVE'));
+ assert.deepEqual(s,before);
+ s.cash_movement_requests.push({...r,tenant:'demo-b'});
+ const ambiguous=structuredClone(s);
+ assert.throws(()=>previewCashMovementDecision(s,checker,r.id,'APPROVE'),e=>e.code==='REQUEST_CONFLICT');
+ assert.deepEqual(s,ambiguous);
+ s.cash_movement_requests.pop();
+ s.cash_movement_requests[0].maker='';
+ const invalid=structuredClone(s);
+ assert.throws(()=>previewCashMovementDecision(s,checker,r.id,'REJECT'));
+ assert.deepEqual(s,invalid);
+});
