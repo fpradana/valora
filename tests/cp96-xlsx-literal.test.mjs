@@ -17,5 +17,5 @@ test('CP96 actual spreadsheet reader round-trip preserves identifiers and financ
  const {default:readXlsxFile}=await import('read-excel-file/node');
  const rows=[['ID','Amount'],['0000123','999999999999999999'],['A&B <C>','=1+1'],['_x0041_','_x005F_']];
  const result=await readXlsxFile(Buffer.from(makeXlsx(rows)));
- assert.deepEqual(result,rows);
+ assert.deepEqual(result,[{sheet:'Internal',data:rows}]);
 });
