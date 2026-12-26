@@ -1,3 +1,14 @@
+## CP96B import/export security & integrity (development hold)
+
+- Branch `work/cp95-cp99`; base `2a1db6a56d41f4295b090415c60f4dcae8b0e173` (CI baseline `51943432819` PASS, PostgreSQL `51943432791` PASS).
+- Defect found & fixed: `src/import-read995.mjs` enforced 1 MB limit on `.xlsx` (via `validateXlsx95`) but not on `.csv` before `arrayBuffer()`/`parseCSV`. Added `MAX_CSV_BYTES` (1 MB) and non-empty check before and after `arrayBuffer()`, preserving existing mocks without `.size`.
+- Added `tests/cp96b-import-security.test.mjs` (7 tests): CSV BOM/CRLF/LF/CR/quotes/Unicode/empty rows/malformed quotes/headers/extra cols/unsafe ints/bad cell types, oversized/empty CSV rejection, `VALORA-Import-Example.xlsx` via `validateXlsx95` + `read-excel-file/node` v9.3.25 `readSheet`, zip bomb/path traversal/duplicate/encrypted ZIP rejection, `guardImportRows95`, RBAC (Teller only), `SYNTHETIC_ONLY`, draft-only commit (cash/stock/invoice counter/ledger unchanged), duplicate `external_code` across previewed batches, retry, stale version, and cross-teller isolation.
+- Browser QA (Playwright Chromium, disposable synthetic JSON sandbox): Classic, Purity, and Aura desktop (`1366x900`) and mobile (`390x844`) all verified template CSV contents (BOM + headers), empty validation, corrupt XLSX rejection, mixed CSV preview/commit, per-group retry, real XLSX upload via `read-excel-file/browser` v9.3.25, duplicate blocking, and `0` horizontal overflow. Confirmed all 6 imported transactions in state are `workflow: DRAFT`, `scenario: REVIEW`, with no `invoice_no`. Verified Manager `SUMMARY` exported CSV and XLSX round-trip match (`2` rows, `10` cols, BOM present).
+- Local checks: targeted 21/21 PASS (`cp96b-import-security`, `cp96-csv-safety`, `cp96-xlsx-literal`, `import-read995`); `npm.cmd run qa:syntax` 850/850 PASS; `npx.cmd tsc --noEmit` PASS. Consolidated regression, build, and disposable PostgreSQL gate run via `[batch-gate]` CI (local PG credentials not configured).
+- Frozen Classic files untouched. CP92 remains policy-blocked. Production/Commercial HOLD; no main merge.
+- Evidence: `C:\Users\fprad\.gemini\antigravity\brain\5eb61c4b-7e38-44fb-9d42-9555cd18e9a2\scratch\cp96b-evidence\`.
+- Next: verify `[batch-gate]` CI runs on `work/cp95-cp99`, then start CP97.
+
 ## CP95B report visual QA & remediation (development hold)
 
 - Branch `work/cp95-cp99`; base `264242febc9f1e2530ab29c5989959ce68c619fe` (CI baseline `51937200019` PASS, PostgreSQL batch gate `51937200038` PASS).

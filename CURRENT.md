@@ -1,18 +1,22 @@
 # VALORA active context
 Branch: work/cp95-cp99
 
-## CP95B report visual QA & remediation — candidate ready for [batch-gate] CI
+## CP96B import/export security & integrity — candidate ready for [batch-gate] CI
 
-Base commit: `264242febc9f1e2530ab29c5989959ce68c619fe` (baseline CI `51937200019` PASS, PostgreSQL batch gate `51937200038` PASS).
-Audited all 14 analytical reports across Classic, Purity, and Aura (42 desktop combinations + mobile `390x844` + 48 exports) on a disposable rich synthetic sandbox (`102` transactions). Rendered actual PDF pages via Chromium `--headless=new` and inspected screenshots, printable HTML, CP95A `usd_equivalent=RECORDED`, long 80-char receipt/search filters, empty reports, wide 18/19-column tables, and pagination.
+Base commit: `2a1db6a56d41f4295b090415c60f4dcae8b0e173` (CI baseline `51943432819` PASS, PostgreSQL `51943432791` PASS).
+Audited CSV/XLSX import reader, normalizer, ZIP security guard, `read-excel-file` v9.3.25 API, server validation, preview/commit/retry/isolation/RBAC, and exported CSV/XLSX contents.
 
-Defects found and fixed:
-- Purity report catalog cards clipped/overflowed `.v20-report-category` (`Detail`, `Agregat`, `Inventaris`, `Review terbatas`) on desktop and mobile because `.pu-report-card19` reserved a fixed `16px` 3rd grid column. Updated `public/valora-edition-purity.css` and `public/valora-bundle-purity.css` to `auto` with right-aligned wrapped category label (`max-width:74px`).
-- Aura report catalog cards crowded/overflowed `.v20-report-category` on mobile (`390px`) because `.au-report-card19` reserved fixed `36px`/`34px` 3rd grid columns. Updated `public/valora-edition-aura.css` and `public/valora-bundle-aura.css` to `auto` with right-aligned wrapped category label (`max-width:80px`).
-- Re-verified live in Chromium: 0 overflows on Purity desktop (Manager 7 cards, Compliance 12 cards), Purity mobile (7 cards, `390/390`), and Aura mobile (7 cards, `390/390`). Added `tests/cp95b-report-card-layout.test.mjs`.
+Changes:
+- `src/import-read995.mjs`: added `MAX_CSV_BYTES` (1 MB) and non-empty check before and after `arrayBuffer()` in `readImportRows` so direct callers cannot exhaust memory/CPU on oversized CSVs. Preserves existing mock-file tests without `.size`.
+- `tests/cp96b-import-security.test.mjs`: added 7 tests covering CSV BOM/CRLF/LF/CR/quoted delimiters/Unicode/empty rows/malformed quotes/headers/extra cols/unsafe ints/bad cell types, oversized/empty CSV rejection, template XLSX `validateXlsx95` + `readSheet`, zip bomb/path traversal/duplicate/encrypted ZIP rejection, `guardImportRows95`, financial integrity (draft-only, unchanged cash/stock/invoice counter/ledger), duplicate external codes across previewed batches, retry, stale version, cross-teller isolation, and RBAC.
 
-Frozen limitations (unchanged): Classic printable HTML (`app/classic/operations.jsx`) remains hash-frozen and omits `Tampilan`, `Rincian konsolidasi`, and `Ekuivalen USD internal` (Classic on-screen panel and PDF include them). Classic snapshot save lacks `reportSaveReceipt`. CP92 remains policy-blocked. Production HOLD; no main merge.
+Browser QA (Playwright Chromium, synthetic sandbox, 3 editions + `390x844` mobile):
+- Classic, Purity, Aura: template CSV (BOM + exact headers), empty validation, corrupt XLSX rejection, CSV mixed preview/commit/PARTIAL, per-group retry (`Ulangi grup ini`), real XLSX upload via `read-excel-file/browser` v9.3.25, duplicate detection, and `0` doc overflow (desktop `1366/1366`, mobile `390/390`).
+- All 6 imported transactions confirmed `workflow: DRAFT`, `scenario: REVIEW`, no `invoice_no`.
+- Exported Manager `SUMMARY` CSV (`csvHasBom: true`, 2 rows, 10 cols) and XLSX (`Internal`, 2 rows, 10 cols) match identically when parsed back.
+- Note: Classic (`app/classic/operations.jsx`) remains frozen; active app mounts shared `app/components/operations.jsx` across all 3 editions.
 
-Local checks: targeted tests 48/49 PASS (only failure: known Windows CRLF hash mismatch on untouched `app/classic/beta-feedback.jsx`; LF verified on Linux CI), `qa:syntax` 847/847 PASS, `tsc --noEmit` PASS.
-Evidence: `C:\Users\fprad\.gemini\antigravity\brain\5eb61c4b-7e38-44fb-9d42-9555cd18e9a2\scratch\cp95b-evidence\`.
-Next: verify pushed `[batch-gate]` CI runs on `work/cp95-cp99`, then continue CP96–99 scope.
+Local checks: targeted import/export tests 21/21 PASS (`cp96b-import-security`, `cp96-csv-safety`, `cp96-xlsx-literal`, `import-read995`), `qa:syntax` 850/850 PASS, `tsc --noEmit` PASS. Local PostgreSQL credentials not configured; disposable PG gate runs in CI `[batch-gate]`.
+CP92 remains policy-blocked. Production/Commercial HOLD; no main merge.
+Evidence: `C:\Users\fprad\.gemini\antigravity\brain\5eb61c4b-7e38-44fb-9d42-9555cd18e9a2\scratch\cp96b-evidence\`.
+Next: verify `[batch-gate]` CI runs on `work/cp95-cp99`, then proceed to CP97.
