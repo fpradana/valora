@@ -1,3 +1,7 @@
+## CP97F — Verified automated gate
+
+CP97F verified source be14b01e0642f4a47ccb7c19830881a48f0d94ba: baseline 51972057638 SUCCESS (1601/1601 regression, build PASS); PostgreSQL 51972057601 SUCCESS. Searched CONSOLIDATED drilldown alone projects historical customer_label; client verifies name/receipt match. Existing SQL/domain equivalence regression passes. No formal UAT, browser QA or full recap parity claim. CP92 blocked; Production/Commercial HOLD.
+
 ## CP97E — Consolidated LINES historical customer snapshot (Instant)
 Base CP97D `2508c43e3c325a2828d132c93e1fd75f06111042`; independently checked CI baseline `51968848320` SUCCESS (1598/1598 regression, build PASS) and PG `51968848324` SUCCESS (3/3 jobs). Source `src/report-detail.mjs`: append `Nasabah (snapshot)` only in analytical CONSOLIDATED LINES (ALL unchanged) using stored `transaction.customer_label`, not mutable customer master. Test `tests/cp97d-consolidated-search.test.mjs` checks row/column alignment, filtered historical display, aggregation unchanged, snapshot hash changes on altered source and safe XLSX literal export. CP97E targeted/local/browser/Windows not run in Instant; [batch-gate] CI requested by final docs commit. Existing snapshot contents remain immutable; historical SINTA acceptance `PARTIAL` and formal UAT `NOT_RUN` unchanged. CP92 policy blocked, no Classic frozen edits, no accounting change or main merge. Production/Commercial HOLD.
 
