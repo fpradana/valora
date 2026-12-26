@@ -1,7 +1,7 @@
 // Small dependency-free OOXML writer for internal tabular exports. All cells are explicit strings:
 // no formulas, hyperlinks, macros, external relationships or loss of 18-digit integer precision.
 const enc=new TextEncoder();
-const xml=v=>String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const xml=v=>String(v??'').replace(/_x[0-9a-fA-F]{4}_/g,m=>'_x005F_'+m.slice(1)).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const crcTable=Uint32Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=(i&1)?(i>>>1)^0xedb88320:i>>>1;return i>>>0});
 function crc(a){let c=0xffffffff;for(const v of a)c=(c>>>8)^crcTable[(c^v)&255];return (c^0xffffffff)>>>0}
 function bytes(n){let a=new Uint8Array(n),v=new DataView(a.buffer);return {a,u16:(o,x)=>v.setUint16(o,x,true),u32:(o,x)=>v.setUint32(o,x,true)}}
