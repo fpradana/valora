@@ -6,7 +6,7 @@ export function reportFilterErrors(code,filter){const analytic=filter.view==='AN
  if((item||['ALL','CONSOLIDATED','SUMMARY'].includes(code))&&filter.currency&&!/^[A-Z]{3}$/.test(filter.currency))errors.currency='Masukkan kode valuta 3 huruf, misalnya USD.';
  if(item&&filter.face&&!/^[1-9]\d{0,8}$/.test(filter.face))errors.face='Masukkan pecahan bilangan bulat positif (maksimal 9 digit).';
  if(item&&filter.grade&&!/^[A-Z0-9]{1,8}$/.test(filter.grade))errors.grade='Gunakan 1–8 huruf kapital atau angka.';
- if(code==='ALL'&&filter.search&&(!filter.search.trim()||filter.search.length>80||filter.search.trim().toUpperCase().length>80||/[\u0000-\u001f\u007f]/.test(filter.search)))errors.search='Gunakan 1–80 karakter tanpa karakter kontrol.';
+ if(['ALL','CONSOLIDATED'].includes(code)&&filter.search&&(!filter.search.trim()||filter.search.length>80||filter.search.trim().toUpperCase().length>80||/[\u0000-\u001f\u007f]/.test(filter.search)))errors.search='Gunakan 1–80 karakter tanpa karakter kontrol.';
  if(tx&&filter.receipt&&!/^[A-Za-z0-9_./-]{1,80}$/.test(filter.receipt.trim()))errors.receipt='Gunakan 1–80 karakter huruf, angka, garis miring, titik, tanda hubung atau garis bawah.';
  return errors;
 }

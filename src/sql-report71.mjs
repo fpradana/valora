@@ -23,7 +23,8 @@ export async function readReport71(client,u,path,q,{aggregate=false}={}){
  const s=blank();s.org_branches=await scopedCollection71(client,u,'org_branches');if(q.location)s.org_locations=await scopedCollection71(client,u,'org_locations',{location:true});
  // Validate all filters before retrieving data, except drilldown group/hash which requires actual results.
  const preview=run(s,u,'GET','reports/preview/'+code,{},q);const f=preview.filter;
- if(aggregate&&path.startsWith('reports/preview/')&&['CONSOLIDATED','SUMMARY'].includes(code)&&f.layout!=='LINES'&&!f.usd_equivalent)return aggregateReport78(client,u,preview);
+ // Name search uses the shared JS matcher, including Unicode case expansion, for previews and drilldowns.
+ if(aggregate&&!f.search&&path.startsWith('reports/preview/')&&['CONSOLIDATED','SUMMARY'].includes(code)&&f.layout!=='LINES'&&!f.usd_equivalent)return aggregateReport78(client,u,preview);
  const opts={branch:f.branch||'',selectedLocation:f.location||''};const itemFilter={currency:f.currency||'',face:f.face||'',grade:f.grade||''};const cases=['THRESHOLD','TKT','TKM','GOAML'].includes(code);
  if(code==='UKA_STOCK')s.stock=await scopedCollection71(client,u,'stock',{...opts,...itemFilter,location:true});
  else if(code==='RATES'){s.rates=await scopedCollection71(client,u,'rates',{...opts,...itemFilter});if(f.view==='ANALYTIC'||f.view==='EXTENDED')s.events=await scopedCollection71(client,u,'events',{...opts,rateEvents:true});}

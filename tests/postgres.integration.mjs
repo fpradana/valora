@@ -230,3 +230,33 @@ test('CP50 PostgreSQL permission tenant and record key constraints reject forged
  await assert.rejects(a.pool.query("UPDATE valora_finance.app_accounts SET role='UNKNOWN' WHERE tenant='demo' AND id=$1",[cp50Actor.id]),e=>e.code==='23514'&&e.constraint==='app_accounts_role_check');
  const {createSession,login}=await import('../src/auth.mjs');await a.execute(s=>{const actor=s.accounts[cp50Actor.id];assert.throws(()=>createSession(s,actor),e=>e.code==='AUTH_FAILED');assert.equal(login(s,actor.username,'not-a-login').error,'AUTH_FAILED')});
  assert.equal((await a.integrity()).status,'PASS');}finally{await a.close()}});
+
+test('CP97D PostgreSQL consolidated search projection, drilldown and immutable snapshot',{skip:!process.env.VALORA_TEST_DATABASE_URL},async()=>{
+ const {PgStore}=await import('../src/pg-store.mjs');
+ const {readReport71}=await import('../src/sql-report71.mjs');
+ const {seedHistory}=await import('../src/rich-seed.mjs');
+ const {validStoredReport}=await import('../src/report-integrity9954.mjs');
+ const M=profiles[2],store=new PgStore(process.env.VALORA_TEST_DATABASE_URL);
+ try{
+  const t=await store.execute(s=>{
+   if(!s.transactions.some(t=>t.tenant===M.tenant&&t.branch===M.branch&&!['DRAFT','ARCHIVED','REJECTED','CANCELLED'].includes(t.workflow)))seedHistory(s);
+   return s.transactions.find(t=>t.tenant===M.tenant&&t.branch===M.branch&&!['DRAFT','ARCHIVED','REJECTED','CANCELLED'].includes(t.workflow)&&t.customer_label&&t.invoice_no);
+  },true);
+  assert.ok(t);
+  const path='reports/preview/CONSOLIDATED';
+  for(const search of [t.customer_label.toLowerCase(),t.invoice_no.toLowerCase(),'CP97D absent'])for(const layout of ['', 'LINES']){
+   const q={view:'ANALYTIC',search,layout};
+   const expected=await store.execute(s=>run(s,M,'GET',path,{},q));
+   const actual=await readReport71(store.pool,M,path,q,{aggregate:true});
+   assert.deepEqual(actual.rows,expected.rows);assert.deepEqual(actual.metrics,expected.metrics);assert.equal(actual.preview_hash,expected.preview_hash);
+   if(!layout&&actual.rows.length){
+    const detail=await readReport71(store.pool,M,'reports/drilldown/CONSOLIDATED',{...actual.filter,preview_hash:actual.preview_hash,group:actual.rows[0][0]},{aggregate:true});
+    assert.equal(detail.summary.submitted_idr,actual.rows[0][4]);assert.equal(detail.total,actual.rows[0][1]);
+   }
+   const snap=await store.execute(s=>run(s,M,'POST','reports/snapshots',{code:actual.code,filter:actual.filter,preview_hash:actual.preview_hash},{},randomUUID()),true);
+   const persisted=await store.execute(s=>s.report_snapshots.find(x=>x.id===snap.id));
+   assert.ok(validStoredReport(persisted));assert.deepEqual(persisted.rows,actual.rows);
+  }
+  assert.equal((await store.integrity()).status,'PASS');
+ }finally{await store.close()}
+});
