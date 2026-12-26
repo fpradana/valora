@@ -1,7 +1,7 @@
 name: VALORA PostgreSQL batch gate
 on:
   push:
-    branches: ['work/cp90-cp94']
+    branches: ['work/cp90-cp94', 'work/cp95-cp99']
 permissions:
   contents: read
 jobs:
