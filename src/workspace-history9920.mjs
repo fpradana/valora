@@ -13,9 +13,9 @@ export function createHistoryQueue({restore,onStart=()=>{},onFinish=()=>{}}){
  return {enqueue,cancel(){pending=null;generation++;},get running(){return running}};
 }
 export const validEntryIndex=n=>Number.isSafeInteger(n)&&n>=0;
-export const historyTarget=(location,state,browserIndex,browserKey)=>({pathname:location.pathname,search:location.search,index:validEntryIndex(state?.valoraIndex)?state.valoraIndex:null,...(validEntryIndex(browserIndex)?{browserIndex}: {}),...(typeof browserKey==='string'&&browserKey?{browserKey}: {})});
+export const historyTarget=(location,state,browserIndex,browserKey)=>({pathname:location.pathname,search:location.search,index:validEntryIndex(state?.valoraIndex)?state.valoraIndex:null,...(validEntryIndex(browserIndex)?{browserIndex}: {}),...(typeof browserKey==='string'&&browserKey?{browserKey}: {}),...(!browserKey&&typeof state?.valoraEntryId==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(state.valoraEntryId)?{entryId:state.valoraEntryId}:{})});
 const hasBrowserPositions=(a,b)=>validEntryIndex(a?.browserIndex)&&validEntryIndex(b?.browserIndex);
-export function sameHistoryEntry(a,b){return !!a&&!!b&&historyUrl(a)===historyUrl(b)&&(a.browserKey&&b.browserKey?a.browserKey===b.browserKey:hasBrowserPositions(a,b)?a.browserIndex===b.browserIndex:a.index===b.index)}
+export function sameHistoryEntry(a,b){return !!a&&!!b&&historyUrl(a)===historyUrl(b)&&(a.browserKey&&b.browserKey?a.browserKey===b.browserKey:a.entryId&&b.entryId?a.entryId===b.entryId:hasBrowserPositions(a,b)?a.browserIndex===b.browserIndex:a.index===b.index)}
 export const historyUrl=t=>t.pathname+t.search;
 export function nextHistoryIndex(index,preserve=false){const base=validEntryIndex(index)?index:0;if(!preserve&&base===Number.MAX_SAFE_INTEGER)throw Error('Indeks riwayat tidak valid. Muat ulang workspace.');return base+(preserve?0:1);}
 export function historyWrite(current,path,replace=false){

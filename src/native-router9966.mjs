@@ -8,10 +8,10 @@ export function isNativeWorkspaceUrl(path){
 }
 
 // Native Next owns URL changes. Only annotate the committed entry, preserving its tree.
-export function annotateHistoryEntry(history,index){
+export function annotateHistoryEntry(history,index,entryId){
  if(!validEntryIndex(index))throw Error('Indeks riwayat tidak valid.');
  const state=history.state||{};
- if(state.valoraIndex!==index)history.replaceState({...state,valoraIndex:index},'');
+ if(state.valoraIndex!==index||(entryId&&state.valoraEntryId!==entryId))history.replaceState({...state,valoraIndex:index,...(entryId?{valoraEntryId:entryId}:{})},'');
 }
 export function matchesRouterLocation(pathname,search,location){
  return pathname===location.pathname&&new URLSearchParams(search).toString()===new URLSearchParams(location.search).toString();
