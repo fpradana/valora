@@ -1,7 +1,7 @@
 name: VALORA baseline
 on:
   push:
-    branches: ['work/cp80-cp84', 'work/cp85-cp89', 'work/cp90-cp94']
+    branches: ['work/cp80-cp84', 'work/cp85-cp89', 'work/cp90-cp94', 'work/cp95-cp99']
   workflow_dispatch:
     inputs:
       full_regression:
@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node --test tests/cp82-rbac-boundaries.test.mjs tests/cp91-cash-request.test.mjs tests/cp91-cash-http.test.mjs
+      - if: ${{ github.ref_name == 'work/cp95-cp99' }}
+        run: node --test tests/cp95a-report-usd-parameter.test.mjs
       - run: npm run build
       - name: Production HTTP smoke
         run: |
