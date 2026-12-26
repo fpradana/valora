@@ -1,3 +1,9 @@
+# CP99F — engineering packaging handoff
+
+Muse packaging source 035b201652a16d1f1367b1cd452da7bf1e5d97ff, run 51986458055 SUCCESS independently checked in CI logs. Artifact 17927530294 (30-day retention). Candidate 1030 files / 8039934 bytes; fingerprint 8fbd60a43e9d27d89e80fddbb4f0e50c1e6ae67d0e7a740d63daed2a67adc72f; ZIP 2386951 bytes SHA256 834938953666d2377065cafd2906fd0d955c43f3bb0d01f4c71491ccb13486df. Independent download/hash NOT_RUN. Instant provenance hardening a932cdd9da659c34b5cd8ee182b26dc16a2f7e3e pins source digest; packaging rerun pending verification. No application source changes. Windows installer and formal UAT NOT_RUN; CP92 policy-blocked; Commercial/Production HOLD.
+
+CP100 next: audit release blockers and existing operator evidence, prioritize verified policy-independent remediation. Do not claim production authorization or invent financial policy.
+
 ## CP99 — verified engineering candidate
 
 Tested source `2e6717c0bbb5eb65353b5596463ffb263f007b82`: baseline 51980131091 SUCCESS (1611/1611 regression, build PASS); PostgreSQL 51980130998 SUCCESS (RBAC74, BANK84, CP89–91). Candidate path hardening and exact unit target 1611 verified. CP98B final gate 1610/1610 at c540986, browser 36/36 reported by Codex. Git tree inventory: 1030 allowlisted blobs, 8039934 bytes; this is not the runtime SHA256 fingerprint. Full release evidence gate, actual candidate copy, Windows installer and formal UAT NOT_RUN. CP92 policy-blocked; Production/Commercial HOLD. Next: isolated candidate copy and packaging evidence, no release approval.
