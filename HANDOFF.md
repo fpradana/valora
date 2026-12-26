@@ -1,3 +1,10 @@
+## CP91-94 partial candidate (development HOLD)
+
+- Base c2fbea43af5a78f1490c8b75576e8ad138500b7e; tested source 43a4b10c90cdafe56511d36f0d5a9113c3a35a61.
+- CP91 internal checker binding, active scope, backup evidence; CP93 existing correction snapshot validation. CP94 combined PG runner adds concurrent approval case, 9 expected. No new HTTP or permissions.
+- Targeted tests cp91-cash-request, archive27, cp82-rbac-boundaries, theme-isolation 21/21 PASS after correcting disposable checkout CRLF. Both PG scripts syntax and diff check PASS. PG, full CI, build, typecheck, smoke not run locally.
+- CP91 HTTP/UI, CP92 and remaining CP93 blocked pending explicit maker/checker and reauthentication authorization contract for staged cash/stock and approved correction boundaries. Production HOLD.
+
 ## CP86–89 complete — Super Admin scoped master data, stock transfer receipt, review reject, and PostgreSQL QA (development hold)
 
 - Base: `8fe441d` (CP85 inventory) on `work/cp85-cp89`. Preserves CP84 evidence (`docs/checkpoint-v20-84-evidence/`, `scripts/qa-pg-bank84.mjs`), CP74 runners, static demo, Classic/Purity/Aura editions, existing migrations, and production security boundaries.
@@ -176,3 +183,4 @@ CP67 -> CP68: shared review decision function; dedicated governance approval-onl
 - Initial HTTP test expected 401 for a revoked session's mutation; actual rehearsal dispatch returns 403 for the mutation. Corrected the assertion and separately verified GET me returns 401 after revocation. Fresh login with Viewer receives 403 on record and 200 on history. Manager independent review succeeds.
 - Validation: 1,528/1,528 unit/HTTP regression across 287 test files and eight completed nonoverlapping shards, zero fail/skip/cancel; 26/26 targeted, five new tests, 831/831 syntax parsing with installed global TypeScript (not build/typecheck). Candidate fingerprint identical. Evidence docs/checkpoint-v20-74-evidence.
 - RUN_CP74_QA.cmd / npm run qa:pg:rbac74 prepares 19 disposable PostgreSQL RBAC cases, including new stock count persistence and independent review. PostgreSQL runtime, production build, browser, Windows and dedicated security runtime NOT RUN. No migration, accounting formula, static demo or visual redesign. Full all-module RBAC, Super Admin operational parity, final accounting policy and formal UAT remain incomplete. Next prioritize remaining operational workflows, then consolidated runtime QA.
+
