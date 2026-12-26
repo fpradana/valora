@@ -86,3 +86,31 @@ Formal UAT remains NOT_RUN for every historical record. Browser QA is supporting
 - Targeted 56/56 PASS via `node --test --test-reporter=tap tests/cp97d-consolidated-search.test.mjs tests/beta-all-report129.test.mjs tests/backlog78.test.mjs tests/report-drilldown53.test.mjs tests/report-gap999.test.mjs tests/cp95a-report-usd-parameter.test.mjs tests/cp95b-report-card-layout.test.mjs tests/cp96-xlsx-literal.test.mjs tests/cp97-parity-overlay.test.mjs tests/theme-isolation.test.mjs tests/theme-consolidation.test.mjs tests/v20-classic-entrypoints.test.mjs`. `npm run qa:syntax` 853/853 PASS (final source); `tsc --noEmit --incremental false` PASS. Updated overlay regression separately 2/2 PASS. Raw logs `D:/AI/Sandbox/cp98-targeted.tap`, `cp98-syntax-final.log`, `cp98-tsc.log`, `cp98-complete.log`, `cp98-extras-final.log`.
 
 CP92 policy-blocked, Production/Commercial HOLD. No main merge or release.
+
+## CP98B — report-origin navigation recovery
+
+Base `2fbd1737a33e6b6095dfd9dd32db164036356935`; tested implementation `fc429d8a64b01bfce1d26bff9cbfddebc4ebdc3e`. CP98 report-origin Back blocker resolved for tested Chromium routes. Historical acceptance remains `PARTIAL` and formal UAT `NOT_RUN` everywhere.
+
+### Root cause and recovery contract
+
+A synchronized baseline probe waited for the committed transaction URL and nonbusy main before Back. It returned to `/workspace/reports/CONSOLIDATED`, but the restored search was empty and no preview or group remained. Prior CP98 locator timeout was synchronization-sensitive; the remount state loss was real. Baseline trace `D:/AI/Sandbox/cp98b-baseline.log`.
+
+- `app/components/operations.jsx` passes the exact validated preview/group context only for live group transaction detail actions. `app/components/valora.jsx` associates this with the source and detail entries in the mounted authenticated controller. `src/report-return-cp98b.mjs` stores scoped effective criteria, code, hash, group, page, limit and selected transaction ID only, capped at 24 source and 24 detail entries. No sensitive criteria in URLs, browser storage or history state; no cached report rows/financial totals in entry memory. Session reset clears the context. Lookup checks tenant, user, role, branch/location, route and unique entry identity.
+- Browser Back/Forward uses existing native history queue and permission guards. `src/workspace-history9920.mjs` and `src/native-router9966.mjs` allow an opaque per-entry ID for browsers without Navigation API keys, preserving existing Next state. Explicit Kembali ke laporan uses an exact same-document source entry through the guarded navigation traversal, with guarded route restoration fallback if unavailable. Existing journal/review return behavior remains. Shared controller focuses and scrolls the report return action into view on transaction detail; frozen Classic files unchanged.
+- Re-entry reloads the report catalog, checks scope/role, fetches a new scoped preview and compares its effective filter and v4 fingerprint, then reads and validates the exact group and page. A changed fingerprint or stale group restores only criteria and a visible warning requiring a new preview; save and group actions remain unavailable. Scope-denied return publishes neither old criteria nor result. Direct transaction URL and document refresh start safely without a remembered origin. LINES has no live group transaction action; aggregate layout is preserved for the applicable path. Existing report/snapshot business logic and other navigation guards are unchanged.
+
+### Browser and regression results
+
+Actual Playwright Chromium on a fresh disposable rich synthetic JSON sandbox, webpack dev on loopback. Final `scripts/qa-cp98b-report-origin.mjs` run:
+
+| Edition | 1366x900 | 390x844 |
+|---|---:|---:|
+| Classic | 6/6 PASS | 6/6 PASS |
+| Purity | 6/6 PASS | 6/6 PASS |
+| Aura | 6/6 PASS | 6/6 PASS |
+
+36/36, zero page errors. Each combination verified case-normalized name/branch and aggregate layout, page-two group/transaction/Back, fresh identical fingerprint and group results, multiple Back/Forward and explicit return, refresh/direct URL with journal-only return, weekly recap/direction context, actual changed historical-label fixture fingerprint (restored synthetic label in `finally`), and denied return via test transport changing the branch query to TGR and the actual server rejecting HTTP 403. Return-action viewport visibility and restored group verified. Initial weekly assertion corrected an ambiguous `Jenis` locator by scoping it to the actual filter fieldset. Intermediate final attempt was interrupted by source HMR during the last Aura case; complete stable rerun passes all six. Legacy opaque-entry fallback verified by unit test; non-Chromium browser execution NOT_RUN.
+
+Targeted 87/87 PASS including 9 CP98B unit tests (all four live report types, criteria and group validation, stale/denied, supersession, entry identity, session scope and reset), native/history/transaction/route/guard and theme regressions. `npm run qa:syntax` 856/856 PASS; `tsc --noEmit --incremental false` PASS; updated overlay 2/2 PASS. Full regression/build/smoke and PostgreSQL batch CI pending. Local PostgreSQL NOT_RUN (no report financial or persistence changes).
+
+Evidence `D:/AI/Sandbox/cp98b-browser-verified/results.json`, `*-restored.png`, `*-detail-return.png`, `*-stale.png`, `*-denied.png`; raw logs `D:/AI/Sandbox/cp98b-browser-verified.log`, `cp98b-baseline.log`, `cp98b-targeted-final.tap`, `cp98b-syntax-final.log`, `cp98b-tsc-final.log`. Runner requires disposable `VALORA_QA_URL`, `VALORA_QA_OUT`, `VALORA_QA_PASSWORD`, `VALORA_QA_DATA_DIR` (isolated cp98b-data fixture); use `scripts/seed-demo.mjs --rich`, Next webpack dev and the synthetic password. Earlier first/intermediate browser logs retained. Machine-readable support added for 19-144, 19-145, 20-148, 20-151, 20-154, 20-155 only; exact SINTA layout/manual acceptance remain open. CP92 policy-blocked; Production/Commercial HOLD, no main merge or release.

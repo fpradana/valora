@@ -69,7 +69,8 @@
       "evidence": [
         "CP95B",
         "CP96B",
-        "CP97G"
+        "CP97G",
+        "CP98B"
       ],
       "assessment": "SUPPORT_ONLY"
     },
@@ -91,7 +92,8 @@
       "formal_uat": "NOT_RUN",
       "evidence": [
         "CP97D",
-        "CP97G"
+        "CP97G",
+        "CP98B"
       ],
       "assessment": "SUPPORT_ONLY"
     },
@@ -118,7 +120,8 @@
       "historical_status": "PARTIAL",
       "formal_uat": "NOT_RUN",
       "evidence": [
-        "CP97G"
+        "CP97G",
+        "CP98B"
       ],
       "assessment": "SUPPORT_ONLY"
     },
@@ -145,7 +148,8 @@
       "historical_status": "PARTIAL",
       "formal_uat": "NOT_RUN",
       "evidence": [
-        "CP97G"
+        "CP97G",
+        "CP98B"
       ],
       "assessment": "SUPPORT_ONLY"
     },
@@ -172,7 +176,8 @@
       "historical_status": "PARTIAL",
       "formal_uat": "NOT_RUN",
       "evidence": [
-        "CP97G"
+        "CP97G",
+        "CP98B"
       ],
       "assessment": "SUPPORT_ONLY"
     },
@@ -181,11 +186,13 @@
       "historical_status": "PARTIAL",
       "formal_uat": "NOT_RUN",
       "evidence": [
-        "CP97G"
+        "CP97G",
+        "CP98B"
       ],
       "assessment": "SUPPORT_ONLY"
     }
   ],
   "cp97d_tested_source": "7af53a082445a0569fc253fd8415c3c45832059b",
-  "cp97g_cp98_tested_source": "869dc5b4aa6a96ace96f045f5be8c0a723249118"
+  "cp97g_cp98_tested_source": "869dc5b4aa6a96ace96f045f5be8c0a723249118",
+  "cp98b_tested_source": "fc429d8a64b01bfce1d26bff9cbfddebc4ebdc3e"
 }
