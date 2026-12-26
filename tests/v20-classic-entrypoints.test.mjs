@@ -35,7 +35,9 @@ test('CP25 versioned Classic overrides resolve local imports and preserve origin
  }
  assert.match(classic,/const \{CustomerDetail\}=ClassicModule1/);
  assert.match(classic,/const \{TransactionInvoice\}=ClassicModule9/);
- assert.match(classic,/const \{ReportWorkspace\}=ClassicModule17/);
+ assert.match(controller,/import \{ImportWorkspace,ReportWorkspace,AdminWorkspace,InheritedIdentifiers\} from '\.\/operations\.jsx'/);
+ assert.match(classic,/<ReportWorkspace guard=/);
+ assert.doesNotMatch(classic,/const \{ReportWorkspace\}=ClassicModule17/);
 });
 test('CP25 settlement preflight rejects mismatched branch and location even in same tenant',()=>{
  assert.ok(settlementAvailable(tx,'leg',T));
