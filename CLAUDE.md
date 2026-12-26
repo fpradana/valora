@@ -1,2 +1,2 @@
-# VALORA project instructions
-Read and follow AGENTS.md, HANDOFF.md, and docs/checkpoint-v20-79-evidence/scope.md before working. Treat the latest Git commit as the canonical source; never treat historical QA evidence as verification of new changes.
+# VALORA agent entry point
+Read AGENTS.md and obey its project-specific safety and verification requirements. Read CURRENT.md and the latest applicable checkpoint in HANDOFF.md. Verify branch and HEAD; historical entries are not current evidence. Read .agents/skills/efficient-engineering/SKILL.md explicitly if skill discovery is unavailable. Follow the handoff protocol in docs/ai/CONTEXT_PROTOCOL.md. Do not infer permission to merge, deploy or change financial policy.
