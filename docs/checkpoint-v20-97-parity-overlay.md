@@ -31,3 +31,7 @@ Fresh local evidence: targeted report/recap/export/theme regression 32/32, synta
 The CP97D batch was independently confirmed: baseline GitHub Actions run 51968848320 SUCCESS with 1598/1598 regression and build PASS; PostgreSQL run 51968848324 all 3 jobs SUCCESS. Prior overlay statements marked pending refer to earlier handoff, not final CP97D status.
 
 New bounded delta: CONSOLIDATED analytic `layout=LINES` now appends `Nasabah (snapshot)`, sourced from historical `transaction.customer_label`, to every per-denomination row. Shared ALL report output and CONSOLIDATED aggregate columns are unchanged. Added a focused regression for column/row alignment, historical labels, unchanged aggregate shape, source-change fingerprint, and XLSX literal contents. New CP97E CI is pending. Formal SINTA UAT still `NOT_RUN`; precise full layout/column parity is NOT claimed. Existing frozen Classic component unchanged.
+
+## CP97F — Search drilldown consistency
+
+CP97F verified source be14b01e0642f4a47ccb7c19830881a48f0d94ba: baseline 51972057638 SUCCESS (1601/1601 regression, build PASS); PostgreSQL 51972057601 SUCCESS. Searched CONSOLIDATED drilldown alone projects historical customer_label; client verifies name/receipt match. Existing SQL/domain equivalence regression passes. No formal UAT, browser QA or full recap parity claim. CP92 blocked; Production/Commercial HOLD.
