@@ -28,6 +28,7 @@ function planCashMovement(s,u,b){let c=loc(s,u,b.location,b.branch),a=amount(b.a
 // Internal rehearsal request primitive; not exposed through HTTP.
 export function stageCashMovementRequest(s,u,b){
  role(u,['Manager','Admin']);
+ must(typeof u.id==='string'&&u.id.trim().length>0,'SCOPE_DENIED','Identitas pengaju wajib.',403);
  must(b.synthetic===true,'SYNTHETIC_ONLY','Hanya simulasi.',422);
  must(typeof b.branch==='string'&&b.branch.trim()&&typeof b.location==='string'&&b.location.trim(),'FIELD_REQUIRED','Cabang dan loket wajib.',422);
  const {c,a,kind,reason,evidence}=planCashMovement(s,u,b);
@@ -41,10 +42,12 @@ export function stageCashMovementRequest(s,u,b){
 export function previewCashMovementDecision(s,u,requestId,decision){
  role(u,['Manager','Admin']);
  must(['APPROVE','REJECT'].includes(decision),'INVALID_ENUM','Keputusan tidak valid.',422);
- const r=(s.cash_movement_requests??[]).find(x=>x.id===requestId&&inScope(u,x));
+ const matches=(s.cash_movement_requests??[]).filter(x=>x.id===requestId);
+ must(matches.length<=1,'REQUEST_CONFLICT','Identitas request ambigu.',409);
+ const r=matches.find(x=>inScope(u,x));
  must(r,'NOT_FOUND','Request tidak ditemukan.',404);
  must(r.synthetic===true&&r.status==='REQUESTED','STALE_VERSION','Request tidak aktif.');
- must(typeof u.id==='string'&&u.id&&u.id!==r.maker,'SCOPE_DENIED','Pemeriksa harus independen.',403);
+ must(typeof u.id==='string'&&u.id.trim().length>0&&typeof r.maker==='string'&&r.maker.trim().length>0&&u.id!==r.maker,'SCOPE_DENIED','Pemeriksa harus independen.',403);
  if(decision==='REJECT')return {request:structuredClone(r),decision};
  const {c,next}=planCashMovement(s,u,r);
  return {request:structuredClone(r),decision,before_idr:c.amount,after_idr:money(next)};
