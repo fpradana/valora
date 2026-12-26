@@ -1,3 +1,7 @@
+## CP99 — verified engineering candidate
+
+Tested source `2e6717c0bbb5eb65353b5596463ffb263f007b82`: baseline 51980131091 SUCCESS (1611/1611 regression, build PASS); PostgreSQL 51980130998 SUCCESS (RBAC74, BANK84, CP89–91). Candidate path hardening and exact unit target 1611 verified. CP98B final gate 1610/1610 at c540986, browser 36/36 reported by Codex. Git tree inventory: 1030 allowlisted blobs, 8039934 bytes; this is not the runtime SHA256 fingerprint. Full release evidence gate, actual candidate copy, Windows installer and formal UAT NOT_RUN. CP92 policy-blocked; Production/Commercial HOLD. Next: isolated candidate copy and packaging evidence, no release approval.
+
 # VALORA active context
 Branch: work/cp95-cp99
 
