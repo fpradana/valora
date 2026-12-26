@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "tested_source": "1349dc0938a590e2be27dfc4abddc39ac8679af1",
+  "records": [
+    {
+      "id": "14-107",
+      "historical_status": "DIFFERENT_CONTROL",
+      "formal_uat": "NOT_RUN",
+      "evidence": [
+        "CP96B"
+      ],
+      "assessment": "SUPPORT_ONLY"
+    },
+    {
+      "id": "14-109",
+      "historical_status": "DIFFERENT_CONTROL",
+      "formal_uat": "NOT_RUN",
+      "evidence": [
+        "CP96B"
+      ],
+      "assessment": "SUPPORT_ONLY"
+    },
+    {
+      "id": "14-110",
+      "historical_status": "DIFFERENT_CONTROL",
+      "formal_uat": "NOT_RUN",
+      "evidence": [
+        "CP96B"
+      ],
+      "assessment": "SUPPORT_ONLY"
+    },
+    {
+      "id": "18-141",
+      "historical_status": "PARTIAL",
+      "formal_uat": "NOT_RUN",
+      "evidence": [
+        "CP95B",
+        "CP96B"
+      ],
+      "assessment": "SUPPORT_ONLY"
+    },
+    {
+      "id": "18-142",
+      "historical_status": "PARTIAL",
+      "formal_uat": "NOT_RUN",
+      "evidence": [
+        "CP95B",
+        "CP96B"
+      ],
+      "assessment": "SUPPORT_ONLY"
+    },
+    {
+      "id": "18-143",
+      "historical_status": "PARTIAL",
+      "formal_uat": "NOT_RUN",
+      "evidence": [
+        "CP95B",
+        "CP96B"
+      ],
+      "assessment": "SUPPORT_ONLY"
+    },
+    {
+      "id": "19-145",
+      "historical_status": "PARTIAL",
+      "formal_uat": "NOT_RUN",
+      "evidence": [
+        "CP95B",
+        "CP96B"
+      ],
+      "assessment": "SUPPORT_ONLY"
+    },
+    {
+      "id": "19-146",
+      "historical_status": "PARTIAL",
+      "formal_uat": "NOT_RUN",
+      "evidence": [
+        "CP95B",
+        "CP96B"
+      ],
+      "assessment": "SUPPORT_ONLY"
+    }
+  ]
+}
