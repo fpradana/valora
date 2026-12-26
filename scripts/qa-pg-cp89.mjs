@@ -59,7 +59,7 @@ try {
   phase = 'migration';
   const migration = spawnSync(process.execPath, ['scripts/migrate.mjs'], {env, timeout: 120000});
   report.migration = migration.status === 0 ? 'PASS' : 'FAIL';
-  if (migration.status !== 0) throw Error('Migration failed');
+  if (migration.status !== 0) { const diagnostic=String(migration.stderr??''); report.migration_diagnostic={exit_status:migration.status,signal:migration.signal??null,error_types:[...new Set(diagnostic.match(/\b(?:TypeError|ReferenceError|SyntaxError|RangeError|AssertionError|Error)\b/g)??[])],source_locations:[...new Set(diagnostic.match(/(?:src|scripts)\/[a-zA-Z0-9_.-]+\.mjs:\d+:\d+/g)??[])].slice(0,8)}; throw Error('Migration failed'); }
 
   phase = 'cases';
   const result = spawnSync(process.execPath, ['scripts/qa-pg-cases89.mjs'], {
