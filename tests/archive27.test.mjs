@@ -14,3 +14,26 @@ test('CP93 correction approval checks recorded snapshot even if version is uncha
  assert.deepEqual(s,before);
  assert.equal(cmd(s,A,'POST','corrections/'+c.id+'/review',{decision:'REJECT',reason:'Ajukan ulang'}).status,'REJECTED');
 });
+
+test('CP93 legacy missing evidence cannot approve but can reject without financial mutation',()=>{
+ for(const field of ['transaction_version','transaction_snapshot']){
+  const s=seed(),t=submitted(s),c=cmd(s,M,'POST','corrections',{transaction_id:t.id,reason:'QA',evidence:'SIM'});
+  delete s.correction_cases.find(x=>x.id===c.id)[field];
+  const before=structuredClone(s);
+  assert.throws(()=>cmd(s,A,'POST','corrections/'+c.id+'/review',{decision:'APPROVE',reason:'QA'}),e=>e.code==='STALE_VERSION');
+  assert.deepEqual(s,before);
+  assert.equal(cmd(s,A,'POST','corrections/'+c.id+'/review',{decision:'REJECT',reason:'Ajukan ulang'}).status,'REJECTED');
+  for(const k of ['cash','stock','ledger_entries','transactions'])assert.deepEqual(s[k],before[k]);
+ }
+});
+test('CP93 independent current correction approval is policy pending and nonfinancial',()=>{
+ const s=seed(),t=submitted(s),c=cmd(s,M,'POST','corrections',{transaction_id:t.id,reason:'QA',evidence:'SIM'});
+ const before=structuredClone(s);
+ assert.throws(()=>cmd(s,M,'POST','corrections/'+c.id+'/review',{decision:'APPROVE',reason:'QA'}),e=>e.code==='SELF_APPROVAL');
+ assert.deepEqual(s,before);
+ assert.equal(cmd(s,A,'POST','corrections/'+c.id+'/review',{decision:'APPROVE',reason:'QA'}).status,'APPROVED_PENDING_POLICY');
+ const approved=structuredClone(s);
+ assert.throws(()=>cmd(s,A,'POST','corrections/'+c.id+'/review',{decision:'APPROVE',reason:'QA'}),e=>e.code==='INVALID_STATE');
+ assert.deepEqual(s,approved);
+ for(const k of ['cash','stock','ledger_entries','transactions'])assert.deepEqual(s[k],before[k]);
+});
