@@ -3,6 +3,7 @@ const stockRoles=['Teller','Manager','Admin'];
 const supervisors=['Manager','Admin'];
 export function roleBoundaryAllows(role,method,path){
  if((method==='GET'&&path==='accounting/operational-reviews')||(method==='POST'&&/^transactions\/[A-Za-z0-9_-]{1,100}\/operational-review$/.test(path)))return role==='Manager';
+ if(/^cash\/requests(?:\/|$)/.test(path))return supervisors.includes(role);
  // Cash movement and stock custody mutations already require a supervisor in the domain.
  if(method==='POST'&&(path==='cash/movements'||path==='stock/transfers'||path==='stock/adjust/bulk'
    ||/^stock\/[A-Za-z0-9_-]{1,100}\/adjust$/.test(path)

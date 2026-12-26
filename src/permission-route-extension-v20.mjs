@@ -3,7 +3,7 @@ const id='[A-Za-z0-9_-]{1,100}';
 const table={
  rates:{GET:['rates/favorites'],POST:['rates/bulk','rates/favorites'],PATCH:[`rates/${id}`]},
  stock:{GET:['stock/transfers','stock/opening/options','stock/count/preview','stock/count/history',`stock/count/history/${id}`,`stock/history/detail/${id}`],POST:['stock/adjust/bulk',`stock/${id}/adjust`,'stock/transfers',`stock-transfers/${id}/receive`,'stock/opening/preview','stock/opening/commit','stock/count/record',`stock/count/history/${id}/review`]},
- cash:{GET:['cash/pending','cash/movements','shifts',`cash/reconciliations/${id}/review`],POST:['cash/movements','cash/reconcile',`cash/reconciliations/${id}/(?:review|recount)`,'shifts/open',`shifts/${id}/close`]},
+ cash:{GET:['cash/requests','cash/pending','cash/movements','shifts',`cash/reconciliations/${id}/review`],POST:['cash/requests/(?:stage|decision)(?:/preview)?','cash/movements','cash/reconcile',`cash/reconciliations/${id}/(?:review|recount)`,'shifts/open',`shifts/${id}/close`]},
  accounting:{GET:['accounting/entries','corrections','accounting/operational-reviews'],POST:['corrections']},
  customers:{PATCH:[`customers/${id}`],GET:[`customers/${id}`,`customers/${id}/(?:history|kyc|kyc-history)`,'customer-imports','kyc/merges/preview'],POST:['customers','kyc/merges','customers/export','customer-imports/preview',`customer-imports/${id}/commit`,`customers/${id}/synthetic-document`,`customers/${id}/(?:kyc|documents)`,`kyc-requests/${id}/withdraw`]},
  imports:{GET:['imports',`imports/${id}`],POST:['imports/preview',`imports/${id}/commit`]},

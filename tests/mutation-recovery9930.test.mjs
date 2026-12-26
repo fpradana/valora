@@ -10,3 +10,21 @@ test('DEV9930 UNKNOWN is inconclusive; later rejection does not release uncertai
 test('DEV9930 malformed command status is not success; session reset invalidates in-flight lookup',async()=>{let finish;let responses=[bad,json(200,{state:'INVALID'}),new Promise(r=>finish=r)];let c=createClient({uuid:()=> 'demo-key-123',fetcher:async()=>await responses.shift()});await assert.rejects(c.request('transactions','POST',{}));let id=c.getPending()[0].id;await assert.rejects(c.checkPending(id),/tidak valid/);assert.equal(c.getPending()[0].status,'UNCHECKED');let check=c.checkPending(id);c.clear();finish(json(200,{state:'SUCCEEDED'}));assert.equal(await check,null);assert.deepEqual(c.getPending(),[]);await assert.rejects(c.checkPending(id),/tidak tersedia/)});
 test('DEV9930 status stays actor and scope bound; lookup never returns stored response body',()=>{let s=seed(),key='demo-key-actor';run(s,profiles[0],'POST','transactions',{direction:'BNB'},{},key);assert.deepEqual(run(s,profiles[1],'GET','commands/'+key),{state:'UNKNOWN'});assert.deepEqual(run(s,{...profiles[0],location:'L02'},'GET','commands/'+key),{state:'UNKNOWN'});const result=run(s,profiles[0],'GET','commands/'+key);assert.equal(result.state,'SUCCEEDED');assert.deepEqual(Object.keys(result).sort(),['resource_id','state']);});
 test('DEV9930 recovery metadata omits input and excludes audited content reads, auth and preview guard',async()=>{let c=createClient({uuid:()=> 'demo-key-123',fetcher:async()=>bad}),events=0;let off=c.subscribe(()=>events++);await assert.rejects(c.request('auth/password','POST',{new_password:'secret'}));await assert.rejects(c.request('transactions/x/underlying-documents/y/preview','POST',{}));await assert.rejects(c.request('kyc-documents/x/download','POST',{}));assert.deepEqual(c.getPending(),[]);await assert.rejects(c.request('transactions','POST',{secret:'private'}));assert.deepEqual(c.getPending(),[{id:'demo-key-123',status:'UNCHECKED',financial:true}]);assert.equal(events,1);off();c.clear();assert.equal(events,1);for(let p of ['stock-transfers/x/receive','corrections/x/review','shifts/open','imports/x/commit'])assert.equal(protectedMutation(p),true);assert.equal(protectedMutation('stock/opening/preview'),false);});
+
+
+test('CP91 uncertain reauthenticated command retains only an opaque recovery key',async()=>{
+ const values=new Map(),storage=()=>({getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)});
+ const calls=[];
+ const client=createClient({storage,uuid:()=> 'cp91-recovery-key',fetcher:async(path,options)=>{calls.push(path);return options.method==='GET'?json(200,{state:'SUCCEEDED',resource_id:'r'}):bad}});
+ client.bindScope(profiles[2]);
+ const body={snapshot:'preview',password:'synthetic-password',mfa_code:'123456'};
+ await assert.rejects(client.request('cash/requests/stage','POST',body),e=>e.code==='OPERATION_OUTCOME_UNKNOWN');
+ assert.deepEqual(client.getPending(),[{id:'cp91-recovery-key',status:'UNCHECKED',financial:true,restored:true}]);
+ assert.equal(JSON.stringify([...values.values()]).includes(body.password),false);
+ assert.equal(JSON.stringify([...values.values()]).includes(body.mfa_code),false);
+ await assert.rejects(client.request('cash/requests/stage','POST',body),e=>e.code==='OPERATION_OUTCOME_UNKNOWN');
+ assert.equal(calls.length,1);
+ assert.equal(await client.checkPending('cp91-recovery-key'),'SUCCEEDED');
+ client.acknowledgeRestored('cp91-recovery-key');
+ assert.deepEqual(client.getPending(),[]);
+});

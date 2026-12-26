@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {dispatch} from '../src/api.mjs';
-import {initAuth} from '../src/auth.mjs';
+import {initAuth,createSession} from '../src/auth.mjs';
 import {stageCashMovementRequest,previewCashMovementDecision,decideCashMovementRequest} from '../src/finance.mjs';
 import {inventoryChain} from '../src/stock-chain9964.mjs';
-import {totp} from '../src/mfa9985.mjs';
+import {totp,startMfa,confirmMfa} from '../src/mfa9985.mjs';
 import {pgPermissionRehearsalEnabled} from '../src/permission-pg-config-v20.mjs';
 import {stagePermissionPolicy} from '../src/permission-storage-v20.mjs';
 import {PgStore} from '../src/pg-store.mjs';
@@ -302,6 +302,43 @@ try {
     assert.equal(persisted.request.checker,checker);
     assert.equal(persisted.cash.amount,String(BigInt(before)+1000n));
     assert.equal(persisted.decisions.length,1);
+    assert.equal((await readback.integrity()).status,'PASS');
+  });
+  if(process.env.VALORA_CP91_PG==='1')await check('cp91-http-mfa-atomic-persistence',async()=>{
+    const credentials=await fixtures.execute(s=>{
+      const enrolled={};
+      for(const id of ['manager-01','admin-01']){
+        const a=s.accounts[id],session=createSession(s,a,now),pending=startMfa(s,a,session.token,now);
+        const secret=decodeBase32(pending.secret_base32);
+        assert(confirmMfa(s,a,session.token,totp(secret,Math.floor(now/30000)),now).ok);
+        enrolled[id]=secret.toString('hex');
+      }
+      return enrolled;
+    },true);
+    const factor=id=>totp(Buffer.from(credentials[id],'hex'),Math.floor(now/30000));
+    now+=30000;
+    const signIn=id=>request('POST','auth/login',null,{username:id,password:process.env.VALORA_DEMO_PASSWORD,mfa_code:factor(id)});
+    const maker=await signIn('manager-01'),checker=await signIn('admin-01');
+    const directory=await request('GET','cash/requests',maker);
+    const before=await readback.execute(s=>s.cash.find(x=>x.tenant==='demo'&&x.branch==='JKT'&&x.location==='L01').amount);
+    const b={expected_revision:directory.revision,branch:'JKT',location:'L01',direction:'WITHDRAW',amount_idr:'1000',expected_idr:before,reason:'CP91 PG HTTP',evidence:'Synthetic',synthetic:true};
+    await request('POST','cash/requests/stage/preview',teller,b,403);
+    await request('POST','cash/requests/stage/preview',root,b,401);
+    const p=await request('POST','cash/requests/stage/preview',maker,b);
+    await request('POST','cash/requests/stage',maker,{...b,snapshot:p.snapshot,password:process.env.VALORA_DEMO_PASSWORD,mfa_code:factor('manager-01')},401);
+    now+=30000;
+    const r=await request('POST','cash/requests/stage',maker,{...b,snapshot:p.snapshot,password:process.env.VALORA_DEMO_PASSWORD,mfa_code:factor('manager-01')});
+    const staged=await readback.execute(s=>({cash:s.cash.find(x=>x.tenant==='demo'&&x.location==='L01').amount,request:s.cash_movement_requests.find(x=>x.id===r.id)}));
+    assert.equal(staged.cash,before);assert.equal(staged.request.maker,'manager-01');
+    const decision={expected_revision:directory.revision,request_id:r.id,decision:'APPROVE'};
+    await request('POST','cash/requests/decision/preview',maker,decision,403);
+    const review=await request('POST','cash/requests/decision/preview',checker,decision);
+    const commit={...decision,snapshot:review.snapshot,password:process.env.VALORA_DEMO_PASSWORD,mfa_code:factor('admin-01')};
+    const saved=await request('POST','cash/requests/decision',checker,commit);
+    assert.equal(saved.checker,'admin-01');
+    await request('POST','cash/requests/decision',checker,commit,409);
+    const persisted=await readback.execute(s=>({cash:s.cash.find(x=>x.tenant==='demo'&&x.location==='L01').amount,request:s.cash_movement_requests.find(x=>x.id===r.id)}));
+    assert.equal(persisted.cash,String(BigInt(before)-1000n));assert.equal(persisted.request.status,'APPROVED');
     assert.equal((await readback.integrity()).status,'PASS');
   });
 } catch (error) {

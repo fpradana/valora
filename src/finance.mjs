@@ -26,11 +26,12 @@ export function openScopedShift(s,u,b){let c=loc(s,u,b.location,b.branch);must(!
 export function closeScopedShift(s,u,key,b){let sh=scoped(s,u,'shifts',key),c=loc(s,u,sh.location,sh.branch);must(sh.status==='OPEN','SHIFT_CLOSED','Shift sudah ditutup.');must(s.accounts?.[sh.operator]?.role!=='SuperAdmin'||u.id===sh.operator,'SCOPE_DENIED','Shift Super Admin harus ditutup oleh operator sendiri.',403);if(['Admin','SuperAdmin'].includes(u.role))must(!s.transactions.some(t=>sameLoc(t,sh)&&t.shift_id===sh.id&&t.creator===u.id&&t.workflow==='DRAFT'),'SHIFT_DRAFT_PENDING','Arsipkan atau ajukan draft shift ini sebelum menutup shift.');must(u.role==='Manager'||sh.operator===u.id,'SCOPE_DENIED','Bukan operator shift.',403);must(!s.transactions.some(t=>sameLoc(t,sh)&&t.workflow==='SUBMITTED'),'SHIFT_PENDING','Selesaikan transaksi operasional tertunda dahulu.');must(b.actual_idr===c.amount,'SHIFT_VARIANCE','Selisih harus diselesaikan sebelum tutup.');sh.status='CLOSED';sh.closed_at=now();sh.closing_idr=c.amount;ev(s,sh,u,'SHIFT_CLOSED',{shift_id:sh.id,cash_balance:{before_idr:c.amount,after_idr:c.amount}}).at=sh.closed_at;return sh}
 export function applyStockTransferReceive(s,u,x,dst,evidence){must(x.status==='IN_TRANSIT','TRANSFER_CLOSED','Transfer sudah diterima.');must(x.maker!==u.id,'SELF_APPROVAL','Penerima harus berbeda dari pengirim.',403);str(evidence);const before=stockBalance(dst);dst.physical=money(BigInt(dst.physical)+BigInt(x.pieces));x.status='RECEIVED';x.receiver=u.id;x.received_at=now();ev(s,{...x,location:dst.location},u,'STOCK_TRANSFER_RECEIVED',{transfer_id:x.id,pieces:x.pieces,stock_movements:[stockMovement(dst,before)]});return x}
 function planCashMovement(s,u,b){let c=loc(s,u,b.location,b.branch),a=amount(b.amount_idr),kind=b.direction;must(['DEPOSIT','WITHDRAW'].includes(kind),'INVALID_ENUM','Arah kas tidak valid.',422);must(c.amount===b.expected_idr,'STALE_VERSION','Saldo berubah.');let reason=str(b.reason),evidence=str(b.evidence);let next=BigInt(c.amount)+(kind==='DEPOSIT'?a:-a);must(next>=0n,'CASH_SHORT','Kas tidak mencukupi.');return {c,a,kind,reason,evidence,next}}
-function requireActiveCashScope(s,r){
+export function activeCashScope(s,r){
  const branches=(s.org_branches??[]).filter(x=>x.tenant===r.tenant&&x.branch===r.branch);
  const locations=(s.org_locations??[]).filter(x=>sameLoc(x,r));
- must(branches.length===1&&branches[0].active===true&&locations.length===1&&locations[0].active===true,'SCOPE_DENIED','Cabang dan loket aktif wajib.',403);
+ return branches.length===1&&branches[0].active===true&&locations.length===1&&locations[0].active===true;
 }
+function requireActiveCashScope(s,r){must(activeCashScope(s,r),'SCOPE_DENIED','Cabang dan loket aktif wajib.',403)}
 // Internal rehearsal request primitive; not exposed through HTTP.
 export function stageCashMovementRequest(s,u,b){
  role(u,['Manager','Admin']);
@@ -84,6 +85,10 @@ export function validateCashMovementRequests(s){
   const requested=related.filter(e=>e.kind==='CASH_MOVEMENT_REQUESTED');
   const decided=related.filter(e=>e.kind==='CASH_MOVEMENT_DECIDED');
   must(requested.length===1&&requested[0].actor===r.maker,'REQUEST_CONFLICT','Bukti pengajuan tidak valid.');
+  if(r.policy_revision!==undefined||requested[0].data.request_snapshot!==undefined){
+   const {checker,decided_at,movement_id,...original}=r;
+   must(Number.isSafeInteger(r.policy_revision)&&r.policy_revision>=1&&isDeepStrictEqual(requested[0].data.request_snapshot,{...original,status:'REQUESTED'}),'REQUEST_CONFLICT','Snapshot pengajuan tidak valid.');
+  }
   if(r.status==='REQUESTED'){
    must(decided.length===0&&r.checker===undefined&&r.movement_id===undefined,'REQUEST_CONFLICT','Request belum boleh memiliki keputusan.');
    continue;

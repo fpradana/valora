@@ -11,7 +11,8 @@ export const EXPIRED_MESSAGE='Sesi telah berakhir. Masuk kembali. Periksa status
 // Financial commands with uncertain outcomes cannot be replaced by edited payloads.
 const ratePriceCommand=path=>/^rates\/(?:bulk|[^/]+)$/.test(path)&&path!=='rates/favorites';
 export function protectedMutation(path){return ratePriceCommand(path)||/^(?:transactions|stock|stock-transfers|cash|accounting|shifts|corrections|imports)(?:\/|$)/.test(path)&&!/(?:\/preview|\/download)$/.test(path);}
-const commandTracked=path=>!/^commands\/[A-Za-z0-9_-]{8,100}\/reconcile$/.test(path)&&!path.startsWith('auth/')&&path!=='demo/login'&&!/^transactions\/[^/]+\/underlying-documents\/[^/]+\/preview$/.test(path)&&!/^kyc-documents\/[^/]+\/download$/.test(path);
+const cashRequestCommit=path=>/^cash\/requests\/(?:stage|decision)$/.test(path);
+const commandTracked=path=>!/^cash\/requests\/(?:stage|decision)\/preview$/.test(path)&&!/^commands\/[A-Za-z0-9_-]{8,100}\/reconcile$/.test(path)&&!path.startsWith('auth/')&&path!=='demo/login'&&!/^transactions\/[^/]+\/underlying-documents\/[^/]+\/preview$/.test(path)&&!/^kyc-documents\/[^/]+\/download$/.test(path);
 export function createClient({fetcher=(...args)=>globalThis.fetch(...args),uuid=()=>globalThis.crypto.randomUUID(),onExpired=()=>{},storage=null,coordination=null,requireBinding=false}={}){
  const pending=new Map(),listeners=new Set();let snapshot=[],journal=null,scope=null,storageError=null,epoch=0,binding=null;
  const publish=()=>{snapshot=Array.from(pending.values()).filter(x=>x.uncertain).map(x=>({id:x.key,status:x.status,financial:x.financial??protectedMutation(x.path),...(x.restored?{restored:true}:{})}));for(const listener of listeners)listener();};
@@ -22,19 +23,21 @@ export function createClient({fetcher=(...args)=>globalThis.fetch(...args),uuid=
  const complete=record=>{try{journal?.remove(record.key);pending.delete(record.fingerprint);}catch{record.uncertain=true;record.restored=true;record.financial=protectedMutation(record.path);record.status='UNCHECKED';}publish();};
  const subscribe=fn=>{listeners.add(fn);return()=>listeners.delete(fn);};
  const getPending=()=>snapshot;
- const unknown=(record,message)=>{if(record&&pending.get(record.fingerprint)===record){record.uncertain=true;record.status='UNCHECKED';publish();}const error=new Error(message);error.code='OPERATION_OUTCOME_UNKNOWN';return error;};
+ const unknown=(record,message)=>{if(record&&pending.get(record.fingerprint)===record){record.uncertain=true;if(cashRequestCommit(record.path))record.restored=true;record.status='UNCHECKED';publish();}const error=new Error(message);error.code='OPERATION_OUTCOME_UNKNOWN';return error;};
  async function request(path,method='GET',body,operationKey,options={}){const queuedEpoch=epoch;const execute=()=>{if(queuedEpoch!==epoch)throw new DOMException('Session changed','AbortError');return requestInternal(path,method,body,operationKey,options)};return coordination?coordination.run(execute,{write:method!=='GET'}):execute()}
  async function requestInternal(path,method='GET',body,operationKey,options={}){
   const initial=path==='me'||path==='auth/login'||path==='demo/login';if(requireBinding&&!initial&&!recoveryBootstrap(path)&&!binding)throw Object.assign(new Error('Sesi workspace belum terikat. Muat ulang.'),{code:'SESSION_BINDING_REQUIRED'});const requestEpoch=epoch;const current=()=>{if(requestEpoch!==epoch)throw new DOMException('Session changed','AbortError');};
   const signal=options.signal;if(signal&&method!=='GET')throw new TypeError('Cancellation is supported for GET only.');signal?.throwIfAborted();
-  const write=method!=='GET',track=write&&commandTracked(path),payload=JSON.stringify(body??{}),fingerprint=method+'|'+path+'|'+canonicalJson(JSON.parse(payload));
+  const write=method!=='GET',track=write&&commandTracked(path),payload=JSON.stringify(body??{}),businessBody=JSON.parse(payload);
+  if(cashRequestCommit(path)){delete businessBody.password;delete businessBody.mfa_code;}
+  const fingerprint=method+'|'+path+'|'+canonicalJson(businessBody);
   if(track&&storage){if(storageError)throw storageError;if(!journal)throw new Error('Scope pemulihan belum siap. Masuk kembali.');if(Array.from(pending.values()).some(x=>x.restored))throw Object.assign(new Error('Ada operasi dari sesi sebelumnya. Periksa status dan jurnal sebelum membuat operasi baru.'),{code:'OPERATION_OUTCOME_UNKNOWN'});}
   const previous=track?pending.get(fingerprint):null;
   if(track&&(protectedMutation(path)||path==='customers'||path==='kyc/merges'||path==='reports/snapshots'||path==='admin/rates'||/^admin\/rates\/[^/]+\/status$/.test(path))&&Array.from(pending.values()).some(x=>((x.path===path&&x.method===method)||(ratePriceCommand(path)&&ratePriceCommand(x.path)))&&x.fingerprint!==fingerprint&&x.uncertain))throw Object.assign(new Error('Status operasi sebelumnya belum diketahui. Periksa status operasi; jangan ubah payload atau buat operasi pengganti.'),{code:'OPERATION_OUTCOME_UNKNOWN'});
   if(previous&&operationKey&&operationKey!==previous.key)throw Object.assign(new Error('Kunci operasi sebelumnya harus dipertahankan. Periksa status operasi.'),{code:'OPERATION_OUTCOME_UNKNOWN'});
   if(previous?.inFlight||previous?.recoveryInFlight)throw new Error('Operasi yang sama masih diproses atau diperiksa.');
   if(previous?.status==='SEALED')throw Object.assign(new Error('Kunci operasi telah ditutup. Periksa jurnal sebelum menutup pemulihan.'),{code:'COMMAND_KEY_SEALED'});
-  const key=previous?.key||operationKey||uuid();const record=track?(previous||{key,path,method,fingerprint,payload,uncertain:false,status:'UNCHECKED'}):null;
+  const key=previous?.key||operationKey||uuid();const record=track?(previous||{key,path,method,fingerprint,payload:cashRequestCommit(path)?undefined:payload,uncertain:false,status:'UNCHECKED'}):null;
   if(record){if(journal){journal.add(key,protectedMutation(path));}record.inFlight=true;pending.set(fingerprint,record);}
   try{
    let response;try{response=await fetcher('/api/v1/'+path,{method,cache:'no-store',headers:{...(write?{'Content-Type':'application/json','Idempotency-Key':key}:{}),...(binding&&path!=='auth/login'&&path!=='demo/login'&&!recoveryBootstrap(path)?{'X-Valora-Session-Binding':binding}:{})},body:write?(record?.payload??payload):undefined,...(signal?{signal}:{})});signal?.throwIfAborted();current();}catch{current();signal?.throwIfAborted();throw write?unknown(record,'Status operasi belum diketahui. Periksa jurnal; ulangi payload yang sama bila perlu.'):new Error('Koneksi gagal. Coba muat ulang.');}

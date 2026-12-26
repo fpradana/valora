@@ -1,3 +1,4 @@
+import {cashRequestRoute,cashRequestCommand} from './cash-request-v20.mjs';
 import {governanceEnabled,governanceLogin,governanceCommand} from './permission-governance-v20.mjs';
 import {permissionRehearsalEnabled,validRehearsalConfiguration,rehearsalDecision,rehearsalCapabilities,ownPermissionSnapshot} from './permission-runtime-v20.mjs';
 import {recordAuthEvent} from './auth-audit9989.mjs';
@@ -70,6 +71,12 @@ if(path==='permissions/me'&&m==='GET'){
  if(!permissionRehearsalEnabled())throw new DomainError('NOT_FOUND','Endpoint tidak tersedia.',404);
  if(!binding)throw new DomainError('SESSION_BINDING_REQUIRED','Binding sesi wajib.',428);
  return json(await store.execute(s=>{const u=authenticate(s,token);if(!u)throw new DomainError('SESSION_EXPIRED','Masuk kembali.',401);requireSessionBinding(binding,token,u);const result=ownPermissionSnapshot(s,u,capabilities[u.role]);if(!result)throw new DomainError('RBAC_REHEARSAL_DENIED','Kebijakan tidak tersedia.',403);return result;}));
+}
+if(cashRequestRoute(m,path)){
+ if(!binding)throw new DomainError('SESSION_BINDING_REQUIRED','Binding sesi wajib.',428);
+ if(url.search)throw new DomainError('INVALID_QUERY','Parameter tidak diizinkan.',400);
+ const r=await store.execute(s=>{const u=authenticate(s,token);if(!u)throw new DomainError('SESSION_EXPIRED','Masuk kembali.',401);requireSessionBinding(binding,token,u);return cashRequestCommand(s,u,m,path,body,token,req.headers.get('idempotency-key')??'');},write&&!path.endsWith('/preview'));
+ return r.error?json({code:r.error,message:r.message,correlation_id:corr},r.status):json(r);
 }
 if(!write&&store.readNative&&!permissionRehearsalEnabled()){const native=await store.readNative(token,path,Object.fromEntries(url.searchParams),binding);if(native!==undefined)return json(native)}
 const result=await store.execute(s=>{const now=Date.now(),u=authenticate(s,token,now);requireSessionBinding(binding,token,u);if(permissionRehearsalEnabled()&&!(m==='GET'&&path==='me')){const decision=rehearsalDecision(s,u,m,path);if(!decision.allowed)throw new DomainError('RBAC_REHEARSAL_DENIED','Akses ditolak oleh kebijakan uji.',403);}const result=run(s,u,m,path,body,Object.fromEntries(url.searchParams),req.headers.get('idempotency-key')||'');return path==='me'&&m==='GET'?{...result,...(permissionRehearsalEnabled()?{capabilities:rehearsalCapabilities(s,u,result.capabilities),permission_mode:"REHEARSAL",permission:ownPermissionSnapshot(s,u,result.capabilities)}:{}),session_binding:sessionBinding(token,u),...(idleStatus(s,token,now).enabled?{idle_session:idleStatus(s,token,now)}:{})}:result},write);return json(result)
