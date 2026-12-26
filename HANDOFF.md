@@ -1,3 +1,6 @@
+## CP97E — Consolidated LINES historical customer snapshot (Instant)
+Base CP97D `2508c43e3c325a2828d132c93e1fd75f06111042`; independently checked CI baseline `51968848320` SUCCESS (1598/1598 regression, build PASS) and PG `51968848324` SUCCESS (3/3 jobs). Source `src/report-detail.mjs`: append `Nasabah (snapshot)` only in analytical CONSOLIDATED LINES (ALL unchanged) using stored `transaction.customer_label`, not mutable customer master. Test `tests/cp97d-consolidated-search.test.mjs` checks row/column alignment, filtered historical display, aggregation unchanged, snapshot hash changes on altered source and safe XLSX literal export. CP97E targeted/local/browser/Windows not run in Instant; [batch-gate] CI requested by final docs commit. Existing snapshot contents remain immutable; historical SINTA acceptance `PARTIAL` and formal UAT `NOT_RUN` unchanged. CP92 policy blocked, no Classic frozen edits, no accounting change or main merge. Production/Commercial HOLD.
+
 ## CP97D consolidated report search parity (development HOLD)
 
 - Base `7b67949ad597550181ac43269fd421dff8b550a7`; tested implementation `7af53a082445a0569fc253fd8415c3c45832059b` on disposable checkout of `work/cp95-cp99`.
