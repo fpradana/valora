@@ -1,10 +1,18 @@
 # VALORA active context
-Branch: work/cp90-cp94
+Branch: work/cp95-cp99
 
-## CP93–94 automated gate — PASS
+## CP95B report visual QA & remediation — candidate ready for [batch-gate] CI
 
-Tested source a59dfb9b622bbf23e1ac420275fa67e1839e1b93. Baseline run 51933491403: 1572/1572 regression, 18/18 targeted, build job PASS. PostgreSQL run 51933491428: RBAC74 job PASS, BANK84 11/11, CP91 combined 11/11 including populated migration replay; migration and cleanup PASS. CP93 rejects missing version/snapshot, stale state, self approval and repeated approval; independent current approval remains APPROVED_PENDING_POLICY, with no financial mutation. Legacy incomplete requests may be rejected. Historical SQL remains unchanged; exact legacy whitelist normalization is validated during replay.
+Base commit: `264242febc9f1e2530ab29c5989959ce68c619fe` (baseline CI `51937200019` PASS, PostgreSQL batch gate `51937200038` PASS).
+Audited all 14 analytical reports across Classic, Purity, and Aura (42 desktop combinations + mobile `390x844` + 48 exports) on a disposable rich synthetic sandbox (`102` transactions). Rendered actual PDF pages via Chromium `--headless=new` and inspected screenshots, printable HTML, CP95A `usd_equivalent=RECORDED`, long 80-char receipt/search filters, empty reports, wide 18/19-column tables, and pagination.
 
-CP92 remains policy-blocked; no stock maker/checker expansion or correction execution. Browser/manual/Windows QA deferred; production HOLD. CP94 automated gate complete for implemented scope, not commercial acceptance. CP95A remains separate; integration requires explicit branch reconciliation and regression gate. No main merge.
+Defects found and fixed:
+- Purity report catalog cards clipped/overflowed `.v20-report-category` (`Detail`, `Agregat`, `Inventaris`, `Review terbatas`) on desktop and mobile because `.pu-report-card19` reserved a fixed `16px` 3rd grid column. Updated `public/valora-edition-purity.css` and `public/valora-bundle-purity.css` to `auto` with right-aligned wrapped category label (`max-width:74px`).
+- Aura report catalog cards crowded/overflowed `.v20-report-category` on mobile (`390px`) because `.au-report-card19` reserved fixed `36px`/`34px` 3rd grid columns. Updated `public/valora-edition-aura.css` and `public/valora-bundle-aura.css` to `auto` with right-aligned wrapped category label (`max-width:80px`).
+- Re-verified live in Chromium: 0 overflows on Purity desktop (Manager 7 cards, Compliance 12 cards), Purity mobile (7 cards, `390/390`), and Aura mobile (7 cards, `390/390`). Added `tests/cp95b-report-card-layout.test.mjs`.
 
-Next: reconcile CP95A candidate without changing frozen Classic baseline; preserve policy blockers and run integration gate before CP95–99 development.
+Frozen limitations (unchanged): Classic printable HTML (`app/classic/operations.jsx`) remains hash-frozen and omits `Tampilan`, `Rincian konsolidasi`, and `Ekuivalen USD internal` (Classic on-screen panel and PDF include them). Classic snapshot save lacks `reportSaveReceipt`. CP92 remains policy-blocked. Production HOLD; no main merge.
+
+Local checks: targeted tests 48/49 PASS (only failure: known Windows CRLF hash mismatch on untouched `app/classic/beta-feedback.jsx`; LF verified on Linux CI), `qa:syntax` 847/847 PASS, `tsc --noEmit` PASS.
+Evidence: `C:\Users\fprad\.gemini\antigravity\brain\5eb61c4b-7e38-44fb-9d42-9555cd18e9a2\scratch\cp95b-evidence\`.
+Next: verify pushed `[batch-gate]` CI runs on `work/cp95-cp99`, then continue CP96–99 scope.
