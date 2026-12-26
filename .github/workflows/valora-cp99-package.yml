@@ -1,0 +1,57 @@
+name: VALORA CP99E engineering candidate
+# Packaging only. No regression rerun, no release approval:
+# Windows installer / formal UAT NOT_RUN, CP92 policy-blocked,
+# Production and Commercial HOLD.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/cp95-cp99']
+    paths:
+      - '.github/workflows/valora-cp99-package.yml'
+      - '.github/scripts/package-cp99e.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: valora-cp99e-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Stdlib only: no npm ci, no dependency or network install surface.
+      - name: Build and verify engineering candidate
+        env:
+          CP99_EXPECTED_FILES: '1030'
+          CP99_EXPECTED_BYTES: '8039934'
+          CP99_EXPECTED_BASE_SHA: '79e738d0b5b93c25859bbf050dd890afd6cb8859'
+        run: node .github/scripts/package-cp99e.mjs --source . --out "$RUNNER_TEMP/valora-cp99e"
+      - id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: VALORA_V20_CP99_ENGINEERING_CANDIDATE
+          path: |
+            ${{ runner.temp }}/valora-cp99e/VALORA_V20_CP99_ENGINEERING_CANDIDATE.zip
+            ${{ runner.temp }}/valora-cp99e/VALORA_V20_CP99_ENGINEERING_CANDIDATE.manifest.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish sanitized manifest
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          {
+            echo '## VALORA CP99E engineering candidate'
+            echo
+            echo "Artifact: $ARTIFACT_URL"
+            echo
+            echo '```json'
+            cat "$RUNNER_TEMP/valora-cp99e/VALORA_V20_CP99_ENGINEERING_CANDIDATE.manifest.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/valora-cp99e/VALORA_V20_CP99_ENGINEERING_CANDIDATE.manifest.json"
