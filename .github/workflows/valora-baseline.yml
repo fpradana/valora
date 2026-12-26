@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - run: node --test tests/cp82-rbac-boundaries.test.mjs tests/cp91-cash-request.test.mjs tests/cp91-cash-http.test.mjs
       - if: ${{ github.ref_name == 'work/cp95-cp99' }}
-        run: node --test tests/cp95a-report-usd-parameter.test.mjs
+        run: node --test tests/cp95a-report-usd-parameter.test.mjs tests/cp96-xlsx-literal.test.mjs
       - run: npm run build
       - name: Production HTTP smoke
         run: |
