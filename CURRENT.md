@@ -1,22 +1,13 @@
 # VALORA active context
 Branch: work/cp95-cp99
 
-## CP96B import/export security & integrity — candidate ready for [batch-gate] CI
+## CP97D consolidated search — candidate ready for batch gate
 
-Base commit: `2a1db6a56d41f4295b090415c60f4dcae8b0e173` (CI baseline `51943432819` PASS, PostgreSQL `51943432791` PASS).
-Audited CSV/XLSX import reader, normalizer, ZIP security guard, `read-excel-file` v9.3.25 API, server validation, preview/commit/retry/isolation/RBAC, and exported CSV/XLSX contents.
+Base `7b67949ad597550181ac43269fd421dff8b550a7` (CP97 baseline CI 51963434503 SUCCESS, PG 51963434480 SUCCESS as supplied). Tested implementation `7af53a082445a0569fc253fd8415c3c45832059b`.
 
-Changes:
-- `src/import-read995.mjs`: added `MAX_CSV_BYTES` (1 MB) and non-empty check before and after `arrayBuffer()` in `readImportRows` so direct callers cannot exhaust memory/CPU on oversized CSVs. Preserves existing mock-file tests without `.size`.
-- `tests/cp96b-import-security.test.mjs`: added 7 tests covering CSV BOM/CRLF/LF/CR/quoted delimiters/Unicode/empty rows/malformed quotes/headers/extra cols/unsafe ints/bad cell types, oversized/empty CSV rejection, template XLSX `validateXlsx95` + `readSheet`, zip bomb/path traversal/duplicate/encrypted ZIP rejection, `guardImportRows95`, financial integrity (draft-only, unchanged cash/stock/invoice counter/ledger), duplicate external codes across previewed batches, retry, stale version, cross-teller isolation, and RBAC.
+- `src/report15.mjs`, `src/report-preflight997.mjs`, `app/components/operations.jsx`: analytic CONSOLIDATED search via existing receipt/historical name matcher, unchanged validation and scope. `src/sql-report71.mjs`: searched native previews use scoped projection, preserving Unicode and snapshot/drilldown hashes. `src/xlsx-export.mjs` and shared UI: consolidated snapshot sheet `Transaksi Konsolidasi`.
+- `tests/cp97d-consolidated-search.test.mjs` and `tests/postgres.integration.mjs`: focused regression and actual disposable PostgreSQL coverage. Targeted report/export/theme 32/32 PASS, syntax 852/852 PASS, TypeScript PASS. PostgreSQL 19 fresh migration, CP97D 1/1, integrity PASS; separate local cluster stopped. Full regression, build, smoke and PG16 batch gate pending CI. Browser/manual UAT NOT_RUN.
+- CP97 overlay supports IDs 19-144 and 19-146, preserving historical statuses and formal UAT. Bounded audit 18-140–20-155: exact SINTA layout/columns, consolidated LINES name column and detail panel acceptance remain open. Frozen Classic source retains ALL-only search and generic XLSX name; active editions mount shared UI.
+- Evidence `D:/AI/Sandbox/cp97d-targeted.tap`, `cp97d-pg.tap`, `cp97d-syntax.log`, `cp97d-tsc.log`, `cp97d-migrate.log` (same directory). See `docs/checkpoint-v20-97-parity-overlay.md`.
 
-Browser QA (Playwright Chromium, synthetic sandbox, 3 editions + `390x844` mobile):
-- Classic, Purity, Aura: template CSV (BOM + exact headers), empty validation, corrupt XLSX rejection, CSV mixed preview/commit/PARTIAL, per-group retry (`Ulangi grup ini`), real XLSX upload via `read-excel-file/browser` v9.3.25, duplicate detection, and `0` doc overflow (desktop `1366/1366`, mobile `390/390`).
-- All 6 imported transactions confirmed `workflow: DRAFT`, `scenario: REVIEW`, no `invoice_no`.
-- Exported Manager `SUMMARY` CSV (`csvHasBom: true`, 2 rows, 10 cols) and XLSX (`Internal`, 2 rows, 10 cols) match identically when parsed back.
-- Note: Classic (`app/classic/operations.jsx`) remains frozen; active app mounts shared `app/components/operations.jsx` across all 3 editions.
-
-Local checks: targeted import/export tests 21/21 PASS (`cp96b-import-security`, `cp96-csv-safety`, `cp96-xlsx-literal`, `import-read995`), `qa:syntax` 850/850 PASS, `tsc --noEmit` PASS. Local PostgreSQL credentials not configured; disposable PG gate runs in CI `[batch-gate]`.
-CP92 remains policy-blocked. Production/Commercial HOLD; no main merge.
-Evidence: `C:\Users\fprad\.gemini\antigravity\brain\5eb61c4b-7e38-44fb-9d42-9555cd18e9a2\scratch\cp96b-evidence\`.
-Next: verify `[batch-gate]` CI runs on `work/cp95-cp99`, then proceed to CP97.
+CP92 policy-blocked. Production/Commercial HOLD. No main merge. Next: coordination agent verifies batch CI and selects next bounded parity gap.

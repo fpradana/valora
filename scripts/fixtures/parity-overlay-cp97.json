@@ -75,9 +75,20 @@
       "formal_uat": "NOT_RUN",
       "evidence": [
         "CP95B",
-        "CP96B"
+        "CP96B",
+        "CP97D"
+      ],
+      "assessment": "SUPPORT_ONLY"
+    },
+    {
+      "id": "19-144",
+      "historical_status": "PARTIAL",
+      "formal_uat": "NOT_RUN",
+      "evidence": [
+        "CP97D"
       ],
       "assessment": "SUPPORT_ONLY"
     }
-  ]
+  ],
+  "cp97d_tested_source": "7af53a082445a0569fc253fd8415c3c45832059b"
 }

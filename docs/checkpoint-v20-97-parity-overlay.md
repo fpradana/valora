@@ -15,3 +15,13 @@ Tested source: 1349dc0938a590e2be27dfc4abddc39ac8679af1. Baseline CI 51961979986
 | 19-146 | PARTIAL | CP95 export QA; CP96 shared XLSX writer | Exact Transaksi Konsolidasi sheet name and columns not established |
 
 All eight records retain formal UAT NOT_RUN. Remaining 180 records not reassessed in this slice. No policy expansion, no frozen Classic edits, no financial changes. CP92 policy-blocked. Commercial/Production HOLD. Next: inspect remaining historical trace groups and prioritize evidence-backed non-policy gaps.
+
+## CP97D — consolidated search and XLSX sheet name
+
+Tested implementation source: `7af53a082445a0569fc253fd8415c3c45832059b` from CP97 `7b67949ad597550181ac43269fd421dff8b550a7`. Historical fixture and formal UAT remain unchanged.
+
+- 19-144 (`PARTIAL`): shared analytic CONSOLIDATED search accepts trimmed, case-insensitive receipt or historical customer label in aggregate and LINES. Existing transaction filters, authorization and group/detail semantics are preserved. Native SQL uses the scoped projection for searched previews to preserve identical JS Unicode normalization and fingerprints; unsearched native aggregates retain the existing fast path.
+- 19-146 (`PARTIAL`): shared XLSX export now uses `Transaksi Konsolidasi` for saved consolidated snapshots. Exact SINTA column set and manual acceptance remain open. Frozen Classic component source retains its ALL-only search and generic consolidated sheet name; active edition routing uses the shared component.
+- Reviewed 18-140–20-155: ALL search and existing report filters/reset, SUMMARY date/bucket filters and live drilldown, saved exports and PDF parameters are present. Exact SINTA layouts, consolidated LINES customer-name column, regulatory formats, and detailed transaction panel acceptance remain open. No changes to columns, financial calculations, recorded USD reference or formal acceptance.
+
+Fresh local evidence: targeted report/recap/export/theme regression 32/32, syntax 852/852, TypeScript PASS; separate PostgreSQL 19 cluster on loopback, fresh migration and focused CP97D integration 1/1 including SQL projection, drilldown, persistence and integrity PASS. Cluster stopped after testing. CI PostgreSQL 16 gate and full regression/build/smoke pending batch push. Browser/manual acceptance NOT_RUN. Raw logs: `D:/AI/Sandbox/cp97d-targeted.tap`, `cp97d-syntax.log`, `cp97d-tsc.log`, `cp97d-pg.tap`, `cp97d-migrate.log` (same directory). CP92 policy-blocked; Production/Commercial HOLD.

@@ -1,3 +1,11 @@
+## CP97D consolidated report search parity (development HOLD)
+
+- Base `7b67949ad597550181ac43269fd421dff8b550a7`; tested implementation `7af53a082445a0569fc253fd8415c3c45832059b` on disposable checkout of `work/cp95-cp99`.
+- Search enabled for analytic CONSOLIDATED aggregate/LINES via shared historical customer/receipt matcher, client preflight and UI. Scoped SQL projection used for searched native previews to retain JS Unicode normalization and exact hash consistency. Consolidated XLSX sheet name corrected. Existing ALL, financial totals, authorization, snapshots and frozen Classic preserved.
+- Changed runtime: `src/report15.mjs`, `src/report-preflight997.mjs`, `src/sql-report71.mjs`, `src/xlsx-export.mjs`, `app/components/operations.jsx`. Tests: `tests/cp97d-consolidated-search.test.mjs`, `tests/postgres.integration.mjs`. Evidence overlay supports 19-144 and 19-146 only; fixture and formal UAT unchanged.
+- Local targeted report/export/theme 32/32, syntax 852/852, TypeScript PASS. Actual PostgreSQL 19 isolated migration and focused CP97D 1/1 PASS including persistence integrity, cluster stopped. Evidence `D:/AI/Sandbox/cp97d-targeted.tap`, `cp97d-syntax.log`, `cp97d-tsc.log`, `cp97d-pg.tap`, `cp97d-migrate.log` (same directory). Batch CI full regression/build/smoke and PG16 pending; browser/manual NOT_RUN.
+- Remaining gaps from 18-140–20-155: exact SINTA columns/layout, LINES name column, detailed panel acceptance. Frozen Classic source retains search/sheet limitation; active editions use shared UI. CP92 policy-blocked; Production/Commercial HOLD. Next verify batch-gate CI, then select next bounded non-policy task.
+
 ## CP96B import/export security & integrity (development hold)
 
 - Branch `work/cp95-cp99`; base `2a1db6a56d41f4295b090415c60f4dcae8b0e173` (CI baseline `51943432819` PASS, PostgreSQL `51943432791` PASS).
