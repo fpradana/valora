@@ -2,6 +2,9 @@ name: VALORA baseline
 on:
   push:
     branches: ['work/cp80-cp84', 'work/cp85-cp89', 'work/cp90-cp94', 'work/cp95-cp99', 'work/cp100f-standalone-spike', 'work/cp100g-ci-architecture']
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
   workflow_dispatch:
     inputs:
       full_regression:
