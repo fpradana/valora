@@ -70,3 +70,12 @@ The artifact from run `52089420712` was downloaded and inspected:
 - SHA-256: `10e002e7e24027ab00a62194e560f3506d768598b686b8e2c9f94e3cee19fe23`
 - Exact commit SHA matched `b16cb3b0ee74ea5fe70b6aae4c31f71166991aea`.
 - Status `BLOCKED`; build cancelled, regression `NOT_RUN`; `release_accepted=false`.
+
+## CP100I — PostgreSQL matrix QA envelope (implementation pending runtime validation)
+
+- Updated `.github/workflows/valora-postgres-batch.yml` to give install and PostgreSQL runner steps stable IDs and emit one `.ci-evidence/QA_SUMMARY.json` per matrix job, even when a preceding step fails.
+- Envelope records exact SHA, branch, run ID/attempt, matrix runner, install/runner outcomes, explicit PASS/FAIL/NOT_RUN/BLOCKED, and fixed `release_accepted: false`.
+- Each matrix job uploads a uniquely named 14-day QA envelope artifact. Existing detailed PostgreSQL `SUMMARY.json` upload and sanitized summary step remain intact.
+- Matrix runner list, PostgreSQL service, batch-gate trigger, and underlying test commands were not changed.
+- Implementation commits: `deaade421ba905894a7823b6c4ed1b78c18d62eb` (initial), `a0f8ffd0fddf0dabb41a1fe865e0bd7fb696fe94` (newline serialization correction).
+- No actual PostgreSQL workflow run observed yet. Validate with a genuine [batch-gate] push or manual mechanism only after reviewing the intended runtime cost; do not claim PASS based on static inspection.
