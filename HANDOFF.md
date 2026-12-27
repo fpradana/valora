@@ -1,3 +1,13 @@
+## CP100D — disposable PostgreSQL 19 (52/52) + backup/restore + full-stack & 10k scale QA (development HOLD)
+
+- Branch `work/cp95-cp99`; base `f873d50ea5d7bb1aac544e1d7339cad412eb6aed` (`0.99.139-ui.22`, win32, Node `v26.14.0`, PostgreSQL `19.0`, Chromium `1259`).
+- Source fix (`scripts/release-gate99.mjs`): updated `TARGET.pg` from `51` to `52` to match the 52 tests in `tests/postgres.integration.mjs` (52nd test added in CP97D). Verified `tests/release99.test.mjs` + `tests/beta-release117.test.mjs` **17/17 PASS**, `qa:syntax` **857/857 PASS**.
+- CP100D-A (`npm.cmd run qa:pg`, isolated temporary PG 19.0 loopback cluster): **PASS** across all 9 stages — isolated DB create, migrations `0001..0025` & backfill, `52/52` PG integration (`0` fail/cancel/skip), populated migration replay with matching permission snapshot (`{"policies":2,"history":3,"sha256":"b97ccdff..."}`), restore DB create + migration, logical backup/restore + overwrite refusal (`PASS`), both disposable DBs dropped.
+- CP100D-B (`npm.cmd run qa:pg:app`, same `VALORA_QA_RUN_ID=487438e04f27582c910d0fc570c3f258`): **PASS** across all 9 stages — full-stack PostgreSQL runner (`1611/1611` unit, `next build`, `tsc`, `261/261` Playwright, `7/7` rich browser, standard & rich canonical/projection integrity) + 10,000 synthetic drafts & 120 completed mixed workload (`total: 10120`, `seed_ms: 2242.33`, native page p50 `87.51ms`/p95 `115.54ms`, mixed native p50 `32.06ms`/p95 `38.78ms`, HTTP loopback reads p50 `9.86–11.64ms`, `scope: PASS`, `integrity: PASS`; not production SLA), all 3 disposable DBs dropped.
+- `npm.cmd run qa:release`: **`AUTOMATED_QA_PASS`** (`total: 1931`, `source_fingerprint: 8afa0cee5156179746e8318f461683e3814558151eb57c80a00b70a89cda2cb9`, `formal_uat: NOT_RUN`, `release_accepted: false`).
+- Cleanup: verified only `postgres` DB remained, stopped PG19 daemon, removed disposable cluster dir (`CLUSTER_REMOVED=True`), moved sanitized evidence outside Git to `C:\Users\fprad\.gemini\antigravity\brain\5eb61c4b-7e38-44fb-9d42-9555cd18e9a2\scratch\cp100d-evidence\`.
+- Remaining: Windows installer `NOT_AVAILABLE`, 188 manual / 218 formal UAT `NOT_RUN`, CP92 policy-blocked. Production/Commercial HOLD; no main merge.
+
 ## CP100C — cross-platform line-ending integrity & full 268-case browser revalidation (development HOLD)
 
 - Branch `work/cp95-cp99`; base & tested SHA `d880885ef4970c7a5c1acbd7e66f88e181f5eb41` (baseline CI `52060506008` SUCCESS, PG batch gate `52060505979` SUCCESS). Version `0.99.139-ui.22`, win32, Node `v26.14.0`, Chromium `1259`.

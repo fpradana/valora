@@ -1,3 +1,15 @@
+## CP100D — disposable PostgreSQL 19 (52/52) + backup/restore + full-stack & 10k scale QA
+
+Base SHA: `f873d50ea5d7bb1aac544e1d7339cad412eb6aed` (`0.99.139-ui.22`, win32, Node `v26.14.0`, PostgreSQL `19.0`, Chromium `1259`). Isolated temporary loopback PG19 cluster initialized outside repo (`trust` auth, random loopback port, zero user/production DB access).
+
+- Defect found & fixed (`scripts/release-gate99.mjs`): `TARGET.pg` was still `51`, rejecting the actual **52/52 PASS** PostgreSQL integration suite after CP97D added its 52nd test (`CP97D PostgreSQL consolidated search projection...`). Updated `TARGET.pg` to `52`; `release99.test.mjs` + `beta-release117.test.mjs` **17/17 PASS**, `qa:syntax` **857/857 PASS**.
+- CP100D-A (`npm.cmd run qa:pg`): **PASS** — `52/52` PG integration tests (`0` fail/cancel/skip), `0001..0025` migrations + backfill, populated migration replay with identical permission snapshot (`{"policies":2,"history":3,"sha256":"b97ccdff..."}`), restore DB migration, logical backup/restore + overwrite refusal PASS, both disposable DBs removed.
+- CP100D-B (`npm.cmd run qa:pg:app`): **PASS** — full PostgreSQL-backed stack (`1611/1611` unit, `next build`, `tsc`, `261/261` Playwright, `7/7` rich browser, standard & rich canonical/projection integrity) + 10,000 synthetic drafts & +120 completed mixed workload (`total: 10120`, `tenantA: 9000/108`, `tenantB: 1000/12`, `seed_ms: 2242.33`, native page p50 `87.51ms`/p95 `115.54ms`, mixed native p50 `32.06ms`/p95 `38.78ms`, HTTP reads p50 `9.86–11.64ms`, `scope: PASS`, `integrity: PASS`), all 3 disposable DBs removed. Not a production SLA.
+- Consolidated release gate (`npm.cmd run qa:release`): **`AUTOMATED_QA_PASS`** (`total: 1931` = `1611` unit + `261` browser + `7` rich + `52` PG, `run_id: 487438e04f27582c910d0fc570c3f258`, fingerprint `8afa0cee...`, `formal_uat: NOT_RUN`, `release_accepted: false`).
+- Cleanup: remaining DBs verified (`postgres` only), temporary PG19 daemon stopped, disposable cluster dir removed (`CLUSTER_REMOVED=True`).
+- Evidence outside Git: `C:\Users\fprad\.gemini\antigravity\brain\5eb61c4b-7e38-44fb-9d42-9555cd18e9a2\scratch\cp100d-evidence\` (`QA_RESULTS_run/SUMMARY.json`, `QA_PG_RESULTS_run/SUMMARY.json`, `QA_PG_APP_RESULTS_run/SUMMARY.json`).
+- Remaining: Windows installer `NOT_AVAILABLE`, 188 manual / 218 formal UAT `NOT_RUN`, CP92 policy-blocked. Production/Commercial HOLD; no main merge.
+
 ## CP100C — cross-platform line-ending integrity & full 268-case browser revalidation
 
 Base & tested SHA: `d880885ef4970c7a5c1acbd7e66f88e181f5eb41` (baseline CI `52060506008` SUCCESS, PG batch gate `52060505979` SUCCESS). Version `0.99.139-ui.22`, win32, Node `v26.14.0`, Chromium `1259`.
