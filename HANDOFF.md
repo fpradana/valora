@@ -1,3 +1,13 @@
+## CP100G — GitHub-centered CI architecture audit and branch activation
+
+- Branch: `work/cp100g-ci-architecture`; base: CP100F standalone spike. Audit document: `docs/CP100G_CI_ARCHITECTURE_AUDIT.md`.
+- Added `work/cp100f-standalone-spike` and `work/cp100g-ci-architecture` to the existing baseline workflow push branches. This makes the existing targeted tests, Next production build, HTTP smoke, and TypeScript job eligible on these isolated engineering branches.
+- Added both branches to the existing PostgreSQL batch workflow branch allowlist. PostgreSQL jobs remain opt-in via commit message `[batch-gate]`; ordinary pushes do not start the DB matrix.
+- No app code, database schema, migration, financial logic, production config, or release status changed. No `main` merge.
+- Verified workflow files after write. Workflow-run lookup for the activation commit returned no run at query time; CI execution is therefore **PENDING / NOT VERIFIED**, not PASS. If no run appears, use the GitHub Actions UI to inspect branch/workflow eligibility before retrying.
+- Next: CP100H adds a common sanitized `QA_SUMMARY.json` contract and a reusable fast-gate workflow, then validate it with an actual Actions run. Avoid repeating full regression locally; use CI for exact-SHA evidence.
+- Release posture unchanged: CP92 policy-blocked; formal UAT NOT_RUN; Production and Commercial HOLD.
+
 ## CP100F — Windows standalone deployment proof (isolated spike, development HOLD)
 
 - Branch `work/cp100f-standalone-spike`, base `d7ba01e9b791048d22bd5cbc79f0d671f16f6e61`, implementation `d9e9a9c15ebab9e8c42e9ab9cb037dfd5547dbf5`. Opt-in standalone config, staging and mobile/download QA scripts only; original baseline unchanged. Next 16.5.1/Windows x64/Node 26.14.0 build PASS (51/51 static pages), materialized internal PG trace link, staged public/static. Portable 2,617 files / 27,862,019 bytes, no links or env files. Actual native transitive Sharp binary traced; Node supplied externally. PG resolution checked, PG runtime connection NOT_RUN.
