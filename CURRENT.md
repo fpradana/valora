@@ -1,26 +1,11 @@
-# VALORA — CP100H CI summary implementation + cancellation fix
+# VALORA — CP100I PostgreSQL QA envelope implementation
 Branch: work/cp100g-ci-architecture
-Latest workflow fix: 696ee670f9756dbe8a3eaccce92776e6a8079f95
-Latest evidence documentation: 404fc1d63971816671e709410671903aa552a870
-Status: summary job and artifact verified; baseline run blocked by cancellation; correction awaiting genuine push/dispatch.
+Latest PostgreSQL workflow fix: a0f8ffd0fddf0dabb41a1fe865e0bd7fb696fe94
+Status: implemented by static GitHub source update; runtime validation pending.
 
-- Workflow adds always-run `qa-summary` job and exact-SHA `QA_SUMMARY.json` artifact (14 days).
-- First run 52089420712: summary PASS/upload PASS; build CANCELLED at npm ci; regression NOT_RUN; envelope status BLOCKED. Artifact 17967649501, digest sha256:10e002e7e24027ab00a62194e560f3506d768598b686b8e2c9f94e3cee19fe23.
-- Likely cancellation from immediate doc pushes while concurrency cancel-in-progress; precise cancelling event unknown.
-- Added paths-ignore for Markdown/docs-only pushes in 696ee67. Genuine Actions validation still required; GitHub connector could not observe a run for this correction commit.
-- CP92 blocked; formal UAT NOT_RUN; Production/Commercial HOLD.
-
-# VALORA — CP100H QA evidence + CI summary implementation
-Branch: work/cp100g-ci-architecture
-Implementation commit: b16cb3b0ee74ea5fe70b6aae4c31f71166991aea
-Documentation commit: 1330a72a22631dc15fecb9bb15c98be5f40c9fa2
-Status: implemented; exact-SHA GitHub Actions validation and artifact inspection pending.
-
-- Baseline workflow now has an always-run `qa-summary` job, producing `QA_SUMMARY.json` and uploading a 14-day artifact.
-- Exact SHA/run identity; build/regression status mapping: PASS/FAIL/NOT_RUN/BLOCKED. `release_accepted=false`.
-- Ordinary push compute unchanged; full regression remains opt-in / [batch-gate]. PostgreSQL workflow unchanged.
-- Initial Actions query: baseline run 52089420712 queued; PostgreSQL run 52089420757 skipped as expected. Must poll baseline and inspect artifact before validation claim.
-- Existing preflight, PostgreSQL, and release evidence contracts remain authoritative and separate.
+- Baseline CP100H QA summary/artifact implemented. First run 52089420712 summary upload succeeded but baseline build cancelled; envelope correctly BLOCKED. Docs-only path filter added; manual baseline rerun still needed.
+- PostgreSQL batch workflow now emits a per-matrix exact-SHA QA envelope with install and runner outcomes; uniquely named 14-day artifact. Detailed PostgreSQL summaries and existing matrix unchanged.
+- PostgreSQL runtime not yet executed against this change. Do not claim green until actual run and all matrix artifacts inspected.
 - CP92 blocked; formal UAT NOT_RUN; Production/Commercial HOLD.
 
 ## CP100F standalone spike (prior engineering proof)
