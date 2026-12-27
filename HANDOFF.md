@@ -1,3 +1,11 @@
+## CP100H — Actions summary first-run result + cancellation fix
+
+- First run `52089420712` on SHA `b16cb3b0ee74ea5fe70b6aae4c31f71166991aea`: summary job SUCCESS and artifact uploaded, but build job CANCELLED during npm ci; regression NOT_RUN. Summary artifact correctly says BLOCKED.
+- Artifact `17967649501`, SHA-256 `10e002e7e24027ab00a62194e560f3506d768598b686b8e2c9f94e3cee19fe23`; exact SHA identity matches.
+- Likely cause: follow-up documentation commits landed while branch concurrency had `cancel-in-progress: true`; precise cancelling event not identified. Corrected baseline push trigger with `paths-ignore: ['**/*.md', 'docs/**']` in commit `696ee670f9756dbe8a3eaccce92776e6a8079f95`, preserving cancellation for superseded source pushes.
+- Correction commit has no observable Actions push run via current GitHub connector. Need genuine git push/manual dispatch from Codex/Antigravity or GitHub UI to validate. Do not claim CI green.
+- CP92 blocked; formal UAT NOT_RUN; Production/Commercial HOLD.
+
 ## CP100H — workflow QA summary implementation
 
 - Implementation: `.github/workflows/valora-baseline.yml` adds `qa-summary` job after build/regression, always runs, writes and uploads `QA_SUMMARY.json` (14-day artifact).
