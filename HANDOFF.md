@@ -1,3 +1,12 @@
+## CP100H — workflow QA summary implementation
+
+- Implementation: `.github/workflows/valora-baseline.yml` adds `qa-summary` job after build/regression, always runs, writes and uploads `QA_SUMMARY.json` (14-day artifact).
+- Commit: `b16cb3b0ee74ea5fe70b6aae4c31f71166991aea`; design/implementation doc updated at `1330a72a22631dc15fecb9bb15c98be5f40c9fa2`.
+- Envelope includes exact tested SHA, branch/event/workflow/run ID+attempt, profile, runner declaration, and per-job statuses. success=PASS, failure=FAIL, skipped=NOT_RUN, cancelled/unknown=BLOCKED. `release_accepted=false` is fixed.
+- No additional tests or PG execution added to ordinary pushes; existing batch-gate trigger preserved.
+- Actions lookup for implementation SHA: baseline run `52089420712` queued; PostgreSQL run `52089420757` skipped (expected because no [batch-gate]). Need poll baseline and inspect actual uploaded JSON before claiming validated.
+- No app/business/financial/DB schema changes. CP92 blocked; formal UAT NOT_RUN; Production/Commercial HOLD.
+
 ## CP100H — QA evidence contract audit (design only)
 
 - Commit: `439adccd9a1207953ef43789fa94f7783ee81e5c`; document: `docs/CP100H_QA_EVIDENCE_CONTRACT_AUDIT.md`.
