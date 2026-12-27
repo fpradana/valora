@@ -1,3 +1,14 @@
+## CP100C — cross-platform line-ending integrity & full 268-case browser revalidation
+
+Base & tested SHA: `d880885ef4970c7a5c1acbd7e66f88e181f5eb41` (baseline CI `52060506008` SUCCESS, PG batch gate `52060505979` SUCCESS). Version `0.99.139-ui.22`, win32, Node `v26.14.0`, Chromium `1259`.
+
+- Added minimal `.gitattributes` (`* text=auto eol=lf`, `*.cmd`/`*.ps1` `eol=lf`, `-text` preserving existing mixed/CRLF blobs `app/editions/purity.css`, `next-env.d.ts`, `tsconfig.json`, `docs/*.csv`, binary flags for assets). Re-checked out 1,621 LF files. Zero source file rewrites, zero frozen-hash changes.
+- Integrity verified on Windows: `EOL_MISMATCH_COUNT=0` across repo; **37/37** frozen Classic hashes match; `theme-consolidation` and `theme-isolation` **10/10 PASS**; `copyQaCandidate()` match `true`.
+- Candidate fingerprint: Windows worktree digest is `067e90c827a4dc031f09d5c7f72fdefd16642d103ef760d676855903b2b9fb16` (`1030` files). Differs from CP99 baseline `8fbd60a43e9d27d89e80fddbb4f0e50c1e6ae67d0e7a740d63daed2a67adc72f` **only** because `scripts/qa-browser.mjs` was updated in CP100B (1-line `DEV9946` fix). No new candidate packaged.
+- Full local gates PASS: unit/HTTP **1611/1611 PASS** (0 fail/skip/cancel), `qa:syntax` **857/857 PASS**, `tsc --noEmit` PASS, `next build` PASS, full Playwright **261/261 PASS** (unique, 0 errors, incl. `DEV9946`), rich browser **7/7 PASS** (0 errors). Total browser **268/268 PASS**.
+- Evidence: `C:\Users\fprad\.gemini\antigravity\brain\5eb61c4b-7e38-44fb-9d42-9555cd18e9a2\scratch\cp100c-evidence\` (`unit-tests.log`, `syntax.log`, `tsc.log`, `build.log`, `browser-std/`, `browser-rich/`).
+- Still open: local PG 51/backup/scale (no local PG admin env URL), Windows installer `NOT_AVAILABLE`, 188 manual / 218 formal UAT `NOT_RUN`, CP92 policy-blocked. Production/Commercial HOLD; no main merge.
+
 ## CP100B — local Windows runtime readiness & evidence preparation
 
 Base & tested SHA: `afda374b465fb37db634b656d75a46c191b5d5e9` (version `0.99.139-ui.22`, Node `v26.14.0`, Playwright `chromium-1259`). Executed actual local runtime checks on disposable synthetic datasets; sanitized evidence stored outside repo at `C:\Users\fprad\.gemini\antigravity\brain\5eb61c4b-7e38-44fb-9d42-9555cd18e9a2\scratch\cp100b-evidence\`.

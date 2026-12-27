@@ -1,0 +1,23 @@
+# Deterministic cross-platform checkout; preserve exact Git blob bytes for frozen hashes and candidate fingerprinting.
+* text=auto eol=lf
+*.cmd text eol=lf
+*.ps1 text eol=lf
+
+# Preserve exact bytes stored in Git for existing mixed/CRLF files (no mass rewrite).
+app/editions/purity.css -text
+next-env.d.ts -text
+tsconfig.json -text
+docs/*.csv -text
+
+# Binary assets.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.xlsx binary
+*.pdf binary
+*.zip binary

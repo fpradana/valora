@@ -1,3 +1,13 @@
+## CP100C — cross-platform line-ending integrity & full 268-case browser revalidation (development HOLD)
+
+- Branch `work/cp95-cp99`; base & tested SHA `d880885ef4970c7a5c1acbd7e66f88e181f5eb41` (baseline CI `52060506008` SUCCESS, PG batch gate `52060505979` SUCCESS). Version `0.99.139-ui.22`, win32, Node `v26.14.0`, Chromium `1259`.
+- Added minimal `.gitattributes`: `* text=auto eol=lf`, `*.cmd`/`*.ps1 text eol=lf`, `-text` on existing mixed/CRLF blobs (`app/editions/purity.css`, `next-env.d.ts`, `tsconfig.json`, `docs/*.csv`), binary rules for assets. Re-checked out 1,621 LF files. No source rewrite, no frozen-hash edits.
+- Verified on Windows: `EOL_MISMATCH_COUNT=0` across repository; `git check-attr` verified on representative text, script, mixed, and binary paths; **37/37** frozen Classic hashes match; `theme-consolidation` + `theme-isolation` **10/10 PASS**; `copyQaCandidate()` isolated copy match `true`.
+- Candidate fingerprint: `067e90c827a4dc031f09d5c7f72fdefd16642d103ef760d676855903b2b9fb16` (`1030` files). Only `scripts/qa-browser.mjs` (CP100B `DEV9946` fix) changed inside `CANDIDATE_PATHS` since CP99 (`8fbd60a43e9d27d89e80fddbb4f0e50c1e6ae67d0e7a740d63daed2a67adc72f`). No new candidate ZIP packaged.
+- Full local gates: unit/HTTP **1611/1611 PASS** (0 fail/cancel/skip), `qa:syntax` **857/857 PASS**, `tsc --noEmit` PASS, `next build` PASS, Playwright `qa-browser.mjs` **261/261 PASS** (unique, 0 errors, post-`DEV9946` fix), `qa-rich-browser.mjs` **7/7 PASS** (0 errors). Total browser **268/268 PASS**.
+- Evidence: `C:\Users\fprad\.gemini\antigravity\brain\5eb61c4b-7e38-44fb-9d42-9555cd18e9a2\scratch\cp100c-evidence\`.
+- Remaining: local PG 51/backup/scale BLOCKED (no admin env URL), Windows installer `NOT_AVAILABLE`, 188 manual / 218 formal UAT `NOT_RUN`, CP92 policy-blocked. Production/Commercial HOLD; no main merge.
+
 ## CP100B — local Windows runtime readiness & evidence preparation (development HOLD)
 
 - Branch `work/cp95-cp99`; tested source `afda374b465fb37db634b656d75a46c191b5d5e9` (version `0.99.139-ui.22`, win32, Node `v26.14.0`, npm `11.21.3`, Playwright `chromium-1259`).
