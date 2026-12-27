@@ -1,4 +1,16 @@
-# VALORA — CP100F standalone spike context
+# VALORA — CP100G GitHub-centered engineering context
+Branch: work/cp100g-ci-architecture
+CP100G implementation commit: 3906c6401f33085fdc5b551bf7a91517700457c4
+Status: CI branch allowlist updated; workflow files verified; Actions run not yet observed.
+
+- Added baseline CI triggers for `work/cp100f-standalone-spike` and `work/cp100g-ci-architecture`. Intended checks: existing targeted tests, production build, HTTP smoke, TypeScript.
+- Added the same branches to PostgreSQL batch workflow allowlist; DB matrix still requires explicit `[batch-gate]` commit marker.
+- Architecture audit: `docs/CP100G_CI_ARCHITECTURE_AUDIT.md`.
+- No app/runtime/financial/schema/production changes; no main merge.
+- Next CP100H: common sanitized QA summary + reusable fast gate; verify with actual Actions execution.
+- CP92 policy-blocked; formal UAT NOT_RUN; Production/Commercial HOLD.
+
+## CP100F standalone spike (prior engineering proof)
 Branch: work/cp100f-standalone-spike (isolated from work/cp95-cp99)
 
 Base `d7ba01e9b791048d22bd5cbc79f0d671f16f6e61`; implementation `d9e9a9c15ebab9e8c42e9ab9cb037dfd5547dbf5`. Engineering-only GO for Windows loopback synthetic standalone evaluation with external data and route-cache junction. Production/Commercial NO-GO/HOLD, CP92 blocked, formal UAT NOT_RUN. Existing baseline branch remains unchanged.
