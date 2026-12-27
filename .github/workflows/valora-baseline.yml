@@ -46,6 +46,66 @@ jobs:
           exit 1
       - if: ${{ always() }}
         run: npx --no-install tsc --noEmit
+  qa-summary:
+    if: ${{ always() }}
+    needs: [build, regression]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate exact-SHA QA summary
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          REGRESSION_RESULT: ${{ needs.regression.result }}
+          COMMIT_SHA: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const map = value => ({
+            success: 'PASS',
+            failure: 'FAIL',
+            skipped: 'NOT_RUN',
+            cancelled: 'BLOCKED'
+          }[value] || 'BLOCKED');
+          const gates = [
+            { name: 'baseline-build-typecheck-smoke', result: process.env.BUILD_RESULT, status: map(process.env.BUILD_RESULT) },
+            { name: 'full-regression', result: process.env.REGRESSION_RESULT, status: map(process.env.REGRESSION_RESULT) }
+          ];
+          const status = gates.some(x => x.status === 'FAIL') ? 'FAIL'
+            : gates.some(x => x.status === 'BLOCKED') ? 'BLOCKED' : 'PASS';
+          const summary = {
+            schema_version: 1,
+            project: 'VALORA',
+            commit_sha: process.env.COMMIT_SHA,
+            branch: process.env.BRANCH,
+            event: process.env.EVENT_NAME,
+            workflow: process.env.WORKFLOW_NAME,
+            workflow_run_id: process.env.RUN_ID,
+            workflow_run_attempt: Number(process.env.RUN_ATTEMPT),
+            profile: process.env.REGRESSION_RESULT === 'skipped' ? 'fast-baseline' : 'full-regression',
+            runner: { image: 'ubuntu-latest', node_requested: '22' },
+            status,
+            gates,
+            release_accepted: false,
+            note: 'Workflow/job evidence index only. NOT_RUN is not PASS. This artifact does not replace profile-specific QA summaries, PostgreSQL evidence, Windows validation, formal UAT, or release authorization.'
+          };
+          if (!/^[a-f0-9]{40}$/.test(summary.commit_sha || '') || !summary.workflow_run_id) {
+            throw new Error('Missing or invalid exact commit/run identity');
+          }
+          fs.writeFileSync('QA_SUMMARY.json', JSON.stringify(summary, null, 2) + '\n');
+          console.log(JSON.stringify(summary, null, 2));
+          NODE
+      - name: Upload QA summary
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: valora-qa-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: QA_SUMMARY.json
+          if-no-files-found: error
+          retention-days: 14
   regression:
     if: ${{ (github.event_name == 'workflow_dispatch' && inputs.full_regression) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[batch-gate]')) }}
     runs-on: ubuntu-latest
