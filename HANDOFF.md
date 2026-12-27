@@ -1,3 +1,10 @@
+## CP100I — PostgreSQL matrix QA envelope
+
+- Workflow `.github/workflows/valora-postgres-batch.yml` now writes one exact-SHA `QA_SUMMARY.json` per matrix job, including install and runner outcomes. Uploads uniquely named 14-day artifacts.
+- Detailed runner SUMMARY.json and existing test matrix preserved; no command, PG service, or trigger changes.
+- Commits: `deaade421ba905894a7823b6c4ed1b78c18d62eb`, newline correction `a0f8ffd0fddf0dabb41a1fe865e0bd7fb696fe94`.
+- Runtime validation pending; require genuine [batch-gate] push/manual run and inspect each matrix artifact. No PASS claim yet.
+
 ## CP100H — Actions summary first-run result + cancellation fix
 
 - First run `52089420712` on SHA `b16cb3b0ee74ea5fe70b6aae4c31f71166991aea`: summary job SUCCESS and artifact uploaded, but build job CANCELLED during npm ci; regression NOT_RUN. Summary artifact correctly says BLOCKED.
