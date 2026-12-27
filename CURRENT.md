@@ -1,14 +1,13 @@
-# VALORA — CP100G GitHub-centered engineering context
+# VALORA — CP100H QA evidence audit context
 Branch: work/cp100g-ci-architecture
-CP100G implementation commit: 3906c6401f33085fdc5b551bf7a91517700457c4
-Status: CI branch allowlist updated; workflow files verified; Actions run not yet observed.
+Latest CP100H audit commit: 439adccd9a1207953ef43789fa94f7783ee81e5c
+Status: design/source audit complete; no workflow/app code changed; GitHub Actions run still unverified.
 
-- Added baseline CI triggers for `work/cp100f-standalone-spike` and `work/cp100g-ci-architecture`. Intended checks: existing targeted tests, production build, HTTP smoke, TypeScript.
-- Added the same branches to PostgreSQL batch workflow allowlist; DB matrix still requires explicit `[batch-gate]` commit marker.
-- Architecture audit: `docs/CP100G_CI_ARCHITECTURE_AUDIT.md`.
-- No app/runtime/financial/schema/production changes; no main merge.
-- Next CP100H: common sanitized QA summary + reusable fast gate; verify with actual Actions execution.
-- CP92 policy-blocked; formal UAT NOT_RUN; Production/Commercial HOLD.
+- Existing `qa-preflight9969.mjs` + `preflight-evidence.mjs` already provide atomic synthetic preflight `SUMMARY.json`.
+- PostgreSQL runners emit their own disposable-only summaries; `release-gate99.mjs` verifies a strict multi-artifact exact-fingerprint contract.
+- Keep fast baseline distinct from preflight/full suite to avoid duplicate compute.
+- Next: add workflow-level summary envelope only, after genuine Git push and Actions run can be observed.
+- CP92 blocked; formal UAT NOT_RUN; Production/Commercial HOLD.
 
 ## CP100F standalone spike (prior engineering proof)
 Branch: work/cp100f-standalone-spike (isolated from work/cp95-cp99)
