@@ -1,3 +1,12 @@
+## CP100H — QA evidence contract audit (design only)
+
+- Commit: `439adccd9a1207953ef43789fa94f7783ee81e5c`; document: `docs/CP100H_QA_EVIDENCE_CONTRACT_AUDIT.md`.
+- Inspected existing `qa-preflight9969.mjs` + `preflight-evidence.mjs`, PostgreSQL summary writers, `release-gate99.mjs`, and package scripts.
+- Important finding: a robust atomic synthetic preflight `SUMMARY.json` already exists. Reuse it; do not invent a competing schema. PostgreSQL runners also emit independent disposable-only summaries. The release verifier expects exact multi-folder evidence and must not be weakened.
+- Keep fast baseline (targeted tests/build/HTTP smoke/TypeScript) distinct from full synthetic preflight (1,611 unit tests + benchmark + standard/rich seed checks) to avoid duplicate full-suite compute.
+- Proposed next: workflow-level `QA_SUMMARY.json` as an index of exact SHA, profile, runner, job conclusions and artifact references only; never reinterpret release acceptance. Implement after genuine Actions push/run can be triggered and inspected.
+- No workflow/application code changed in this checkpoint. Actions execution remains unverified. CP92 blocked; formal UAT NOT_RUN; Production/Commercial HOLD.
+
 ## CP100G — GitHub-centered CI architecture audit and branch activation
 
 - Branch: `work/cp100g-ci-architecture`; base: CP100F standalone spike. Audit document: `docs/CP100G_CI_ARCHITECTURE_AUDIT.md`.
