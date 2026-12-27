@@ -1,3 +1,15 @@
+# VALORA — CP100H CI summary implementation + cancellation fix
+Branch: work/cp100g-ci-architecture
+Latest workflow fix: 696ee670f9756dbe8a3eaccce92776e6a8079f95
+Latest evidence documentation: 404fc1d63971816671e709410671903aa552a870
+Status: summary job and artifact verified; baseline run blocked by cancellation; correction awaiting genuine push/dispatch.
+
+- Workflow adds always-run `qa-summary` job and exact-SHA `QA_SUMMARY.json` artifact (14 days).
+- First run 52089420712: summary PASS/upload PASS; build CANCELLED at npm ci; regression NOT_RUN; envelope status BLOCKED. Artifact 17967649501, digest sha256:10e002e7e24027ab00a62194e560f3506d768598b686b8e2c9f94e3cee19fe23.
+- Likely cancellation from immediate doc pushes while concurrency cancel-in-progress; precise cancelling event unknown.
+- Added paths-ignore for Markdown/docs-only pushes in 696ee67. Genuine Actions validation still required; GitHub connector could not observe a run for this correction commit.
+- CP92 blocked; formal UAT NOT_RUN; Production/Commercial HOLD.
+
 # VALORA — CP100H QA evidence + CI summary implementation
 Branch: work/cp100g-ci-architecture
 Implementation commit: b16cb3b0ee74ea5fe70b6aae4c31f71166991aea
