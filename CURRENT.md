@@ -1,12 +1,14 @@
-# VALORA — CP100H QA evidence audit context
+# VALORA — CP100H QA evidence + CI summary implementation
 Branch: work/cp100g-ci-architecture
-Latest CP100H audit commit: 439adccd9a1207953ef43789fa94f7783ee81e5c
-Status: design/source audit complete; no workflow/app code changed; GitHub Actions run still unverified.
+Implementation commit: b16cb3b0ee74ea5fe70b6aae4c31f71166991aea
+Documentation commit: 1330a72a22631dc15fecb9bb15c98be5f40c9fa2
+Status: implemented; exact-SHA GitHub Actions validation and artifact inspection pending.
 
-- Existing `qa-preflight9969.mjs` + `preflight-evidence.mjs` already provide atomic synthetic preflight `SUMMARY.json`.
-- PostgreSQL runners emit their own disposable-only summaries; `release-gate99.mjs` verifies a strict multi-artifact exact-fingerprint contract.
-- Keep fast baseline distinct from preflight/full suite to avoid duplicate compute.
-- Next: add workflow-level summary envelope only, after genuine Git push and Actions run can be observed.
+- Baseline workflow now has an always-run `qa-summary` job, producing `QA_SUMMARY.json` and uploading a 14-day artifact.
+- Exact SHA/run identity; build/regression status mapping: PASS/FAIL/NOT_RUN/BLOCKED. `release_accepted=false`.
+- Ordinary push compute unchanged; full regression remains opt-in / [batch-gate]. PostgreSQL workflow unchanged.
+- Initial Actions query: baseline run 52089420712 queued; PostgreSQL run 52089420757 skipped as expected. Must poll baseline and inspect artifact before validation claim.
+- Existing preflight, PostgreSQL, and release evidence contracts remain authoritative and separate.
 - CP92 blocked; formal UAT NOT_RUN; Production/Commercial HOLD.
 
 ## CP100F standalone spike (prior engineering proof)
