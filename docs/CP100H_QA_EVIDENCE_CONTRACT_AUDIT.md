@@ -1,101 +1,52 @@
-# CP100H — QA evidence contract audit (design only)
+# CP100H — QA evidence contract and CI summary implementation
 
-Status: **SOURCE AUDIT COMPLETE / NO WORKFLOW OR APPLICATION CHANGES**  
+Status: **IMPLEMENTED / GITHUB ACTIONS VALIDATION PENDING**  
 Branch: `work/cp100g-ci-architecture`  
-Base context: CP100G CI architecture audit and branch activation.
+Implementation commit: `b16cb3b0ee74ea5fe70b6aae4c31f71166991aea`
 
-## Key discovery: a summary contract already exists
+## Existing contracts reused
 
-Do not invent a competing generic summary schema before checking the repository's existing preflight evidence implementation.
+- `scripts/qa-preflight9969.mjs` + `scripts/preflight-evidence.mjs` already provide atomic synthetic preflight `SUMMARY.json`.
+- PostgreSQL runners write separate disposable-only summaries.
+- `scripts/release-gate99.mjs` verifies exact candidate fingerprints, run IDs, required stages and test counts. It must not be weakened or replaced.
 
-Verified files on this branch:
+## Implemented
 
-- `scripts/qa-preflight9969.mjs`
-- `scripts/preflight-evidence.mjs`
-- `scripts/release-gate99.mjs`
-- `scripts/qa-pg-windows.mjs`
-- `scripts/qa-pg-app.mjs`
-- `package.json`
+Updated `.github/workflows/valora-baseline.yml` with a lightweight `qa-summary` job.
 
-### Existing preflight contract
+The job:
+- waits for `build` and `regression` using `needs` and `if: always()`;
+- records exact `github.sha`, branch, event, workflow run ID/attempt, profile and declared runner/toolchain;
+- maps GitHub job conclusions explicitly: success → PASS, failure → FAIL, skipped → NOT_RUN, cancelled/unknown → BLOCKED;
+- writes `QA_SUMMARY.json` and uploads it as `valora-qa-summary-<run>-<attempt>` for 14 days;
+- hard-codes `release_accepted: false` and states that the envelope does not replace profile-specific QA evidence, PostgreSQL, Windows validation, UAT or release authorization.
 
-`scripts/preflight-evidence.mjs` defines a small, explicit contract:
+The summary is a workflow-level index only. It deliberately does not claim test counts or fabricate evidence not exposed by the workflow jobs.
 
-- `version`
-- `mode: SYNTHETIC_PREFLIGHT_ONLY`
-- `status: PREFLIGHT_INCOMPLETE | PREFLIGHT_PASS | PREFLIGHT_FAIL`
-- named stages: `unit`, `performance`, `seed-standard`, `standard-integrity`, `seed-rich`, `rich-integrity`, `cleanup`
-- explicit `production_build`, `browser`, `postgresql`, `formal_uat`, and `release_accepted` statuses
+## Cost-control behavior preserved
 
-The runner writes `SUMMARY.json` atomically after each stage, starts from a fresh output directory, uses an allowlisted environment (not inherited DB/session/NODE_OPTIONS), uses temporary synthetic data, and verifies the 1,611-test count against `release-gate99.mjs`. It removes the temporary directory and reports cleanup status. This is valuable existing engineering and should be reused, not rewritten.
+- The normal push path still runs the existing baseline build/typecheck/smoke and selected targeted tests.
+- Full regression still runs only for `[batch-gate]` pushes or explicit manual dispatch with `full_regression: true`.
+- A skipped regression is recorded as `NOT_RUN`, not PASS.
+- No full suite, browser suite or PostgreSQL job was added to ordinary pushes.
 
-Important limitation: preflight runs the full unit suite and benchmark plus standard/rich seed integrity. It does not run production build, TypeScript, browser, PostgreSQL, installer, or formal UAT. It must never be presented as a complete release gate.
+## Validation status
 
-## Existing evidence formats
+- [x] Workflow file updated through GitHub Contents API on the isolated engineering branch.
+- [x] Read back workflow file and confirmed `qa-summary` job exists.
+- [ ] Observe actual GitHub Actions run for implementation SHA `b16cb3b0ee74ea5fe70b6aae4c31f71166991aea`.
+- [ ] Confirm summary job completes and artifact is present with exact SHA and expected PASS/NOT_RUN statuses.
+- [ ] Inspect artifact JSON from the actual run.
 
-### PostgreSQL QA
+The initial Actions lookup returned baseline run `52089420712` queued and PostgreSQL run `52089420757` skipped. Queued is not success; artifact validation remains pending.
 
-Both `scripts/qa-pg-windows.mjs` and `scripts/qa-pg-app.mjs` create timestamped output folders and write `SUMMARY.json` in a `finally` block. Their summaries carry:
+## Next
 
-- version
-- candidate source fingerprint
-- run ID
-- mode (`DISPOSABLE_LOCAL_ONLY`)
-- per-stage results with PASS/FAIL/BLOCKED and optional detail/database identity
-
-The PostgreSQL runners sanitize connection strings in logs, require explicit disposable-database confirmation, and attempt cleanup. Their artifacts are separate by design.
-
-### Release evidence verifier
-
-`scripts/release-gate99.mjs` verifies multiple independent evidence folders against the exact candidate fingerprint and run ID. It checks fixed counts (unit 1611, browser 261, rich 7, PostgreSQL 52), named required stages, disposable DB lifecycle, permission snapshot parity, and build/runtime version identity.
-
-It returns `AUTOMATED_QA_PASS` only for its exact evidence contract, while explicitly setting `formal_uat: NOT_RUN` and `release_accepted: false`. It is not a CI summary generator and cannot be used with partial evidence.
-
-## CP100H recommendation
-
-Use two layers; do not merge their meanings:
-
-1. **Per-run profile summary** — the existing profile-specific `SUMMARY.json` format remains authoritative for preflight, PostgreSQL and release evidence. Add no universal fields that would silently weaken current validators.
-2. **GitHub workflow envelope** — a small CI-generated `QA_SUMMARY.json` reports only the exact commit SHA, workflow/run metadata, profile, runner/toolchain and GitHub job/step conclusions, plus artifact names/URLs. It references the profile summary instead of copying or reinterpreting its assertions.
-
-The workflow envelope must distinguish:
-- `PASS`: the relevant GitHub job actually succeeded;
-- `FAIL`: a required step/job failed;
-- `BLOCKED`: a prerequisite prevented execution;
-- `NOT_RUN`: intentionally not selected.
-
-It must never set `release_accepted: true`. The envelope is a navigation/index layer, not a second release verifier.
-
-## Fast gate vs preflight: avoid duplicate compute
-
-The existing baseline workflow already runs targeted tests, Next build, HTTP smoke and TypeScript. The preflight runner executes all 1,611 unit tests, benchmark, and seed integrity. Running both on every push duplicates unit work.
-
-Recommended profiles:
-
-- **Fast baseline:** keep existing targeted tests + build + smoke + TypeScript. Add a compact workflow envelope only.
-- **Synthetic preflight:** opt-in/manual or batch-gate profile. Run `npm run qa:preflight` once, publish its `SUMMARY.json` and stage logs.
-- **Full regression:** run the existing consolidated regression only on explicit `[batch-gate]` / manual selection.
-- **PostgreSQL:** retain dedicated disposable DB workflows and their existing summaries.
-- **Windows standalone:** separate Windows runner; never infer it from Linux build success.
-
-## Exact-SHA and artifact rules
-
-- Every envelope and profile summary must record the exact `github.sha` being tested, not the mutable branch HEAD.
-- A run may reuse evidence only when exact SHA, toolchain, workflow profile and relevant artifact hashes match.
-- Upload summary/log artifacts with `if: always()`, but do not make absent success-only artifacts appear as PASS.
-- Never upload `.env*`, raw environment dumps, production data, DB credentials, session/MFA secrets or database dumps.
-- Summary artifacts are diagnostic evidence; no summary can authorize production, Commercial release, CP92 policy, or UAT.
-
-## Acceptance criteria for implementation
-
-- [x] Existing preflight schema and runner inspected.
-- [x] PostgreSQL summary writers and release verifier inspected.
-- [x] Duplicate full-suite execution identified.
-- [x] Distinction between workflow status and release evidence documented.
-- [ ] Implement the CI envelope in a separate PR/commit.
-- [ ] Validate it with a genuine Git push and observed Actions run.
-- [ ] Independently verify uploaded envelope and referenced artifacts for the exact SHA.
+1. Poll the exact implementation SHA's baseline workflow.
+2. If it fails, inspect only the failed job/step logs and fix the smallest demonstrated issue.
+3. If it succeeds, download and inspect `QA_SUMMARY.json`.
+4. Then add equivalent compact reporting to the PostgreSQL workflow only if its distinct matrix/artifact semantics are handled correctly; do not duplicate or mislabel its per-run database evidence.
 
 ## Release posture
 
-No application or workflow changes in this design checkpoint. CP92 remains policy-blocked; formal UAT remains NOT_RUN; Production and Commercial remain HOLD. No main merge or release authorization.
+No application source, financial logic, database schema, or production configuration changed. CP92 remains policy-blocked; formal UAT remains NOT_RUN; Production and Commercial remain HOLD. No main merge or release authorization.
