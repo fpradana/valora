@@ -34,8 +34,60 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci
-      - run: npm run ${{ matrix.runner }}
+      - name: Install dependencies
+        id: install
+        run: npm ci
+      - name: Run PostgreSQL QA profile
+        id: pg_runner
+        run: npm run ${{ matrix.runner }}
+      - name: Generate exact-SHA PostgreSQL QA envelope
+        if: always()
+        env:
+          INSTALL_RESULT: ${{ steps.install.outcome }}
+          PG_RESULT: ${{ steps.pg_runner.outcome }}
+          COMMIT_SHA: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUNNER_PROFILE: ${{ matrix.runner }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p .ci-evidence
+          node <<'NODE'
+          const fs = require('node:fs');
+          const status = value => value === 'success' ? 'PASS' : value === 'failure' ? 'FAIL' : value === 'skipped' ? 'NOT_RUN' : 'BLOCKED';
+          const gates = [
+            { name: 'dependency-install', result: process.env.INSTALL_RESULT || 'unknown', status: status(process.env.INSTALL_RESULT) },
+            { name: 'postgres-profile', result: process.env.PG_RESULT || 'unknown', status: status(process.env.PG_RESULT) }
+          ];
+          const overall = gates.some(g => g.status === 'FAIL') ? 'FAIL' : gates.some(g => g.status === 'BLOCKED') ? 'BLOCKED' : gates.every(g => g.status === 'PASS') ? 'PASS' : 'NOT_RUN';
+          const summary = {
+            schema_version: 1,
+            project: 'VALORA',
+            profile: 'postgres',
+            commit_sha: process.env.COMMIT_SHA,
+            branch: process.env.BRANCH,
+            workflow_run_id: process.env.RUN_ID,
+            workflow_run_attempt: Number(process.env.RUN_ATTEMPT),
+            matrix_runner: process.env.RUNNER_PROFILE,
+            job_status_at_summary_step: process.env.JOB_STATUS,
+            status: overall,
+            gates,
+            release_accepted: false,
+            note: 'Per-matrix-job evidence index only. Inspect the runner SUMMARY.json and PostgreSQL artifacts for detailed test evidence. This does not authorize release.'
+          };
+          if (!/^[a-f0-9]{40}$/.test(summary.commit_sha || '') || !summary.workflow_run_id) throw new Error('Invalid exact SHA/run identity');
+          fs.writeFileSync('.ci-evidence/QA_SUMMARY.json', JSON.stringify(summary, null, 2) + '\\n');
+          console.log(JSON.stringify(summary, null, 2));
+          NODE
+      - name: Upload PostgreSQL QA envelope
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: valora-postgres-qa-envelope-${{ strategy.job-index }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .ci-evidence/QA_SUMMARY.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Sanitized summaries
         if: always()
         run: find . -maxdepth 4 -path './QA_*_PG*/*/SUMMARY.json' -type f -exec cat {} +
