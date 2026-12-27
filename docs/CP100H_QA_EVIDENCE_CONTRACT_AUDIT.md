@@ -79,3 +79,17 @@ The artifact from run `52089420712` was downloaded and inspected:
 - Matrix runner list, PostgreSQL service, batch-gate trigger, and underlying test commands were not changed.
 - Implementation commits: `deaade421ba905894a7823b6c4ed1b78c18d62eb` (initial), `a0f8ffd0fddf0dabb41a1fe865e0bd7fb696fe94` (newline serialization correction).
 - No actual PostgreSQL workflow run observed yet. Validate with a genuine [batch-gate] push or manual mechanism only after reviewing the intended runtime cost; do not claim PASS based on static inspection.
+
+## CP100H validation — successful fast baseline
+
+Actual successful GitHub Actions run: [52089938978](https://github.com/fpradana/valora/actions/runs/52089938978), tested SHA `a0f8ffd0fddf0dabb41a1fe865e0bd7fb696fe94`.
+
+- Build job: SUCCESS (npm ci, targeted regression, Next production build, production HTTP smoke, TypeScript).
+- Full regression: SKIPPED intentionally (workflow input/commit marker not selected).
+- QA summary job: SUCCESS; artifact `valora-qa-summary-52089938978-1` uploaded.
+- Downloaded artifact ID `17967589221`; `QA_SUMMARY.json` exact commit SHA matched; envelope `status=PASS`, `full-regression=NOT_RUN`, `release_accepted=false`.
+- ZIP SHA-256: `e1b404fa912e9cf599c1921aabc984e8757e53bc3dd5ead421340587e3b3f49f`; extracted JSON SHA-256: `328d11541027e8bb1410efa5b0a6687cac301d6434094ca08c8a58b6102cd874`.
+
+## CP100I runtime validation trigger
+
+This documentation-only commit includes `[batch-gate]` intentionally. The baseline workflow ignores Markdown/docs changes, while the PostgreSQL batch workflow listens for the marker on the engineering branch. Expected execution: exactly the three existing PostgreSQL matrix profiles, with no baseline build and no full application regression. Inspect all three matrix jobs and their new envelope artifacts before marking CP100I validated.
