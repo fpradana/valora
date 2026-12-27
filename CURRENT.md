@@ -1,3 +1,15 @@
+## CP100B — local Windows runtime readiness & evidence preparation
+
+Base & tested SHA: `afda374b465fb37db634b656d75a46c191b5d5e9` (version `0.99.139-ui.22`, Node `v26.14.0`, Playwright `chromium-1259`). Executed actual local runtime checks on disposable synthetic datasets; sanitized evidence stored outside repo at `C:\Users\fprad\.gemini\antigravity\brain\5eb61c4b-7e38-44fb-9d42-9555cd18e9a2\scratch\cp100b-evidence\`.
+
+- PASS: `npm ls --depth=0`, `qa:syntax` 857/857, `tsc --noEmit`, `next build`, isolated `/api/v1/health`, `benchmark.mjs` (5000 tx, p50 `0.302ms`, p95 `1.088ms`), `validate-rich-seed.mjs` (102 tx, debit=credit `462798500`), `qa-security-json9991.mjs` 12/12 (cleanup PASS), `qa-rich-browser.mjs` 7/7 (0 errors).
+- Defect found & fixed (`scripts/qa-browser.mjs`): initial `qa-browser.mjs` run was **260/261 PASS** (0 errors). Sole failure `DEV9946` timed out clicking `Sembunyikan katalog` at `375x812` because CP98 intentionally auto-collapses the catalog at `<=767px`. Updated `DEV9946` to assert auto-collapse, reopen, manual hide, and reopen; re-verified `DEV9946` PASS and `qa:syntax` 857/857.
+- Known Windows CRLF defect (not patched here): unit/HTTP suite **1609/1611 PASS** (0 skipped/cancelled); both failures (`theme-consolidation`, `theme-isolation`) are raw byte-hash mismatch on untouched `app/classic/beta-feedback.jsx` (git LF blob matches expected `f300fff6...` exactly; repo lacks `.gitattributes` and local `core.autocrlf=true`). Also affects local Windows `candidateFingerprint()` parity vs Linux CI.
+- BLOCKED locally: PostgreSQL 51-case, migration replay, backup/restore, and scale suites (PG 19 installed, no `VALORA_PG_QA_ADMIN_URL`/`DATABASE_URL` in env).
+- NOT_AVAILABLE: Windows installer pipeline (no Inno/NSIS/WiX/electron-builder; only source ZIP packager `.github/scripts/package-cp99e.mjs` and `.cmd`/`.ps1` launchers).
+- NOT_RUN: 188 manual acceptance, 218 formal UAT. CP92 remains policy-blocked. Production/Commercial HOLD; no main merge.
+- Next: add `.gitattributes` LF policy for candidate/frozen files (bounded CP100C), verify `[batch-gate]` CI after `scripts/qa-browser.mjs` fix, and execute disposable PG 51/backup/scale when local PG admin env is provided.
+
 # CP99F — engineering packaging handoff
 
 Muse packaging source 035b201652a16d1f1367b1cd452da7bf1e5d97ff, run 51986458055 SUCCESS independently checked in CI logs. Artifact 17927530294 (30-day retention). Candidate 1030 files / 8039934 bytes; fingerprint 8fbd60a43e9d27d89e80fddbb4f0e50c1e6ae67d0e7a740d63daed2a67adc72f; ZIP 2386951 bytes SHA256 834938953666d2377065cafd2906fd0d955c43f3bb0d01f4c71491ccb13486df. Independent download/hash NOT_RUN. Instant provenance hardening a932cdd9da659c34b5cd8ee182b26dc16a2f7e3e pins source digest; packaging rerun pending verification. No application source changes. Windows installer and formal UAT NOT_RUN; CP92 policy-blocked; Commercial/Production HOLD.
