@@ -50,3 +50,23 @@ The initial Actions lookup returned baseline run `52089420712` queued and Postgr
 ## Release posture
 
 No application source, financial logic, database schema, or production configuration changed. CP92 remains policy-blocked; formal UAT remains NOT_RUN; Production and Commercial remain HOLD. No main merge or release authorization.
+
+## Follow-up: cancellation root cause and cost-control correction
+
+The first actual Actions run (`52089420712`, tested SHA `b16cb3b0ee74ea5fe70b6aae4c31f71166991aea`) reached the summary job and successfully uploaded its artifact, but the baseline build was cancelled during `npm ci`. The job log shows the cancellation explicitly; the final artifact correctly reported `BLOCKED`, not PASS. Regression was intentionally `NOT_RUN`.
+
+The likely operational cause is a later push to the same branch while the workflow's existing `cancel-in-progress: true` concurrency group was active. Several documentation checkpoint commits followed immediately after the workflow commit. This is consistent with the timing, but GitHub's log does not identify the exact cancelling event, so it remains a strong inference rather than a proven actor.
+
+Correction committed in `696ee670f9756dbe8a3eaccce92776e6a8079f95`:
+- Added `paths-ignore: ['**/*.md', 'docs/**']` to baseline push trigger.
+- Documentation-only checkpoint updates no longer start/cancel the compute-heavy baseline.
+- Workflow/config/source changes still trigger CI.
+- Kept `cancel-in-progress: true` so genuinely superseded code pushes can cancel stale runs and save runner cost.
+
+Important: GitHub Actions was not observed for the correction commit. The GitHub Contents API write did not produce an observable new push run in the current connector query; a genuine Git push or manual workflow dispatch is still required to validate it.
+
+The artifact from run `52089420712` was downloaded and inspected:
+- Artifact ID: `17967649501`
+- SHA-256: `10e002e7e24027ab00a62194e560f3506d768598b686b8e2c9f94e3cee19fe23`
+- Exact commit SHA matched `b16cb3b0ee74ea5fe70b6aae4c31f71166991aea`.
+- Status `BLOCKED`; build cancelled, regression `NOT_RUN`; `release_accepted=false`.
