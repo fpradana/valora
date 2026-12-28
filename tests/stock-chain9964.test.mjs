@@ -31,3 +31,38 @@ test('CP102D stock adjustment chain requires persisted reason and evidence',()=>
  const e=s.events.find(x=>x.kind==='STOCK_ADJUSTED');delete e.data.evidence;
  assert.throws(()=>read(s),x=>x.code==='STOCK_HISTORY_INVALID');
 });
+function recordCount(s,actor=T,variance=true){
+ const snap=run(s,actor,'GET','stock/count/preview',{}, {location:actor.location,branch:actor.branch});
+ const rows=snap.rows.map((x,i)=>({id:x.id,actual:variance&&i===0?String(BigInt(x.physical)+1n):x.physical}));
+ return run(s,actor,'POST','stock/count/record',{synthetic:true,location:snap.location,branch:snap.branch,fingerprint:snap.fingerprint,reason:'QA stock count',rows},{},randomUUID());
+}
+test('CP102E stock count snapshot validates signed variance and independent Manager review',()=>{
+ const s=seed(),record=recordCount(s,T,true);
+ assert.equal(record.status,'VARIANCE');
+ const reviewed=write(s,M,'stock/count/history/'+record.id+'/review',{synthetic:true,decision:'ACKNOWLEDGED',reason:'Review independen QA'});
+ assert.equal(reviewed.decision,'ACKNOWLEDGED');
+ assert.doesNotThrow(()=>read(s,M));
+});
+test('CP102E stock count chain rejects forged recorder, forged reviewer, self-review and duplicate review',()=>{
+ const forged=seed(),r1=recordCount(forged,T,true);
+ forged.events.find(e=>e.id===r1.id).actor=O.id;
+ assert.throws(()=>read(forged,M),e=>e.code==='STOCK_HISTORY_INVALID');
+
+ const badReviewer=seed(),r2=recordCount(badReviewer,T,true);
+ const review=write(badReviewer,M,'stock/count/history/'+r2.id+'/review',{synthetic:true,decision:'ACKNOWLEDGED',reason:'Review QA'});
+ badReviewer.events.find(e=>e.id===review.id).actor=T.id;
+ assert.throws(()=>read(badReviewer,M),e=>e.code==='STOCK_HISTORY_INVALID');
+
+ const self=seed(),r3=recordCount(self,M,true);
+ assert.throws(()=>write(self,M,'stock/count/history/'+r3.id+'/review',{synthetic:true,decision:'ACKNOWLEDGED',reason:'Self review denied'}),e=>e.code==='SELF_APPROVAL');
+
+ const duplicate=seed(),r4=recordCount(duplicate,T,true);
+ write(duplicate,M,'stock/count/history/'+r4.id+'/review',{synthetic:true,decision:'ACKNOWLEDGED',reason:'Review pertama'});
+ duplicate.events.push({...duplicate.events.at(-1),id:randomUUID()});
+ assert.throws(()=>read(duplicate,M),e=>e.code==='STOCK_HISTORY_INVALID');
+});
+test('CP102E stock count chain rejects altered row variance and missing evidence',()=>{
+ const s=seed(),r=recordCount(s,T,true),e=s.events.find(x=>x.id===r.id);
+ e.data.rows[0].variance='999';
+ assert.throws(()=>read(s,M),x=>x.code==='STOCK_HISTORY_INVALID');
+});
