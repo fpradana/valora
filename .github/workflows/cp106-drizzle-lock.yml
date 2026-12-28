@@ -1,0 +1,32 @@
+name: CP106 Drizzle lock candidate
+on:
+  push:
+    branches: ['work/cp101-release-readiness']
+    paths: ['.github/workflows/cp106-drizzle-lock.yml']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --package-lock-only --ignore-scripts --save-exact drizzle-orm@0.45.4
+      - run: |
+          node -e 'const p=require("./package-lock.json"); if(p.packages["node_modules/drizzle-orm"].version!=="0.45.4")process.exit(1); console.log(JSON.stringify(p.packages["node_modules/drizzle-orm"]))'
+          git diff --stat
+          git diff -- package.json package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp106-drizzle-lock-candidate
+          path: |
+            package.json
+            package-lock.json
