@@ -42,3 +42,8 @@ test('CP103A cross-domain cash/stock proof rejects forged, inactive, foreign and
  inactiveMaker.accounts.root.active=false;
  assert.equal(operationallyReconciled(inactiveMaker,inactiveMaker.transactions[0]),false);
 });
+test('CP103A operational proof rejects SuperAdmin maker account scope drift',()=>{
+ const s=fixture();complete(s);
+ s.accounts.root.branch='TGR';
+ assert.equal(operationallyReconciled(s,s.transactions[0]),false);
+});
