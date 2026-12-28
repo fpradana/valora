@@ -38,3 +38,19 @@ test('CP104A snapshot history and detail preserve actor, role, tenant and branch
  err(()=>get(s,{...M,tenant:'demo-b'},'reports/snapshots/'+snap.id),'NOT_FOUND');
  assert.equal(get(s,{...M,id:'manager-other'},'reports/snapshots').length,0);
 });
+test('CP104B newly saved snapshots seal source time and all envelope identity metadata',()=>{
+ const s=seed();seedHistory(s);const snap=save(s,M,preview(s,M,'SUMMARY'));
+ assert.equal(snap.envelope_version,1);assert.match(snap.envelope_hash,/^[a-f0-9]{64}$/);assert.ok(validStoredReport(snap));
+ for(const mutate of [
+  x=>x.as_of='2020-01-01T00:00:00.000Z',
+  x=>x.label='Rewritten report label',
+  x=>x.actor='manager-forged',
+  x=>x.tenant='demo-b',
+  x=>x.scope='["Manager","TGR",null]',
+  x=>x.at='2020-01-01T00:00:00.000Z',
+  x=>x.note='Rewritten report note',
+  x=>x.envelope_hash='0'.repeat(64)
+ ]){const forged=structuredClone(snap);mutate(forged);assert.equal(validStoredReport(forged),false);}
+ const policyOnly=structuredClone(snap);policyOnly.internal_export=!policyOnly.internal_export;
+ assert.equal(validStoredReport(policyOnly),true,'export capability is checked by current role/report policy, not the content seal');
+});
