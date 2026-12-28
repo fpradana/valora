@@ -25,4 +25,5 @@ test('CP101D orphan dispatch/receipt events cannot report a healthy inventory ch
  assert.ok(result(received,dst).issues.some(x=>x.code==='ORPHAN_TRANSFER_EVENT'));
  assert.equal(receivedResult.transfers.length,0);
  assert.ok(validInventoryChain(receivedResult));
+ const forged=structuredClone(receivedResult);delete forged.positions.find(x=>x.issues.some(i=>i.code==='ORPHAN_TRANSFER_EVENT')).issues.find(i=>i.code==='ORPHAN_TRANSFER_EVENT').transfer_id;assert.equal(validInventoryChain(forged),false);
 });
