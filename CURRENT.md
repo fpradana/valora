@@ -1,3 +1,12 @@
+# VALORA — CP105A/CP105B verified; CP106 active
+
+- Exact candidate `78a7948706aaf5d132e74b39dcd5d43aefe5677b`: 1641/1641 regression, zero failures/skips, build and QA summary PASS. [Baseline](https://github.com/fpradana/valora/actions/runs/52340416608).
+- PostgreSQL matrix 3/3 PASS, CP91 profile 12/12, DEV29 competing settlements/handover and DEV96 late SQL rollback 2/2, zero skips; recovery checksum, migration and cleanup PASS. [PG](https://github.com/fpradana/valora/actions/runs/52340416636).
+- CP105A and CP105B synthetic runtime exit evidence verified. No production recovery or release claim.
+- CP106 active: security and financial integrity, no unresolved critical/high findings with runtime evidence.
+- Production/Commercial HOLD. Scope frozen; no main merge, deployment, real data/funds or policy invention.
+
+## Previous evidence
 # VALORA — CP105 runtime evidence verified; concurrency exit review active
 
 - Candidate `8ccb1acc8361c7db80942fcee08db5d45b4cf3ce`: baseline 1641/1641 PASS, zero failures/skips, build and QA summary PASS. [CI](https://github.com/fpradana/valora/actions/runs/52335214277).
