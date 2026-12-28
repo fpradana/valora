@@ -139,3 +139,11 @@ test('CP103C duplicate variance review cannot satisfy a single reconciliation de
  assert.equal(p(s).status,'MISMATCH');
  assert.ok(validCashChain(read(s)));
 });
+test('CP103C variance review must follow a nonzero recorded discrepancy',()=>{
+ const s=seed(),r=recon(s,String(BigInt(cash(s).amount)+25n));
+ write(s,M,'cash/reconciliations/'+r.id+'/review',{synthetic:true,decision:'ACKNOWLEDGED',reason:'Reviewed discrepancy'});
+ const e=s.events.find(x=>x.kind==='CASH_VARIANCE_REVIEWED');
+ s.reconciliations.find(x=>x.id===r.id).variance_idr='0';
+ assert.ok(p(s).issues.some(x=>x.code==='RECONCILIATION_MISMATCH'&&x.reference===e.id));
+ assert.equal(p(s).status,'MISMATCH');
+});
