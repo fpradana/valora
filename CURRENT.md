@@ -1,13 +1,14 @@
-# VALORA — CP104A — report snapshot envelope integrity (verified)
+# VALORA — CP104B — immutable report snapshot envelope seal (verified)
 
-- Branch `work/cp101-release-readiness`; exact candidate `f489545d6cba9a5e44794177d0f65827dc9b705e`.
+- Branch `work/cp101-release-readiness`; exact code/test candidate `539c435ac4226b8a95db17bf58f9c601d10024ff`.
 - CP103D verified baseline: 58/58 targeted; 1,637/1,637 consolidated regression; build, HTTP smoke, TypeScript, QA artifact PASS; PostgreSQL matrix 3/3 PASS.
-- CP104A closes read-path asymmetry: snapshot history listing and detail lookup both validate stored report content plus envelope metadata (canonical report label, tenant/actor/scope, INTERNAL_SNAPSHOT status, BLOCKED_POLICY official status, canonical ISO timestamp).
-- Export authorization remains a separate gate: integrity validation does not replace role/report catalog policy. Export endpoint still requires stored internal_export AND current catalog authorization; Compliance beta-export remains watermarked/synthetic-only.
-- Adversarial tests cover tampered label, report rows, timestamp, official status, malformed export flag, status, and actor/tenant/branch isolation; failed reads do not mutate audit events.
-- Exact candidate full baseline 52325609822 SUCCESS: consolidated regression 1,639/1,639 PASS; build, targeted checks, Production HTTP smoke, TypeScript, QA summary artifact PASS. [Baseline](https://github.com/fpradana/valora/actions/runs/52325609822).
-- PostgreSQL matrix 52325609802 SUCCESS 3/3: BANK84, RBAC74, CP89/CP91. [PostgreSQL gate](https://github.com/fpradana/valora/actions/runs/52325609802).
-- One intermediate regression failure was a test-fixture defect (tamper test attempted to mutate row zero of an empty report). Fixture now seeds history; final 1,639/1,639 passes.
+- CP104A: history listing and detail lookup both validate snapshot content and envelope metadata (canonical report label, tenant/actor/scope, status, official policy marker, canonical snapshot timestamp). Failed reads do not mutate events.
+- CP104B: newly created snapshots now carry `envelope_version=1` and SHA-256 `envelope_hash` over canonical snapshot envelope/content metadata, including source `as_of`, report label, identity/scope, note, filter, metrics, columns/rows, preview hash and snapshot timestamp. JSON key reordering is canonicalized.
+- `internal_export` is deliberately excluded from content seal: it is a capability/policy field, not report content. Export still requires both stored capability and current role/report catalog authorization; a stored flag cannot unlock restricted Compliance reports. Beta export remains synthetic-only and watermarked.
+- Legacy snapshots without envelope fields remain readable under their prior fingerprint/metadata checks; newly saved snapshots are sealed. Backup validation also invokes the stored snapshot validator.
+- Adversarial tests cover row/label/as_of/note/actor/tenant/scope/timestamp/status/hash tampering, malformed flags, legacy compatibility, export policy separation and actor/tenant/branch isolation.
+- Exact candidate full baseline 52326770076 SUCCESS: consolidated regression 1,640/1,640 PASS; build, targeted checks, Production HTTP smoke, TypeScript, QA summary artifact PASS. [Baseline](https://github.com/fpradana/valora/actions/runs/52326770076).
+- PostgreSQL matrix 52326769991 SUCCESS 3/3 (BANK84, RBAC74, CP89/CP91). [PostgreSQL gate](https://github.com/fpradana/valora/actions/runs/52326769991).
 - No main merge/deployment, real data/funds, policy invention or demo. Production/Commercial HOLD.
-- Next: CP104B source-to-snapshot consistency and row/metric reconciliation; CP104C export content and authorization adversarial coverage.
+- Next: CP104C adversarial export payload/authorization coverage; CP105 PostgreSQL concurrency, backup/restore and recovery.
 - Release gates remain open: 188 manual, 218 UAT, 10 hosting, deployed preview/DB, Windows installer lifecycle, approved financial policy.
