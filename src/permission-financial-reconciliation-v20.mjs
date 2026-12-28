@@ -37,7 +37,7 @@ export function validMakerSettlement(s,t,pay){
 }
 function inspectEvidence(s,t){
  if(!t||s.transactions.filter(x=>x.id===t.id).length!==1||t.workflow!=='FINANCIAL_REVIEW'||t.journal!=='PENDING_POLICY'||t.payment!=='VERIFIED'||t.physical!=='HANDED_OVER'||t.review!=='APPROVED'||t.documents!=='COMPLETE_DEMO'||t.scenario!=='REVIEW'||t.representation!=='SELF'||t.import_group_id||t.tkm_active!==false||!Array.isArray(t.tkm_indicators)||t.tkm_indicators.length||!['BNS','BNB'].includes(t.direction)||!positive(t.total_idr)||!Number.isSafeInteger(t.version))return null;
- const maker=account(s,t.creator);if(!maker||maker.tenant!==t.tenant||maker.role!=='SuperAdmin')return null;
+ const maker=account(s,t.creator);if(!maker||maker.active!==true||maker.tenant!==t.tenant||maker.role!=='SuperAdmin'||!inScope(maker,t))return null;
  const customer=s.customers.filter(c=>c.id===t.customer_id&&c.tenant===t.tenant&&c.branch===t.branch);if(customer.length!==1||customer[0].synthetic!==true)return null;
  const shifts=s.shifts.filter(x=>x.id===t.shift_id);if(shifts.length!==1||!same(shifts[0],t)||shifts[0].operator!==t.creator)return null;
  if(!Array.isArray(t.lines)||t.lines.length!==1||!Array.isArray(t.legs)||t.legs.length!==1)return null;
@@ -46,7 +46,8 @@ function inspectEvidence(s,t){
  const events=s.events.filter(e=>e.transaction_id===t.id&&e.tenant===t.tenant&&['REVIEW_DECISION','SETTLEMENT_RECORDED','PHYSICAL_RECORDED'].includes(e.kind));
  if(events.length!==3||events.some(e=>!same(e,t))||new Set(events.map(e=>e.id)).size!==3)return null;
  const review=events.find(e=>e.kind==='REVIEW_DECISION'),pay=events.find(e=>e.kind==='SETTLEMENT_RECORDED'),hand=events.find(e=>e.kind==='PHYSICAL_RECORDED');
- if(!review||!pay||!hand||!review.actor||review.actor===t.creator||review.data?.decision!=='APPROVE'||pay.actor!==t.creator||hand.actor!==t.creator||pay.data?.leg_id!==leg.id||pay.data?.method!==leg.method||pay.data?.amount_idr!==t.total_idr||!text(pay.data?.evidence)||!text(hand.data?.evidence)||hand.data?.direction!==t.direction)return null;
+ const reviewer=review?account(s,review.actor):null;
+ if(!review||!pay||!hand||!reviewer||reviewer.active!==true||reviewer.role!=='Manager'||reviewer.tenant!==t.tenant||!inScope(reviewer,t)||review.actor===t.creator||review.data?.decision!=='APPROVE'||pay.actor!==t.creator||hand.actor!==t.creator||pay.data?.leg_id!==leg.id||pay.data?.method!==leg.method||pay.data?.amount_idr!==t.total_idr||!text(pay.data?.evidence)||!text(hand.data?.evidence)||hand.data?.direction!==t.direction)return null;
  const times=[review,pay,hand].map(e=>Date.parse(e.at));if(times.some(v=>!Number.isFinite(v))||times[0]>times[1]||times[1]>times[2])return null;
  if(!validMakerSettlement(s,t,pay))return null;
  const moves=hand.data.stock_movements;if(!Array.isArray(moves)||moves.length!==1||moves[0].rate_id!==l.rate_id||moves[0].pieces!==l.pieces||!validMovementEffect(moves[0],hand.kind,t.direction,l.pieces))return null;
