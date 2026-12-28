@@ -71,3 +71,22 @@ test('CP102E stock count chain binds every row to immutable snapshot fingerprint
  e.data.rows[0].currency='ZZZ';
  assert.throws(()=>read(s,M),x=>x.code==='STOCK_HISTORY_INVALID');
 });
+test('CP102F transfer dispatch requires canonical in-scope Manager/Admin maker',()=>{
+ for(const patch of [{tenant:'demo-b'},{branch:'TGR'},{role:'Teller'}]){
+  const s=seed(),p=pos(s),tr=transfer(s,p);
+  Object.assign(s.accounts[M.id],patch);
+  const row=read(s).transfers.find(x=>x.id===tr.id);
+  assert.equal(row.status,'MISMATCH');
+  assert.ok(row.issues.includes('DISPATCH_EVENT'));
+ }
+});
+test('CP102F transfer receipt requires canonical in-scope independent receiver',()=>{
+ for(const patch of [{tenant:'demo-b'},{branch:'TGR'},{role:'Teller'}]){
+  const s=seed(),p=pos(s),tr=transfer(s,p);
+  write(s,A,'stock-transfers/'+tr.id+'/receive',{evidence:'DEMO'});
+  Object.assign(s.accounts[A.id],patch);
+  const row=read(s).transfers.find(x=>x.id===tr.id);
+  assert.equal(row.status,'MISMATCH');
+  assert.ok(row.issues.includes('RECEIPT_EVENT'));
+ }
+});
