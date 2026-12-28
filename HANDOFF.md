@@ -1,3 +1,9 @@
+## CP100J-A — engineering preview origin guard (development HOLD)
+
+- Branch `work/cp100g-ci-architecture`; base `5850d086f8191292ed4e061db725d3efb70c92f5`; tested implementation `32767c83dec1d124c8618461dc50d0137adeec3f`. `src/request-security.mjs` preserves loopback behavior, non-loopback allowed only for `VERCEL_ENV=preview` with valid explicitly configured comma-separated exact HTTPS `VALORA_PREVIEW_ORIGINS`. URL/Host match, forwarded host/protocol corroboration only; preview mutations require exact Origin and same-origin Fetch Metadata. Missing/malformed allowlist, other deployment, HTTP, foreign origin, spoofing and production rejected. No auth/RBAC/financial/schema/dependency/deployment changes.
+- Expanded `tests/backlog73.test.mjs` existing DEV73 HTTP origin test (unchanged total count), with secure preview login/session, negative requests and unchanged state on denial. Targeted 27/27, isolated JSON HTTP security 12/12 cleanup PASS, full regression 1611/1611, syntax 859/859, TypeScript and build PASS. Initial full run 1609/1611 failed fingerprint checks while test was edited; stable rerun PASS, no assertions weakened. Evidence `D:/AI/Sandbox/cp100ja-targeted-final.tap`, `cp100ja-security-http/SUMMARY.json`, `cp100ja-unit-final.log`, `cp100ja-syntax.log`, `cp100ja-tsc.log`, `cp100ja-build.log`.
+- Actual Vercel preview NOT_RUN; no env secret/configuration or deployment change. Require Preview-scope exact allowed origins and actual runtime verification; no wildcard or public environment variable. Batch CI pending; CP100I prior runtime evidence remains pending. CP92 blocked, formal UAT NOT_RUN, Production/Commercial HOLD; no main merge.
+
 ## CP100I — PostgreSQL matrix QA envelope
 
 - Workflow `.github/workflows/valora-postgres-batch.yml` now writes one exact-SHA `QA_SUMMARY.json` per matrix job, including install and runner outcomes. Uploads uniquely named 14-day artifacts.
