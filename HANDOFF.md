@@ -1,3 +1,14 @@
+## CP104A — report snapshot envelope integrity (verified)
+
+- Exact candidate `f489545d6cba9a5e44794177d0f65827dc9b705e` on `work/cp101-release-readiness`.
+- Snapshot history listing and detail reads now share content + envelope validation: canonical label, actor/tenant/scope, status, official policy marker and canonical ISO timestamp.
+- Export authorization remains separate: stored flag alone never authorizes; endpoint also checks current role/report catalog. Compliance beta-export remains synthetic-only/watermarked.
+- Negative tests cover altered label/rows/timestamp/official status/malformed export flag/status and actor/tenant/branch isolation. Failed reads do not append audit events.
+- Full baseline 52325609822 PASS: 1,639/1,639 regression, build, HTTP smoke, TypeScript and QA summary PASS.
+- PostgreSQL matrix 52325609802 PASS 3/3 (BANK84, RBAC74, CP89/CP91).
+- Intermediate test-fixture failure corrected by seeding history; final full regression is green.
+- No main merge/deployment. Production/Commercial HOLD.
+
 ## CP104A — report snapshot envelope integrity
 
 - Code/test candidate `4d00e8fad73365f1c9794cccc042e4e8458032ea` on `work/cp101-release-readiness`.
