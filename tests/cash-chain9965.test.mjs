@@ -70,3 +70,10 @@ test('CP102B shift chain rejects close event attributed to an unrelated teller',
  assert.ok(a.issues.some(x=>x.code==='SHIFT_MISMATCH'&&x.reference===closeEvent.id));
  assert.ok(validCashChain(read(s)));
 });
+test('CP102B shift close cannot be attributed to an out-of-scope Manager',()=>{
+ const s=seed(),sh=open(s);close(s,sh);
+ const closeEvent=s.events.find(e=>e.kind==='SHIFT_CLOSED');
+ s.accounts[M.id].tenant='demo-b';
+ closeEvent.actor=M.id;
+ assert.ok(p(s).issues.some(x=>x.code==='SHIFT_MISMATCH'&&x.reference===closeEvent.id));
+});
