@@ -77,3 +77,9 @@ test('CP102B shift close cannot be attributed to an out-of-scope Manager',()=>{
  closeEvent.actor=M.id;
  assert.ok(p(s).issues.some(x=>x.code==='SHIFT_MISMATCH'&&x.reference===closeEvent.id));
 });
+test('CP102B scoped Manager is an authorized independent shift closer',()=>{
+ const s=seed(),sh=open(s);
+ write(s,M,'shifts/'+sh.id+'/close',{actual_idr:cash(s).amount});
+ assert.equal(p(s).status,'CHAIN_MATCH');
+ assert.ok(validCashChain(read(s)));
+});
