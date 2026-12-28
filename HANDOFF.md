@@ -1,3 +1,13 @@
+## CP101B — cash ledger semantic integrity (CI pending)
+
+- Branch `work/cp101-release-readiness`; base CP101A docs branch; candidate `d9d126b8f77a029041bef4c1271e0e5ec83bef68`.
+- Finding: `cashChain` previously checked one CASH_PHYSICAL line, balanced totals, delta and two-line shape, but did not validate the counterpart account or ledger policy. A tampered clearing account could pass cash-chain integrity.
+- Change: `src/cash-chain9965.mjs` now validates exact debit/credit counterpart accounts derived from existing writers in `src/finance.mjs`, exact amount, and `SIMULATION_CLEARING_ONLY` policy for cash deposits/withdrawals and cash settlement events. No accounting policy, posting semantics, mutation formula, schema or UI changed.
+- Regression: `tests/cash-chain9965.test.mjs` adds negative cases for altered deposit clearing account, BNS/BNB settlement counterpart, and altered policy. Test has been added to baseline targeted gate.
+- CI workflows now include this branch. Baseline run 52272634202 and PostgreSQL matrix run 52272634285 are queued on exact candidate SHA; no PASS claim until completed.
+- No main merge/deployment, real data/funds, production config or credentials. Demo remains parked. CP92 and formal release gates unchanged.
+- Next: inspect CI exact-SHA; address failures. Then continue with cash-chain shift/settlement invariants and a bounded negative-test batch.
+
 ## CP101A — release blocker audit (development HOLD)
 
 - Branch `work/cp101-release-readiness`; base `94eaedbd4809432f16129513e20f8710dc8a905b`; audit doc `docs/CP101A_RELEASE_BLOCKER_AUDIT.md`.
