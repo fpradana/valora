@@ -1,3 +1,13 @@
+## CP102D — stock adjustment authorization and evidence (CI pending)
+
+- Branch `work/cp101-release-readiness`; candidate `2f5daefcffeb83acb86b413362c87f378cd82c0b`.
+- Inventory chain now validates canonical actor account and tenant/branch/location scope for snapshot-backed `STOCK_ADJUSTED` events; actor must be Manager/Admin. Persisted reason and evidence must both be nonempty and within 200 chars.
+- Added negative tests for forged Teller actor, out-of-scope Manager and missing evidence. Stock-chain tests now initialize canonical demo accounts via `initAuth(baseSeed())`, matching production state.
+- CP102B/C cash-chain validates shift opener account scope and closer authorization; test fixture corrected to initialize canonical auth accounts.
+- Earlier CI 52273961098: 38/42 passed; four failures were caused by missing `s.accounts` in unit fixture. CP101D orphan transfer fail-closed test passed. No production guard was relaxed.
+- Prior baseline 52275736730 and PG 52275763349 do not include CP102D. Latest exact-SHA CI pending after marker commit.
+- No main merge/deployment, real data/funds, policy invention or demo. Production/Commercial HOLD.
+
 ## CP102C — shift identity and scope integrity (fresh CI pending)
 
 - Branch `work/cp101-release-readiness`; latest source/test candidate `eedccfe543dccb29b70e09292d840227a5abdc56`.
