@@ -51,3 +51,13 @@ test('CP101E orphan cash funding ledger cannot disappear when both movement and 
  const forged=structuredClone(read(s));forged.positions[0].issues[0].code='UNKNOWN';
  assert.equal(validCashChain(forged),false);
 });
+test('CP101E duplicate cash ledger rows cannot be treated as one valid posting',()=>{
+ const s=seed();move(s,'100','DEPOSIT');
+ const event=s.events.find(e=>e.kind==='CASH_DEPOSIT');
+ const original=s.ledger_entries.find(x=>x.event_id===event.id);
+ s.ledger_entries.push({...structuredClone(original),id:randomUUID()});
+ const a=p(s);
+ assert.equal(a.status,'MISMATCH');
+ assert.ok(a.issues.some(x=>x.code==='LEDGER_MISMATCH'&&x.reference===event.id));
+ assert.ok(validCashChain(read(s)));
+});
