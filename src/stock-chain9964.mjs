@@ -20,6 +20,28 @@ export function scopedInventoryChain(s,u){
   requireThat(actor&&['Manager','Admin'].includes(actor.role)&&inScope(actor,e),'STOCK_HISTORY_INVALID','Aktor penyesuaian stok tidak memiliki kewenangan atau scope yang valid.',409);
   requireThat(typeof d.reason==='string'&&d.reason.trim().length>0&&d.reason.length<=200&&typeof d.evidence==='string'&&d.evidence.trim().length>0&&d.evidence.length<=200,'STOCK_HISTORY_INVALID','Alasan atau bukti penyesuaian stok tidak valid.',409);
  }
+ const countRecords=s.events.filter(e=>inScope(u,e)&&e.kind==='STOCK_COUNT_RECORDED');
+ const countById=new Map();
+ for(const e of countRecords){
+  const a=s.accounts?.[e.actor],d=e.data||{},rows=d.rows;
+  requireThat(a&&['Teller','Manager','Admin'].includes(a.role)&&inScope(a,e),'STOCK_HISTORY_INVALID','Aktor stock count tidak memiliki akun atau scope yang valid.',409);
+  requireThat(typeof d.fingerprint==='string'&&/^[a-f0-9]{64}$/.test(d.fingerprint)&&typeof d.reason==='string'&&d.reason.trim().length>0&&d.reason.length<=200&&Array.isArray(rows)&&rows.length>0&&rows.length<=100,'STOCK_HISTORY_INVALID','Snapshot stock count tidak valid.',409);
+  const ids=new Set();
+  for(const row of rows){
+   const p=s.stock.find(x=>x.id===row.id&&inScope(u,x)&&x.branch===e.branch&&x.location===e.location);
+   requireThat(p&&!ids.has(row.id)&&uint(row.physical)&&uint(row.reserved)&&uint(row.actual)&&uint(row.variance)&&BigInt(row.physical)>=BigInt(row.reserved)&&BigInt(row.actual)-BigInt(row.physical)===BigInt(row.variance),'STOCK_HISTORY_INVALID','Baris stock count tidak valid.',409);
+   ids.add(row.id);
+  }
+  requireThat(['MATCHED','VARIANCE'].includes(d.status)&&((rows.some(x=>x.variance!=='0'))===(d.status==='VARIANCE')),'STOCK_HISTORY_INVALID','Status stock count tidak konsisten.',409);
+  requireThat(!countById.has(e.id),'STOCK_HISTORY_INVALID','ID stock count duplikat.',409);countById.set(e.id,e);
+ }
+ const reviewed=new Set();
+ for(const e of s.events.filter(e=>inScope(u,e)&&e.kind==='STOCK_COUNT_REVIEWED')){
+  const a=s.accounts?.[e.actor],d=e.data||{},record=countById.get(d.count_id);
+  requireThat(a&&['Manager','Admin'].includes(a.role)&&inScope(a,e)&&record&&record.actor!==e.actor&&record.data.status==='VARIANCE'&&record.branch===e.branch&&record.location===e.location,'STOCK_HISTORY_INVALID','Review stock count tidak memiliki reviewer atau referensi yang valid.',409);
+  requireThat(!reviewed.has(d.count_id)&&['ACKNOWLEDGED','RECOUNT_REQUIRED'].includes(d.decision)&&typeof d.reason==='string'&&d.reason.trim().length>0&&d.reason.length<=200,'STOCK_HISTORY_INVALID','Keputusan review stock count tidak valid atau berulang.',409);
+  reviewed.add(d.count_id);
+ }
  const positions=s.stock.filter(p=>inScope(u,p));
  const byId=new Map(positions.map(p=>[p.id,p]));
  const byScope=new Map();for(const p of positions){const k=key(p.tenant,p.branch,p.location);if(!byScope.has(k))byScope.set(k,[]);byScope.get(k).push(p);}
