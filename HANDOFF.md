@@ -1,3 +1,13 @@
+## CP101A — release blocker audit (development HOLD)
+
+- Branch `work/cp101-release-readiness`; base `94eaedbd4809432f16129513e20f8710dc8a905b`; audit doc `docs/CP101A_RELEASE_BLOCKER_AUDIT.md`.
+- Verified exact-SHA Actions baseline 52257682476 SUCCESS and PostgreSQL batch 52257682440 SUCCESS. PostgreSQL matrix jobs RBAC74, BANK84, CP89–91 all SUCCESS. These are legacy profiles, not full CP100 PostgreSQL runtime coverage. QA artifacts exist; their JSON contents were not independently inspected.
+- Reconfirmed 188 manual acceptance = 0/188 actual; 103 partial-step reviews; 218 UAT NOT_RUN; 10 hosting checks NOT_RUN. Beta release gate requires all manual/UAT/hosting rows, same-run automated QA and security evidence.
+- CP100J-B local evidence remains historical: 1,611/1,611 unit, 859/859 syntax, TypeScript/build, disposable PG19 migration/health/shutdown PASS. Deployed Vercel preview and actual remote DB connectivity NOT_RUN. CP100F Windows proof is engineering-only; installer/service/clean-VM/signing/ACL/DPAPI/upgrade/rollback/uninstall not accepted.
+- CP90 financial contract is explicitly a proposal, not approved accounting policy. Final posting, HPP/COA, partial/mixed settlement and correction execution remain blocked pending authorized policy. Do not invent policy.
+- No app code, migrations, tests, security settings, deployment configuration, production data or main branch changed. Demo PR remains parked; no merge/deployment.
+- Next: CP101B policy-independent end-to-end trace of cash requests/approval, shift close/release, BNS/BNB settlement and stock/ledger invariants. Implement only the highest-risk verified engineering defect; add negative tests and run exact-SHA CI. Stop if correctness depends on unresolved policy.
+
 ## CP100J-B — remote persistent storage enforcement (development HOLD)
 
 - Branch `work/cp100g-ci-architecture`; base `f5cb25d5c93f57ac7fa92ebd8f14d09bc60e7972`; tested source `5d51fce8a155f71ccc39e08c19b8d52550dc71e9`. Vercel remote storage requires `VERCEL_ENV=preview`, explicit `VALORA_STORAGE=postgresql`, and syntactically valid PostgreSQL `DATABASE_URL`. Missing, malformed, conflicting, implicit JSON, and production configurations fail closed. Local defaults and disposable QA URL guards retained. No auth, RBAC, financial, schema, dependency or deployment changes.
