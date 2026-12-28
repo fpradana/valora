@@ -92,9 +92,11 @@ export function scopedInventoryChain(s,u){
   const validQty=uint(t.pieces)&&BigInt(t.pieces)>0n;
   if(!src||src.branch!==t.branch||src.location!==t.location||t.location===t.to_location||!validQty||!['IN_TRANSIT','RECEIVED'].includes(t.status))issues.push('TRANSFER_REFERENCE');
   if(full&&(!dst||dst.branch!==t.branch||dst.location!==t.to_location||src?.rate_id!==dst.rate_id))issues.push('TRANSFER_DESTINATION');
-  if(out.length!==1||out[0]?.location!==t.location||out[0]?.actor!==t.maker||out[0]?.data?.pieces!==t.pieces)issues.push('DISPATCH_EVENT');
+  const dispatch=out[0],maker=s.accounts?.[t.maker],makerAuthorized=!!maker&&['Manager','Admin'].includes(maker.role)&&maker.id===t.maker&&inScope(maker,dispatch||{});
+  if(out.length!==1||dispatch?.location!==t.location||dispatch?.actor!==t.maker||dispatch?.data?.pieces!==t.pieces||!makerAuthorized)issues.push('DISPATCH_EVENT');
   if(full){if(t.status==='IN_TRANSIT'&&(inc.length||t.receiver||t.received_at))issues.push('UNEXPECTED_RECEIPT');
-   if(t.status==='RECEIVED'&&(inc.length!==1||inc[0]?.location!==t.to_location||inc[0]?.actor!==t.receiver||!t.receiver||t.receiver===t.maker||!Number.isFinite(Date.parse(t.received_at))||inc[0]?.data?.pieces!==t.pieces||es.indexOf(inc[0])<=es.indexOf(out[0])))issues.push('RECEIPT_EVENT');}
+   const receipt=inc[0],receiver=s.accounts?.[t.receiver],receiverAuthorized=!!receiver&&['Manager','Admin','SuperAdmin'].includes(receiver.role)&&receiver.id===t.receiver&&inScope(receiver,receipt||{});
+   if(t.status==='RECEIVED'&&(inc.length!==1||receipt?.branch!==t.branch||receipt?.location!==t.to_location||receipt?.actor!==t.receiver||!t.receiver||t.receiver===t.maker||!receiverAuthorized||!Number.isFinite(Date.parse(t.received_at))||receipt?.data?.pieces!==t.pieces||es.indexOf(receipt)<=es.indexOf(dispatch)))issues.push('RECEIPT_EVENT');}
   const legacy=es.some(e=>!Array.isArray(e.data?.stock_movements));
   const status=issues.length?'MISMATCH':!full||legacy?'PARTIAL':'CHAIN_MATCH';
   transit.push({id:t.id,branch:t.branch,location:t.location,to_location:t.to_location,currency:src?.currency??null,face:src?.face??null,grade:src?.grade??null,pieces:validQty?t.pieces:null,transfer_status:t.status,status,issues});
