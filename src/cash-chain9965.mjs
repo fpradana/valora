@@ -54,7 +54,7 @@ export function cashChain(s,u){
    }}
   }else if(e.kind==='CASH_VARIANCE_REVIEWED'){
    ref=d.reconciliation_id;const r=recons.get(ref);
-   if(link(p,e,r,'review',ref)){if(!['ACKNOWLEDGED','RECOUNT_REQUIRED'].includes(d.decision)||r.actor===e.actor||typeof d.reason!=='string'||!d.reason.trim())issue(p,'RECONCILIATION_MISMATCH',e.id);}
+   if(link(p,e,r,'review',ref)){if(!['ACKNOWLEDGED','RECOUNT_REQUIRED'].includes(d.decision)||r.actor===e.actor||!signed(r.variance_idr)||BigInt(r.variance_idr)===0n||typeof d.reason!=='string'||!d.reason.trim()||Date.parse(e.at)<Date.parse(r.at))issue(p,'RECONCILIATION_MISMATCH',e.id);}
   }else{
    ref=e.kind==='CASH_RECONCILED'?d.reconciliation_id:d.recount_id;const r=recons.get(ref);
    if(link(p,e,r,'reconciliation',ref)){
