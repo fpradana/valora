@@ -1,5 +1,13 @@
 ## CP102B — shift close authorization integrity (CI pending)
 
+- Branch `work/cp101-release-readiness`; latest source candidate `379ac133b581ac6f8caca5f96982d724e32b7642`.
+- New integrity check: close event actor must be the shift operator or a Manager account in the event's tenant/branch/location scope. This mirrors `closeScopedShift` permission. Tests: unrelated Teller denied in chain, out-of-scope Manager denied, scoped Manager accepted.
+- Cash ledger hardening: exact simulation clearing accounts/policy, orphan cash funding ledger, duplicate ledger. CP101D orphan transfer aggregate removal already fails closed via `scopedMovementDirectory` (`STOCK_HISTORY_INVALID`); test asserts this rather than unreachable projection.
+- Previous baseline 52273748499 at 7e0e125041134be51416633159198c203b39e4d6 predates positive Manager test. Fresh exact-SHA baseline and PG batch queued after marker commit.
+- No main merge/deploy, real data/funds, policy invention or demo. Production/Commercial HOLD.
+
+## CP102B — shift close authorization integrity (CI pending)
+
 - Branch `work/cp101-release-readiness`; candidate `7e0e125041134be51416633159198c203b39e4d6`.
 - Shift chain previously checked close event status/time but did not verify actor authorization. It now requires actor to be the shift operator or a Manager account scoped to the event's tenant/branch/location, matching operational permission. Negative tests cover unrelated Teller and out-of-scope Manager.
 - CP101D correction: missing transfer aggregate already fails closed in `scopedMovementDirectory`; removed unreachable projection code and test explicitly expects `STOCK_HISTORY_INVALID` for missing dispatch/receipt aggregate.
