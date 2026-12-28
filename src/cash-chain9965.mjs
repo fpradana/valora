@@ -47,7 +47,7 @@ export function cashChain(s,u){
   }else if(e.kind==='SHIFT_OPENED'||e.kind==='SHIFT_CLOSED'){
    ref=d.shift_id;if(!ref){legacy=true;}else{const r=shifts.get(ref),opening=e.kind==='SHIFT_OPENED';if(link(p,e,r,e.kind,ref)){
     const amount=opening?r.opening_idr:r.closing_idr;
-    if(!uint(amount)||(opening&&(r.operator!==e.actor||r.opened_at!==e.at))||(!opening&&(r.status!=='CLOSED'||r.closed_at!==e.at||(e.actor!==r.operator&&!(s.accounts?.[e.actor]?.role==='Manager'&&inScope(s.accounts[e.actor],e))))))issue(p,'SHIFT_MISMATCH',e.id);
+    if(!uint(amount)||(opening&&(r.operator!==e.actor||r.opened_at!==e.at||!inScope(s.accounts?.[e.actor],e)))||(!opening&&(r.status!=='CLOSED'||r.closed_at!==e.at||(e.actor!==r.operator&&!(s.accounts?.[e.actor]?.role==='Manager'&&inScope(s.accounts[e.actor],e))))))issue(p,'SHIFT_MISMATCH',e.id);
     else{before=after=amount;if(opening){if(activeShifts.has(key(e)))issue(p,'SHIFT_MISMATCH',e.id);activeShifts.set(key(e),ref);}else{if(activeShifts.get(key(e))!==ref){if(refs.has(JSON.stringify(['SHIFT_OPENED',ref])))issue(p,'SHIFT_MISMATCH',e.id);else legacy=true;}activeShifts.delete(key(e));}}
    }}
   }else{
