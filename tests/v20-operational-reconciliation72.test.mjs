@@ -26,3 +26,19 @@ for(const direction of ['BNS','BNB'])test('CP73 '+direction+' re-reconciliation 
 test('CP73 invalid proof, outstanding correction and revoked permission block re-acknowledgment',()=>{const s=fixture();complete(s);acknowledge(s);s.transactions[0].version++;const p=renewed(s);s.correction_cases.push({tenant:'demo',transaction_id:p.id,status:'REQUESTED'});assert.equal(operationalReviewDirectory(s,manager).rows.length,0);assert.throws(()=>acknowledge(s,p));s.correction_cases.pop();s.permission_policies.demo.roles.Manager.advanced['accounting.approve']=false;assert.throws(()=>acknowledge(s,p));assert.throws(()=>operate(s,'CLOSE'));});
 test('CP73 stale predecessor and stale fingerprint are independently rejected',()=>{const s=fixture();complete(s);acknowledge(s);s.transactions[0].version++;const p=renewed(s);for(const b of [{...p.body,previous_acknowledgment_id:'wrong'},{...p.body,fingerprint:'0'.repeat(64)},Object.fromEntries(Object.entries(p.body).filter(([k])=>k!=='previous_acknowledgment_id'))])assert.throws(()=>acknowledge(s,{id:p.id,body:b}));acknowledge(s,p);s.transactions[0].version++;assert.throws(()=>acknowledge(s,p));acknowledge(s,renewed(s));assert(operationallyReconciled(s,s.transactions[0]));});
 test('CP73 rejects fork, orphan, rollback, duplicate root and corrupt scope',()=>{for(const change of [ (s,first,last)=>s.events.push({...last,id:randomUUID()}),(s,first,last)=>last.data.previous_acknowledgment_id='missing',(s,first,last)=>s.transactions[0].version--,(s,first,last)=>delete last.data.previous_acknowledgment_id,(s,first,last)=>first.location='L01']){const s=fixture();complete(s);acknowledge(s);const first=s.events.at(-1);s.transactions[0].version++;acknowledge(s,renewed(s));const last=s.events.at(-1);change(s,first,last);assert(!operationallyReconciled(s,s.transactions[0]));assert.equal(operationalReviewDirectory(s,manager).rows.length,0);assert.throws(()=>operate(s,'CLOSE'));}});
+test('CP103A cross-domain cash/stock proof rejects forged, inactive, foreign and out-of-scope approval actors',()=>{
+ for(const patch of [{tenant:'demo-b'},{branch:'TGR'},{active:false},{role:'Admin'}]){
+  const s=fixture();complete(s);
+  const review=s.events.find(e=>e.kind==='REVIEW_DECISION');
+  Object.assign(s.accounts[manager.id],patch);
+  assert.equal(operationallyReconciled(s,s.transactions[0]),false);
+  assert.equal(operationalReviewDirectory(s,manager).rows.length,0);
+  assert.ok(review);
+ }
+ const forged=fixture();complete(forged);
+ forged.events.find(e=>e.kind==='REVIEW_DECISION').actor='unregistered-reviewer';
+ assert.equal(operationallyReconciled(forged,forged.transactions[0]),false);
+ const inactiveMaker=fixture();complete(inactiveMaker);
+ inactiveMaker.accounts.root.active=false;
+ assert.equal(operationallyReconciled(inactiveMaker,inactiveMaker.transactions[0]),false);
+});
