@@ -1,5 +1,14 @@
 ## CP103A — cross-domain cash/stock proof actor integrity (CI pending)
 
+- Latest code/test candidate `162a41cec4ee4310cce0ec55e17b779bbf74bc58`.
+- Strengthened `permission-financial-reconciliation-v20.mjs`: maker must be active canonical SuperAdmin in tenant/scope; operational approver must be active canonical Manager in tenant/scope. Reviewer can no longer be an arbitrary nonempty actor ID.
+- Tests cover reviewer forged ID, inactive, wrong role, foreign tenant, wrong branch; inactive maker and maker scope drift. Test fixture avoids invoking reviewer directory with intentionally invalid identity context.
+- Latest baseline 52278142818 and PG matrix 52278142654 pending/queued. Full regression requested via [batch-gate]. Earlier CP102F baseline 52277511721 PASS (targeted tests, build, HTTP smoke, TypeScript); PG matrix 52277551430 PASS all three jobs. CP102E baseline 52277230475 PASS (48/48, build, HTTP smoke, TypeScript), PG 52277001778 PASS.
+- Cross-domain proof validates workflow, review, settlement, simulation ledger, cash balance, handover and stock movement; it does not authorize accounting posting.
+- No main merge/deployment, real data/funds, policy invention or demo. Production/Commercial HOLD.
+
+## CP103A — cross-domain cash/stock proof actor integrity (CI pending)
+
 - Branch `work/cp101-release-readiness`; candidate `da10c15c465306db1767d3574bcca367c3be946e`.
 - CP103A strengthens `permission-financial-reconciliation-v20.mjs`: the maker must be an active canonical SuperAdmin account in tenant/scope; the operational approver must be an active canonical Manager account in tenant/scope. This closes the gap where `REVIEW_DECISION.actor` only had to be nonempty and different from creator.
 - Tests added for reviewer forged ID, inactive, wrong role, foreign tenant, wrong branch and inactive maker. Full regression + PG matrix pending after batch-gate marker.
