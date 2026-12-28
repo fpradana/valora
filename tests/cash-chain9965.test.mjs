@@ -38,3 +38,16 @@ test('CP101B cash chain rejects incorrect clearing accounts and ledger policy fo
  s.ledger_entries.find(x=>x.event_id===event.id).policy='UNAPPROVED_POLICY';
  assert.ok(p(s).issues.some(x=>x.code==='LEDGER_MISMATCH'));
 });
+test('CP101E orphan cash funding ledger cannot disappear when both movement and event records are missing',()=>{
+ const s=seed();move(s,'250','DEPOSIT');
+ const event=s.events.find(e=>e.kind==='CASH_DEPOSIT');
+ const ledger=s.ledger_entries.find(x=>x.event_id===event.id);
+ s.events=s.events.filter(e=>e.id!==event.id);
+ s.cash_movements=s.cash_movements.filter(x=>x.id!==event.data.movement_id);
+ const a=p(s);
+ assert.equal(a.status,'MISMATCH');
+ assert.ok(a.issues.some(x=>x.code==='ORPHAN_LEDGER_ENTRY'&&x.reference===ledger.id));
+ assert.ok(validCashChain(read(s)));
+ const forged=structuredClone(read(s));forged.positions[0].issues[0].code='UNKNOWN';
+ assert.equal(validCashChain(forged),false);
+});
