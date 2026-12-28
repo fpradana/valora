@@ -1,11 +1,13 @@
-# VALORA — CP102F — stock transfer maker/checker integrity (CI pending)
+# VALORA — CP103 — cross-domain cash/stock transaction reconciliation (planning)
 
-- Branch `work/cp101-release-readiness`; latest CP102F candidate `350c9e532185f981b4594e0bf68d32759a2a5312`.
-- CP102E corrected exact-SHA baseline 52277230475 SUCCESS at `c30c975f674a6c01a1574c5431fdd4d560f42dfc`: targeted test command PASS (48/48), npm build PASS, production HTTP smoke PASS, TypeScript PASS. PostgreSQL gate 52277001778 SUCCESS at `4e36d7e3f872b064ef5113e119c0c4a9b87e0c0b`, containing the CP102E implementation; later c30 change only hardened a test's distinct metadata mutation value.
-- CP102E CI corrections: signed variance regex corrected; scoped Manager self-review fixture corrected; snapshot metadata tamper test now uses guaranteed distinct sentinel `ZZZ`.
-- CP102F: inventory transfer chain now validates dispatch maker canonical account, Manager/Admin role and event scope; receipt validates canonical receiver account, Manager/Admin/SuperAdmin role, event scope and exact destination branch/location. Negative tests cover forged maker/receiver tenant, branch and role.
-- CP102D remains verified: stock adjustment Manager/Admin actor scope plus reason/evidence; exact-SHA baseline 52275885962 PASS.
-- Latest CP102F exact-SHA baseline + PostgreSQL batch pending after this marker.
+- Branch `work/cp101-release-readiness`; CP102F candidate `350c9e532185f981b4594e0bf68d32759a2a5312`.
+- CP102F exact-SHA baseline 52277511721 SUCCESS: targeted suite passed, npm build PASS, production HTTP smoke PASS, TypeScript PASS. [Baseline](https://github.com/fpradana/valora/actions/runs/52277511721).
+- CP102F PostgreSQL batch gate 52277551430 SUCCESS (three jobs: cp89/cp91, RBAC74, BANK84), on docs marker `5137eba013d18c7d07703c4f101879854cc9eee8` containing CP102F source.
+- CP102E baseline 52277230475 SUCCESS: 48/48 targeted tests, build, HTTP smoke, TypeScript PASS. PostgreSQL gate 52277001778 SUCCESS.
+- CP102F validates canonical dispatch maker (Manager/Admin), receiver (Manager/Admin/SuperAdmin), tenant/branch/location scope and distinct maker/receiver; negative tests forge actor tenant, branch and role.
+- CP102E validates stock count recorder, snapshot fingerprint, row metadata/variance, independent review, duplicate/self-review rejection.
+- CP102D validates stock adjustment Manager/Admin actor, scope, reason/evidence.
+- CP102B/C validates shift open/close actor identity and scope.
+- Next CP103: inspect and harden cross-domain invariants linking transaction lifecycle, stock movement/reservation/physical handover, cash ledger and settlement. Avoid duplicate existing controls; tests must prove conservation and nonmutation.
 - Production/Commercial HOLD; no main merge/deploy, real data/funds, policy invention or demo.
-- Next: verify CP102F CI; then cash/stock transaction reconciliation, report/export integrity, PostgreSQL concurrency/recovery and Windows release lifecycle.
 - Release gates open: 188 manual, 218 UAT, 10 hosting, deployed preview/DB, Windows installer lifecycle, approved financial policy.
