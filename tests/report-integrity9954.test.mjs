@@ -8,3 +8,32 @@ test('DEV9954 immutable analytical snapshot detects corrupted rows, metrics, fil
 test('DEV9954 all 14 analytical reports reconcile to source in nonempty multi-branch fixture; snapshot/export policy retained',()=>{const s=seed();seedHistory(s);const tx=s.transactions.find(t=>t.branch==='JKT'&&t.tenant==='demo');tx.documents='COMPLETE_DEMO';for(const type of ['THRESHOLD','TKT','TKM'])write(s,C,'POST','compliance/cases',{synthetic:true,customer_id:tx.customer_id,transaction_id:tx.id,type,indicator:'DEMO review'});write(s,T,'POST','customers',{synthetic:true,label:'DEMO report registered',type:'Perorangan'});const ts=s.transactions.filter(t=>t.tenant==='demo'&&!['DRAFT','ARCHIVED','REJECTED','CANCELLED'].includes(t.workflow)),lines=ts.flatMap(t=>t.lines),legs=ts.flatMap(t=>t.legs),codes=new Set();for(const u of [A,C])for(const d of get(s,u,'reports/catalog')){if(codes.has(d.code))continue;codes.add(d.code);const p=preview(s,u,d.code);assert.ok(p.rows.length,d.code);const col=name=>{const i=p.columns.indexOf(name);assert.ok(i>=0,name);return p.rows.map(r=>r[i])};switch(d.code){case 'ALL':assert.equal(p.rows.length,lines.length);assert.equal(sum(col('Subtotal IDR'),x=>x),sum(ts,t=>t.total_idr));break;case 'CONSOLIDATED':case 'SUMMARY':assert.equal(col('Jumlah unik').reduce((a,b)=>a+b,0),ts.length);assert.equal(sum(col('Total IDR'),x=>x),sum(ts,t=>t.total_idr));assert.equal(sum(col('IDR aktual'),x=>x),sum(legs,l=>l.realized_idr));break;case 'PAYMENT':assert.equal(p.rows.length,legs.length);assert.equal(sum(col('Alokasi IDR'),x=>x),sum(legs,l=>l.allocated_idr));assert.equal(sum(col('Aktual IDR'),x=>x),sum(legs,l=>l.realized_idr));break;case 'DENOMINATION':assert.equal(sum(col('Subtotal IDR'),x=>x),sum(lines,l=>l.subtotal_idr));assert.equal(sum(col('Lembar'),x=>x),sum(lines,l=>l.pieces));break;case 'UKA_STOCK':assert.equal(p.rows.length,s.stock.filter(x=>x.tenant===u.tenant).length);assert.equal(sum(col('Tersedia'),x=>x),sum(s.stock.filter(x=>x.tenant===u.tenant),x=>BigInt(x.physical)-BigInt(x.reserved)));break;case 'RATES':assert.equal(p.rows.length,s.events.filter(x=>x.tenant===u.tenant&&x.kind==='RATE_CHANGED').length);break;case 'SIPESAT':assert.deepEqual(col('CIF').sort(),s.customers.filter(x=>x.tenant===u.tenant&&x.created_at).map(x=>x.cif).sort());break;case 'UNDERLYING':assert.deepEqual(col('Resi'),[tx.invoice_no]);break;case 'THRESHOLD':case 'TKT':case 'TKM':case 'GOAML':assert.deepEqual(col('Case').sort(),s.aml_cases.filter(x=>x.tenant===u.tenant&&(d.code==='GOAML'?['TKT','TKM'].includes(x.type):x.type===d.code)).map(x=>x.id).sort());break;case 'LKU':{const ys=ts.filter(t=>t.business_date>=p.filter.from&&t.business_date<=p.filter.to);assert.equal(col('Jumlah transaksi').reduce((a,b)=>a+b,0),ys.length);assert.equal(sum(col('BNS IDR'),x=>x),sum(ys.filter(t=>t.direction==='BNS'),t=>t.total_idr));assert.equal(sum(col('BNB IDR'),x=>x),sum(ys.filter(t=>t.direction==='BNB'),t=>t.total_idr));break;}}const snap=save(s,u,p);assert.ok(validStoredReport(snap));assert.deepEqual(snap.rows,p.rows);if(d.internal_export)assert.deepEqual(requireSnapshotExport(snap,write(s,u,'POST','reports/snapshots/'+snap.id+'/export',{})).rows,p.rows);else err(()=>write(s,u,'POST','reports/snapshots/'+snap.id+'/export',{}),'EXPORT_BLOCKED');}assert.equal(codes.size,14);});
 test('DEV9954 JSONB metric reorder preserves old fingerprint, legacy snapshot supported without claiming hash, blocked export cannot be enabled by stored flag',()=>{const s=seed();const p=preview(s,M,'PAYMENT',{method:'CASH'}),snap=save(s,M,p);s.report_snapshots[0].metrics=Object.fromEntries(Object.entries(snap.metrics).reverse());assert.ok(validStoredReport(get(s,M,'reports/snapshots/'+snap.id)));for(const view of ['SUMMARY','EXTENDED']){const x=save(s,M,preview(s,M,'SUMMARY',{view}));assert.ok(validStoredReport(x));assert.equal(x.preview_hash,undefined);}const blocked=save(s,C,preview(s,C,'UNDERLYING'));s.report_snapshots.find(x=>x.id===blocked.id).internal_export=true;err(()=>write(s,C,'POST','reports/snapshots/'+blocked.id+'/export',{}),'EXPORT_BLOCKED');});
 test('DEV9954 client export requires exact snapshot id, columns and cells for all download formats',()=>{const snapshot={id:'demo',internal_export:true,columns:['Total'],rows:[['9007199254740993']]};const result={id:snapshot.id,columns:snapshot.columns,rows:snapshot.rows};assert.equal(requireSnapshotExport(snapshot,result),result);for(const x of [{...result,id:'other'},{...result,rows:[['9007199254740992']]},{...result,rows:[[9007199254740992]]},{...result,columns:['Changed']},null])assert.throws(()=>requireSnapshotExport(snapshot,x),/Tidak ada file/);assert.throws(()=>requireSnapshotExport({...snapshot,internal_export:false},result));});
+test('CP104A report history and detail reject tampered snapshot envelope metadata without mutation',()=>{
+ const s=seed(),p=preview(s,M,'SUMMARY'),snap=save(s,M,p),path='reports/snapshots';
+ const pristine=structuredClone(s.report_snapshots[0]),beforeEvents=s.events.length;
+ assert.equal(get(s,M,path).length,1);
+ assert.equal(get(s,M,path)[0].row_count,pristine.rows.length);
+ for(const mutate of [
+  x=>x.label='Laporan yang dipalsukan',
+  x=>x.at='not-a-timestamp',
+  x=>x.official='APPROVED',
+  x=>x.internal_export=false,
+  x=>x.status='OFFICIAL'
+ ]){
+  s.report_snapshots[0]=structuredClone(pristine);mutate(s.report_snapshots[0]);
+  err(()=>get(s,M,path),'REPORT_INTEGRITY');
+  err(()=>get(s,M,path+'/'+snap.id),'REPORT_INTEGRITY');
+  assert.equal(s.events.length,beforeEvents);
+ }
+ s.report_snapshots[0]=pristine;
+ assert.doesNotThrow(()=>get(s,M,path));
+ assert.doesNotThrow(()=>get(s,M,path+'/'+snap.id));
+});
+test('CP104A snapshot history and detail preserve actor, role, tenant and branch isolation',()=>{
+ const s=seed(),snap=save(s,M,preview(s,M,'SUMMARY'));
+ assert.equal(get(s,M,'reports/snapshots').length,1);
+ err(()=>get(s,{...M,id:'manager-other'},'reports/snapshots/'+snap.id),'NOT_FOUND');
+ err(()=>get(s,{...M,branch:'TGR'},'reports/snapshots/'+snap.id),'NOT_FOUND');
+ err(()=>get(s,{...M,tenant:'demo-b'},'reports/snapshots/'+snap.id),'NOT_FOUND');
+ assert.equal(get(s,{...M,id:'manager-other'},'reports/snapshots').length,0);
+});
