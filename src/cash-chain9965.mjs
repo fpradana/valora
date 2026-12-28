@@ -33,6 +33,8 @@ export function cashChain(s,u){
   if(typeof e.id!=='string'||!e.id||seen.has(e.id))invalid('ID event kas duplikat atau tidak valid.');seen.add(e.id);
   const p=positions.get(key(e));if(!p)invalid('Lokasi event kas tidak memiliki posisi.');
   if(typeof e.at!=='string'||!Number.isFinite(Date.parse(e.at))||typeof e.actor!=='string'||!e.actor)invalid('Metadata event kas tidak valid.');
+  const actor=s.accounts?.[e.actor],allowedActorRoles=e.kind==='CASH_DEPOSIT'||e.kind==='CASH_WITHDRAW'?['Manager','Admin']:e.kind==='SETTLEMENT_RECORDED'?['Teller','Manager']:e.kind==='SHIFT_OPENED'?['Teller']:e.kind==='SHIFT_CLOSED'?['Teller','Manager']:['Teller','Manager','Admin'];
+  if(!actor||actor.id!==e.actor||actor.active!==true||!allowedActorRoles.includes(actor.role)||!inScope(actor,e))issue(p,'ACTOR_MISMATCH',e.id);
   let before=null,after=null,delta=0n,mutates=false,ref=null,legacy=false,variance=null;
   if(e.kind==='CASH_DEPOSIT'||e.kind==='CASH_WITHDRAW'){
    mutates=true;ref=d.movement_id;const r=movements.get(ref);const direction=e.kind==='CASH_DEPOSIT'?'DEPOSIT':'WITHDRAW';
