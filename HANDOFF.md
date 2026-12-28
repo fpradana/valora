@@ -1,3 +1,11 @@
+## CP102E — stock count snapshot and maker/checker integrity (CI pending)
+
+- Branch `work/cp101-release-readiness`; candidate `19b31276079d129210c5cc31d76c60609270bc97`.
+- Inventory chain validates stock count recorder canonical account and scope; row IDs and branch/location/denomination metadata; reconstructed snapshot SHA-256; physical/reserved values; signed variance arithmetic; status consistency; and independent Manager/Admin review with unique terminal decision.
+- Negative tests: forged recorder, forged reviewer, self-review, duplicate review, altered variance, altered denomination metadata.
+- CP102D exact-SHA baseline 52275885962 SUCCESS at `2f5daefcffeb83acb86b413362c87f378cd82c0b`: targeted test step, build, production HTTP smoke and TypeScript PASS. PostgreSQL 52275923397 SUCCESS at `53fb7857f9870f5e16ebf54bcc562c68216056fa` (docs-only trigger includes CP102D source/tests).
+- Latest CP102E CI pending. No production/commercial release, main merge, deployment, real data/funds or policy invention.
+
 ## CP102D — stock adjustment authorization and evidence (CI pending)
 
 - Branch `work/cp101-release-readiness`; candidate `2f5daefcffeb83acb86b413362c87f378cd82c0b`.
