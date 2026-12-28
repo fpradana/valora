@@ -1,3 +1,15 @@
+## CP104B — immutable report snapshot envelope seal (verified)
+
+- Exact code/test candidate `539c435ac4226b8a95db17bf58f9c601d10024ff` on `work/cp101-release-readiness`.
+- CP104A validates report history and detail read envelope/content; CP104B seals newly created snapshots with `envelope_version=1` and canonical SHA-256 envelope hash.
+- Hash binds report code/label, definition, filter, source `as_of`, columns/rows, unique count, note, metrics, preview hash, tenant/actor/scope, status, official policy marker and saved timestamp. Key ordering is canonicalized.
+- `internal_export` intentionally remains a separate capability field; current catalog authorization remains mandatory on export. Compliance beta exports remain synthetic-only/watermarked.
+- Legacy unsealed snapshots retain prior compatibility checks; newly created snapshots are sealed. Backup validation uses the stored-report validator.
+- Adversarial tests cover metadata/content tampering and export policy separation.
+- Full baseline 52326770076 PASS: 1,640/1,640 regression; build, HTTP smoke, TypeScript, QA summary PASS.
+- PostgreSQL matrix 52326769991 PASS 3/3.
+- No main merge/deployment. Production/Commercial HOLD.
+
 ## CP104A — report snapshot envelope integrity (verified)
 
 - Exact candidate `f489545d6cba9a5e44794177d0f65827dc9b705e` on `work/cp101-release-readiness`.
