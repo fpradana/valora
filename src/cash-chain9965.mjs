@@ -3,7 +3,7 @@ const key=x=>JSON.stringify([x.tenant,x.branch,x.location]);
 const uint=x=>typeof x==='string'&&/^(0|[1-9]\d*)$/.test(x);
 const signed=x=>typeof x==='string'&&/^(0|-?[1-9]\d*)$/.test(x);
 const same=(a,b)=>a&&b&&key(a)===key(b);
-const cashKinds=new Set(['CASH_DEPOSIT','CASH_WITHDRAW','SETTLEMENT_RECORDED','SHIFT_OPENED','SHIFT_CLOSED','CASH_RECONCILED','CASH_RECOUNT_RECORDED']);
+const cashKinds=new Set(['CASH_DEPOSIT','CASH_WITHDRAW','SETTLEMENT_RECORDED','SHIFT_OPENED','SHIFT_CLOSED','CASH_RECONCILED','CASH_RECOUNT_RECORDED','CASH_VARIANCE_REVIEWED']);
 export function cashChain(s,u){
  requireThat(['Teller','Manager','Admin'].includes(u?.role),'SCOPE_DENIED','Akses rantai kas tidak tersedia.',403);
  const positions=new Map(),scoped=xs=>(xs||[]).filter(x=>inScope(u,x));
@@ -33,7 +33,7 @@ export function cashChain(s,u){
   if(typeof e.id!=='string'||!e.id||seen.has(e.id))invalid('ID event kas duplikat atau tidak valid.');seen.add(e.id);
   const p=positions.get(key(e));if(!p)invalid('Lokasi event kas tidak memiliki posisi.');
   if(typeof e.at!=='string'||!Number.isFinite(Date.parse(e.at))||typeof e.actor!=='string'||!e.actor)invalid('Metadata event kas tidak valid.');
-  const actor=s.accounts?.[e.actor],allowedActorRoles=e.kind==='CASH_DEPOSIT'||e.kind==='CASH_WITHDRAW'?['Manager','Admin']:e.kind==='SETTLEMENT_RECORDED'?['Teller','Manager']:e.kind==='SHIFT_OPENED'?['Teller']:e.kind==='SHIFT_CLOSED'?['Teller','Manager']:['Teller','Manager','Admin'];
+  const actor=s.accounts?.[e.actor],allowedActorRoles=e.kind==='CASH_DEPOSIT'||e.kind==='CASH_WITHDRAW'?['Manager','Admin']:e.kind==='SETTLEMENT_RECORDED'?['Teller','Manager']:e.kind==='SHIFT_OPENED'?['Teller']:e.kind==='SHIFT_CLOSED'?['Teller','Manager']:e.kind==='CASH_VARIANCE_REVIEWED'?['Manager','Admin']:['Teller','Manager','Admin'];
   if(!actor||actor.id!==e.actor||actor.active!==true||!allowedActorRoles.includes(actor.role)||!inScope(actor,e))issue(p,'ACTOR_MISMATCH',e.id);
   let before=null,after=null,delta=0n,mutates=false,ref=null,legacy=false,variance=null;
   if(e.kind==='CASH_DEPOSIT'||e.kind==='CASH_WITHDRAW'){
@@ -52,6 +52,9 @@ export function cashChain(s,u){
     if(!uint(amount)||(opening&&(r.operator!==e.actor||r.opened_at!==e.at||!inScope(s.accounts?.[e.actor],e)))||(!opening&&(r.status!=='CLOSED'||r.closed_at!==e.at||(e.actor!==r.operator&&!(s.accounts?.[e.actor]?.role==='Manager'&&inScope(s.accounts[e.actor],e))))))issue(p,'SHIFT_MISMATCH',e.id);
     else{before=after=amount;if(opening){if(activeShifts.has(key(e)))issue(p,'SHIFT_MISMATCH',e.id);activeShifts.set(key(e),ref);}else{if(activeShifts.get(key(e))!==ref){if(refs.has(JSON.stringify(['SHIFT_OPENED',ref])))issue(p,'SHIFT_MISMATCH',e.id);else legacy=true;}activeShifts.delete(key(e));}}
    }}
+  }else if(e.kind==='CASH_VARIANCE_REVIEWED'){
+   ref=d.reconciliation_id;const r=recons.get(ref);
+   if(link(p,e,r,'review',ref)){if(!['ACKNOWLEDGED','RECOUNT_REQUIRED'].includes(d.decision)||r.actor===e.actor||typeof d.reason!=='string'||!d.reason.trim())issue(p,'RECONCILIATION_MISMATCH',e.id);}
   }else{
    ref=e.kind==='CASH_RECONCILED'?d.reconciliation_id:d.recount_id;const r=recons.get(ref);
    if(link(p,e,r,'reconciliation',ref)){
