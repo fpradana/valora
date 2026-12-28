@@ -1,3 +1,12 @@
+## CP103A — cross-domain cash/stock proof actor integrity (fixture correction pending)
+
+- Latest candidate `9ac304cc892b9be276e21a31a2eb17fb0ef1c5d6`.
+- CP103A validates active canonical SuperAdmin maker and active canonical in-scope Manager reviewer for cross-domain operational reconciliation proof. Tests cover forged reviewer, inactive, wrong role, foreign tenant, wrong branch, inactive maker and maker scope drift.
+- Full regression 52278142818: 1,624/1,629 PASS. Five failures were all in `beta-lku-opening108.test.mjs`; stock adjustments in its test fixture used raw `seed()` without `initAuth()`, so canonical accounts did not exist. Fixed fixture to use `initAuth(baseSeed())`, matching production; no production validation relaxed.
+- CP102F baseline 52277511721 PASS (targeted tests, build, HTTP smoke, TypeScript), PostgreSQL 52277551430 all three profiles PASS. CP102E baseline 52277230475 PASS (48/48), PostgreSQL 52277001778 PASS.
+- Fresh exact-SHA baseline, full regression and PostgreSQL matrix pending for corrected fixture.
+- No main merge/deployment, real data/funds, policy invention or demo. Production/Commercial HOLD.
+
 ## CP103A — cross-domain cash/stock proof actor integrity (CI pending)
 
 - Latest code/test candidate `162a41cec4ee4310cce0ec55e17b779bbf74bc58`.
