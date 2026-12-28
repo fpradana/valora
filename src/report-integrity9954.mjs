@@ -12,17 +12,18 @@ const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const envelopePayload=x=>Object.fromEntries(Object.entries(x).filter(([k])=>!['envelope_hash','envelope_version','internal_export'].includes(k)));
 const envelopeHash=x=>createHash('sha256').update(canonicalJson(envelopePayload(x))).digest('hex');
 export function sealReportSnapshot(x){const sealed={...x,envelope_version:1};return {...sealed,envelope_hash:envelopeHash(sealed)};}
+const validEnvelopeSeal=x=>x.envelope_version===undefined&&x.envelope_hash===undefined?true:x.envelope_version===1&&/^[a-f0-9]{64}$/.test(x.envelope_hash||'')&&envelopeHash(x)===x.envelope_hash;
 
 export function validStoredReport(x){
  if(!obj(x)||!text(x.id)||!text(x.code)||!text(x.label)||x.status!=='INTERNAL_SNAPSHOT'||x.official!=='BLOCKED_POLICY'||typeof x.internal_export!=='boolean'||!obj(x.filter)||!text(x.note)||!Array.isArray(x.columns)||!x.columns.length||!x.columns.every(text)||new Set(x.columns).size!==x.columns.length||!Array.isArray(x.rows)||x.rows.length>10000||!x.rows.every(r=>Array.isArray(r)&&r.length===x.columns.length&&r.every(v=>typeof v==='string'||Number.isSafeInteger(v)))||![2,3,4].includes(x.definition_version))return false;
- if(x.definition_version!==4)return x.filter.view!=='ANALYTIC'&&x.preview_hash===undefined;
+ if(x.definition_version!==4)return x.filter.view!=='ANALYTIC'&&x.preview_hash===undefined&&validEnvelopeSeal(x);
  const tx=transactionReport(x.code),m=x.metrics;if(x.filter.view!=='ANALYTIC'||!obj(m)||!(/^[a-f0-9]{64}$/.test(x.preview_hash||'')))return false;
  const keys=tx?['transactions','submitted_idr','realized_idr','paid','handed_over']:['rows'];
  if(x.code==='DENOMINATION'&&(x.filter.currency||x.filter.face||x.filter.grade))keys.push('selected_subtotal_idr');
  if(x.code==='PAYMENT'&&x.filter.method)keys.push('selected_allocated_idr','selected_realized_idr');
  if(Object.keys(m).length!==keys.length||!keys.every(k=>Object.hasOwn(m,k)&&(k.endsWith('_idr')?amount(m[k]):count(m[k]))))return false;
  if(tx?(x.unique_transactions!==m.transactions||m.paid>m.transactions||m.handed_over>m.transactions||BigInt(m.realized_idr)>BigInt(m.submitted_idr)||(x.code==='PAYMENT'&&x.filter.method&&(BigInt(m.selected_allocated_idr)>BigInt(m.submitted_idr)||BigInt(m.selected_realized_idr)>BigInt(m.selected_allocated_idr)||BigInt(m.selected_realized_idr)>BigInt(m.realized_idr)))||(x.code==='DENOMINATION'&&(x.filter.currency||x.filter.face||x.filter.grade)&&BigInt(m.selected_subtotal_idr)>BigInt(m.submitted_idr))):x.unique_transactions!==null||m.rows!==x.rows.length)return false;
- const contentValid=fingerprintReport15(x,Object.fromEntries(keys.map(k=>[k,m[k]]))).preview_hash===x.preview_hash;if(!contentValid)return false;if(x.envelope_version===undefined&&x.envelope_hash===undefined)return true;return x.envelope_version===1&&/^[a-f0-9]{64}$/.test(x.envelope_hash||'')&&envelopeHash(x)===x.envelope_hash;
+ const contentValid=fingerprintReport15(x,Object.fromEntries(keys.map(k=>[k,m[k]]))).preview_hash===x.preview_hash;return contentValid&&validEnvelopeSeal(x);
 }
 export function validateReportSnapshots(s){for(const x of s.report_snapshots||[])if(!validStoredReport(x))throw Error('Integritas snapshot laporan tidak valid: '+x.id);return s;}
 // The database adapter must reject contradictory groups before generating a fingerprint.
