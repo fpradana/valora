@@ -12,3 +12,6 @@
 - No main merge/deployment, real data/funds, policy invention or demo. Production/Commercial HOLD.
 - Next: CP104C adversarial export payload/authorization coverage; CP105 PostgreSQL concurrency, backup/restore and recovery.
 - Release gates remain open: 188 manual, 218 UAT, 10 hosting, deployed preview/DB, Windows installer lifecycle, approved financial policy.
+
+## v1.0 release governance
+Scope frozen: [PRD](PRD_V1.0.md), [roadmap](ROADMAP_V1.0.md), [acceptance](RELEASE_ACCEPTANCE_V1.0.md), [backlog](BACKLOG_V1.1.md). Next CP104C; 12 planned iterations through CP114. No new features, no demo until main product acceptance. Formal manual/UAT evidence remains open; CP107 performs row-level reconciliation.
