@@ -147,3 +147,14 @@ test('CP103C variance review must follow a nonzero recorded discrepancy',()=>{
  assert.ok(p(s).issues.some(x=>x.code==='RECONCILIATION_MISMATCH'&&x.reference===e.id));
  assert.equal(p(s).status,'MISMATCH');
 });
+test('CP103D orphan settlement ledger cannot disappear when its cash event is missing',()=>{
+ const s=seed(),tx=submitted(s,'BNS');settle(s,tx);
+ const event=s.events.find(e=>e.kind==='SETTLEMENT_RECORDED');
+ const ledger=s.ledger_entries.find(x=>x.event_id===event.id);
+ s.events=s.events.filter(e=>e.id!==event.id);
+ const result=p(s);
+ assert.equal(result.status,'MISMATCH');
+ assert.ok(result.issues.some(x=>x.code==='ORPHAN_LEDGER_ENTRY'&&x.reference===ledger.id));
+ assert.ok(result.issues.some(x=>x.code==='SETTLEMENT_TOTAL_MISMATCH'&&x.reference===tx.id));
+ assert.ok(validCashChain(read(s)));
+});
