@@ -53,7 +53,7 @@ test('CP102E stock count chain rejects forged recorder, forged reviewer, self-re
  badReviewer.events.find(e=>e.id===review.id).actor=T.id;
  assert.throws(()=>read(badReviewer,M),e=>e.code==='STOCK_HISTORY_INVALID');
 
- const self=seed(),r3=recordCount(self,M,true);
+ const self=seed(),scopedManager={...M,location:T.location};self.accounts[M.id].location=T.location;const r3=recordCount(self,scopedManager,true);
  assert.throws(()=>write(self,M,'stock/count/history/'+r3.id+'/review',{synthetic:true,decision:'ACKNOWLEDGED',reason:'Self review denied'}),e=>e.code==='SELF_APPROVAL');
 
  const duplicate=seed(),r4=recordCount(duplicate,T,true);
