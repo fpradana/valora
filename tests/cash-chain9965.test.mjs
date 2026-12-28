@@ -92,3 +92,27 @@ test('CP102C shift opening requires the canonical operator account to remain in 
  assert.ok(a.issues.some(x=>x.code==='SHIFT_MISMATCH'));
  assert.ok(validCashChain(read(s)));
 });
+test('CP103B cash-chain rejects settlement actors without canonical active tenant identity',()=>{
+ const s=seed(),t=submitted(s,'BNS');settle(s,t);
+ const e=s.events.find(x=>x.kind==='SETTLEMENT_RECORDED');
+ s.accounts[e.actor].tenant='demo-b';
+ assert.ok(p(s).issues.some(x=>x.code==='ACTOR_MISMATCH'&&x.reference===e.id));
+ assert.equal(p(s).status,'MISMATCH');
+ const forged=seed(),tx=submitted(forged,'BNS');settle(forged,tx);
+ const event=forged.events.find(x=>x.kind==='SETTLEMENT_RECORDED');
+ event.actor='unregistered-settlement-actor';
+ assert.ok(p(forged).issues.some(x=>x.code==='ACTOR_MISMATCH'&&x.reference===event.id));
+});
+test('CP103B cash-chain validates active role and branch/location scope for funding, reconciliation and shift events',()=>{
+ const cases=[
+  {make:s=>{move(s);return s.events.find(e=>e.kind==='CASH_DEPOSIT')},patch:{active:false}},
+  {make:s=>{recon(s);return s.events.find(e=>e.kind==='CASH_RECONCILED')},patch:{role:'Owner'}},
+  {make:s=>{open(s);return s.events.find(e=>e.kind==='SHIFT_OPENED')},patch:{branch:'TGR'}},
+  {make:s=>{const sh=open(s);close(s,sh);return s.events.find(e=>e.kind==='SHIFT_CLOSED')},patch:{location:'L99'}}
+ ];
+ for(const c of cases){const s=seed(),e=c.make(s);Object.assign(s.accounts[e.actor],c.patch);const result=p(s);assert.equal(result.status,'MISMATCH',e.kind);assert.ok(result.issues.some(x=>x.code==='ACTOR_MISMATCH'&&x.reference===e.id),e.kind)}
+});
+test('CP103B cash-chain rejects cash funding actor with unauthorized role even when event and movement agree',()=>{
+ const s=seed();move(s);const e=s.events.find(x=>x.kind==='CASH_DEPOSIT');s.accounts[e.actor].role='Teller';
+ assert.ok(p(s).issues.some(x=>x.code==='ACTOR_MISMATCH'&&x.reference===e.id));
+});
