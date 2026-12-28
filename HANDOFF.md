@@ -1,5 +1,14 @@
 ## CP102B — shift close authorization integrity (CI pending)
 
+- Branch `work/cp101-release-readiness`; candidate `7e0e125041134be51416633159198c203b39e4d6`.
+- Shift chain previously checked close event status/time but did not verify actor authorization. It now requires actor to be the shift operator or a Manager account scoped to the event's tenant/branch/location, matching operational permission. Negative tests cover unrelated Teller and out-of-scope Manager.
+- CP101D correction: missing transfer aggregate already fails closed in `scopedMovementDirectory`; removed unreachable projection code and test explicitly expects `STOCK_HISTORY_INVALID` for missing dispatch/receipt aggregate.
+- Cash chain checks exact simulation clearing pair/policy, orphan funding ledger and duplicate ledger. Earlier targeted cash-chain suite 12/12 passed at candidate 34351b05146a56fbdd576557e82325bad48c9989.
+- Previous baseline 52273266974 at 34351b05146a56fbdd576557e82325bad48c9989 failed only CP101D assertion (37/38 tests passed). Corrected CP101F run 52273502714 and PG run 52273536841 do not include CP102B source. Latest exact-SHA CI pending after marker.
+- No main merge/deployment, real data/funds, policy invention, or demo. Production/Commercial HOLD.
+
+## CP102B — shift close authorization integrity (CI pending)
+
 - Branch `work/cp101-release-readiness`; candidate `9da16f7ec124fcc6645d6ca722607bd73a204da3`.
 - Cash ledger validation covers exact simulation clearing pairs, simulation-only policy, orphan funding ledger, duplicate ledger entries.
 - CP101D orphan transfer experiment corrected: `scopedMovementDirectory` already rejects transfer events with missing aggregate as `STOCK_HISTORY_INVALID`; unreachable projection removed; tests assert fail-closed for dispatch and receipt.
