@@ -15,10 +15,14 @@ export function cashChain(s,u){
  const seen=new Set(),refs=new Set(),legTotals=new Map(),activeShifts=new Map();
  const issue=(p,code,reference,expected_idr=null,actual_idr=null)=>p.issues.push({code,reference:reference||null,expected_idr,actual_idr});
  function link(p,e,r,tag,ref){const k=JSON.stringify([tag,ref]);if(!same(e,r)||refs.has(k)){issue(p,'REFERENCE_MISMATCH',e.id);return false;}refs.add(k);return true;}
- function checkLedger(p,e,delta){const a=ledger.get(e.id)||[],l=a[0],lines=l?.lines;let net=0n,dr=0n,cr=0n,cashCount=0;
-  if(a.length!==1||!same(e,l)||l.kind!==e.kind||(l.transaction_id??null)!==(e.transaction_id??null)||!Array.isArray(lines)||lines.length!==2||!lines.every(x=>uint(x.debit)&&uint(x.credit))){issue(p,'LEDGER_MISMATCH',e.id);return;}
+ function checkLedger(p,e,delta,debitAccount,creditAccount){
+  const a=ledger.get(e.id)||[],l=a[0],lines=l?.lines,amount=delta<0n?-delta:delta;
+  if(a.length!==1||!same(e,l)||l.kind!==e.kind||(l.transaction_id??null)!==(e.transaction_id??null)||l.policy!=='SIMULATION_CLEARING_ONLY'||!Array.isArray(lines)||lines.length!==2||!lines.every(x=>uint(x.debit)&&uint(x.credit))){issue(p,'LEDGER_MISMATCH',e.id);return;}
+  let net=0n,dr=0n,cr=0n,cashCount=0;
   for(const x of lines){dr+=BigInt(x.debit);cr+=BigInt(x.credit);if(x.account==='CASH_PHYSICAL'){cashCount++;net+=BigInt(x.debit)-BigInt(x.credit);}}
-  if(cashCount!==1||net!==delta||dr!==cr||dr!==(delta<0n?-delta:delta))issue(p,'LEDGER_MISMATCH',e.id);
+  const debit=lines.filter(x=>x.account===debitAccount&&x.debit===String(amount)&&x.credit==='0');
+  const credit=lines.filter(x=>x.account===creditAccount&&x.debit==='0'&&x.credit===String(amount));
+  if(cashCount!==1||net!==delta||dr!==cr||dr!==amount||debit.length!==1||credit.length!==1||debitAccount===creditAccount)issue(p,'LEDGER_MISMATCH',e.id);
  }
  for(const e of scoped(s.events)){
   if(!cashKinds.has(e.kind))continue;
@@ -34,12 +38,12 @@ export function cashChain(s,u){
    mutates=true;ref=d.movement_id;const r=movements.get(ref);const direction=e.kind==='CASH_DEPOSIT'?'DEPOSIT':'WITHDRAW';
    if(link(p,e,r,'movement',ref)){
     if(r.direction!==direction||r.actor!==e.actor||!uint(r.amount_idr)||BigInt(r.amount_idr)===0n||!uint(r.before_idr)||!uint(r.after_idr))issue(p,'REFERENCE_MISMATCH',e.id);
-    else{before=r.before_idr;after=r.after_idr;delta=BigInt(r.amount_idr)*(direction==='DEPOSIT'?1n:-1n);checkLedger(p,e,delta);}
+    else{before=r.before_idr;after=r.after_idr;delta=BigInt(r.amount_idr)*(direction==='DEPOSIT'?1n:-1n);checkLedger(p,e,delta,direction==='DEPOSIT'?'CASH_PHYSICAL':'INTERNAL_FUNDING_CLEARING',direction==='DEPOSIT'?'INTERNAL_FUNDING_CLEARING':'CASH_PHYSICAL');}
    }
   }else if(e.kind==='SETTLEMENT_RECORDED'){
    mutates=true;ref=e.transaction_id;const t=txs.get(ref),l=t?.legs?.find(x=>x.id===d.leg_id);
    if(!same(e,t)||!l||l.method!=='CASH'||d.method!=='CASH'||['DRAFT','ARCHIVED'].includes(t.workflow)||!['BNS','BNB'].includes(t.direction)||!uint(d.amount_idr)||BigInt(d.amount_idr)===0n){issue(p,'REFERENCE_MISMATCH',e.id);}
-   else{delta=BigInt(d.amount_idr)*(t.direction==='BNS'?1n:-1n);const k=JSON.stringify([t.id,l.id]);legTotals.set(k,(legTotals.get(k)||0n)+BigInt(d.amount_idr));checkLedger(p,e,delta);if(t.direction==='BNS'&&(!uint(d.cash_received_idr)||!uint(d.change_idr)||BigInt(d.cash_received_idr)-BigInt(d.change_idr)!==BigInt(d.amount_idr)))issue(p,'EVENT_ARITHMETIC',e.id);if(d.cash_balance===undefined)legacy=true;else if(!uint(d.cash_balance?.before_idr)||!uint(d.cash_balance?.after_idr))issue(p,'INVALID_SNAPSHOT',e.id);else{before=d.cash_balance.before_idr;after=d.cash_balance.after_idr;}}
+   else{delta=BigInt(d.amount_idr)*(t.direction==='BNS'?1n:-1n);const k=JSON.stringify([t.id,l.id]);legTotals.set(k,(legTotals.get(k)||0n)+BigInt(d.amount_idr));checkLedger(p,e,delta,t.direction==='BNS'?'CASH_PHYSICAL':'FX_SETTLEMENT_CLEARING',t.direction==='BNS'?'FX_SETTLEMENT_CLEARING':'CASH_PHYSICAL');if(t.direction==='BNS'&&(!uint(d.cash_received_idr)||!uint(d.change_idr)||BigInt(d.cash_received_idr)-BigInt(d.change_idr)!==BigInt(d.amount_idr)))issue(p,'EVENT_ARITHMETIC',e.id);if(d.cash_balance===undefined)legacy=true;else if(!uint(d.cash_balance?.before_idr)||!uint(d.cash_balance?.after_idr))issue(p,'INVALID_SNAPSHOT',e.id);else{before=d.cash_balance.before_idr;after=d.cash_balance.after_idr;}}
   }else if(e.kind==='SHIFT_OPENED'||e.kind==='SHIFT_CLOSED'){
    ref=d.shift_id;if(!ref){legacy=true;}else{const r=shifts.get(ref),opening=e.kind==='SHIFT_OPENED';if(link(p,e,r,e.kind,ref)){
     const amount=opening?r.opening_idr:r.closing_idr;
