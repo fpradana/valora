@@ -1,3 +1,13 @@
+## CP101E — cash + inventory cross-record integrity (CI pending)
+
+- Branch `work/cp101-release-readiness`; latest source candidate `1db9d91c5cee06e7786ed8e3f5fb6addadd3c0ed`.
+- Cash ledger validation: CP101B checks exact account pair and simulation-only policy. CP101E additionally catches orphan cash funding ledger rows when both movement and event are absent. Added `ORPHAN_LEDGER_ENTRY` issue and response-schema allowlist entry; test deletes event+movement but preserves ledger and expects MISMATCH.
+- Inventory transfer validation: CP101D catches dispatch/receipt events whose transfer aggregate was removed. Added `ORPHAN_TRANSFER_EVENT` and client response schema validation; tests cover dispatch-only and received transfer with aggregate removed, plus forged issue payload rejection.
+- Targeted baseline includes both chain suites. Earlier exact-SHA PostgreSQL run 52272634285 SUCCESS on CP101B candidate. Full consolidated regression has not yet produced a PASS for the current candidate; previous run cancelled by subsequent pushes. Run 52273063709 was pending allocation; PG run 52273063550 queued/in progress before the latest CP101E commits.
+- Latest source changes need fresh exact-SHA CI; do not reuse earlier run results as current candidate evidence.
+- Production/Commercial HOLD. No main merge/deployment, real data/funds, accounting policy invention, or demo work.
+- Next: fresh baseline, consolidated regression and PG matrix. Then audit cash settlement orphaning carefully (bank legs must not be misclassified as cash); otherwise continue operational shift and stock workflow controls.
+
 ## CP101D — cash + inventory integrity hardening (CI pending)
 
 - Branch `work/cp101-release-readiness`; latest source `937add7033e487a8a6d2d6651c27b14a0b0d8922`.
