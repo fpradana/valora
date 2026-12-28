@@ -342,6 +342,34 @@ try {
     assert.equal(persisted.cash,String(BigInt(before)-1000n));assert.equal(persisted.request.status,'APPROVED');
     assert.equal((await readback.integrity()).status,'PASS');
   });
+  if(process.env.VALORA_CP91_PG==='1')await check('cp105a-concurrent-idempotent-draft-and-rollback',async()=>{
+    const key=randomUUID();
+    const create=async(direction='BNS')=>{
+      const response=await dispatch(new Request(origin+'/api/v1/transactions',{
+        method:'POST',headers:{host:'127.0.0.1:3000',origin,'content-type':'application/json','idempotency-key':key,cookie:teller.cookie,'x-valora-session-binding':teller.binding},
+        body:JSON.stringify({direction})
+      }));
+      return {status:response.status,data:await response.json()};
+    };
+    const snapshot=()=>readback.execute(s=>structuredClone({transactions:s.transactions,cash:s.cash,stock:s.stock,ledger:s.ledger_entries,events:s.events}));
+    const before=await snapshot();
+    const results=await Promise.all([create(),create(),create()]);
+    const successful=results.filter(x=>x.status>=200&&x.status<300);
+    assert(successful.length>=1);
+    assert(successful.every(x=>x.data.id===successful[0].data.id));
+    assert(results.every(x=>x.status>=200&&x.status<300||x.status===409));
+    const after=await snapshot();
+    assert.equal(after.transactions.length,before.transactions.length+1);
+    assert.deepEqual(after.cash,before.cash);
+    assert.deepEqual(after.stock,before.stock);
+    assert.deepEqual(after.ledger,before.ledger);
+    const conflict=await create('BNB');
+    assert.equal(conflict.status,409);
+    assert.deepEqual(await snapshot(),after);
+    await assert.rejects(fixtures.execute(s=>{s.cash[0].amount='1';throw Error('CP105A forced rollback');},true),/CP105A forced rollback/);
+    assert.deepEqual(await snapshot(),after);
+    assert.equal((await readback.integrity()).status,'PASS');
+  });
   if(process.env.VALORA_CP91_PG==='1')await check('cp91-populated-database-migration-replay',async()=>{
     const snapshot=store=>store.execute(s=>structuredClone({requests:s.cash_movement_requests,cash:s.cash,movements:s.cash_movements,ledger:s.ledger_entries,events:s.events,stock:s.stock,transactions:s.transactions}));
     const before=await snapshot(readback);
