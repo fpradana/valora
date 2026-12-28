@@ -44,7 +44,13 @@ jobs:
       - name: Dependency vulnerability gate
         if: ${{ !cancelled() }}
         run: |
+          set +e
           npm audit --audit-level=high --json > dependency-audit.json
+          status=$?
+          node -e 'const a=require("./dependency-audit.json"); console.log(JSON.stringify({metadata:a.metadata,error:a.error,vulnerabilities:Object.values(a.vulnerabilities||{}).map(v=>({name:v.name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{title:x.title,url:x.url,severity:x.severity,range:x.range})}))},null,2))'
+          report_status=$?
+          if [ "$report_status" -ne 0 ]; then exit "$report_status"; fi
+          exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
