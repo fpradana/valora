@@ -90,6 +90,14 @@ try {
     report.recovery=JSON.parse((rehearsal.stdout||'').trim().split(/\r?\n/).at(-1));
     assert.equal(rehearsal.status,0,'Recovery rehearsal failed');
     assert.equal(report.recovery.status,'PASS');
+    phase='concurrency_exit';
+    const race=spawnSync(process.execPath,['--test','--test-reporter=tap','--test-name-pattern=DEV29 competing BNB|DEV96 batched canonical','tests/postgres.integration.mjs'],{env:{...env,VALORA_TEST_DATABASE_URL:recoveryUrl.href,DATABASE_URL:recoveryUrl.href},encoding:'utf8',timeout:180000});
+    const tap=race.stdout||'';
+    console.log(tap);
+    report.concurrency_exit={status:race.status===0?'PASS':'FAIL',passed:Number(tap.match(/^# pass (\d+)$/m)?.[1]||0),failed:Number(tap.match(/^# fail (\d+)$/m)?.[1]||0)};
+    assert.equal(race.status,0,'Concurrency exit failed');
+    assert.equal(report.concurrency_exit.passed,2,'Both targeted cases must execute');
+    assert.equal(report.concurrency_exit.failed,0);
   }
 } catch (error) {
   report.failure_phase = phase;
