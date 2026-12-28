@@ -14,6 +14,12 @@ export function inventoryChain(s,u){
 }
 // Internal read-only chain projection for authorized report services.
 export function scopedInventoryChain(s,u){
+ const scopedAdjustments=s.events.filter(e=>inScope(u,e)&&e.kind==='STOCK_ADJUSTED'&&Array.isArray(e.data?.stock_movements));
+ for(const e of scopedAdjustments){
+  const actor=s.accounts?.[e.actor],d=e.data||{};
+  requireThat(actor&&['Manager','Admin'].includes(actor.role)&&inScope(actor,e),'STOCK_HISTORY_INVALID','Aktor penyesuaian stok tidak memiliki kewenangan atau scope yang valid.',409);
+  requireThat(typeof d.reason==='string'&&d.reason.trim().length>0&&d.reason.length<=200&&typeof d.evidence==='string'&&d.evidence.trim().length>0&&d.evidence.length<=200,'STOCK_HISTORY_INVALID','Alasan atau bukti penyesuaian stok tidak valid.',409);
+ }
  const positions=s.stock.filter(p=>inScope(u,p));
  const byId=new Map(positions.map(p=>[p.id,p]));
  const byScope=new Map();for(const p of positions){const k=key(p.tenant,p.branch,p.location);if(!byScope.has(k))byScope.set(k,[]);byScope.get(k).push(p);}
