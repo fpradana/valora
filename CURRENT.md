@@ -1,11 +1,11 @@
-# VALORA — CP102C — shift identity and scope integrity (CI pending)
+# VALORA — CP102C — shift identity and scope integrity (fresh CI pending)
 
-- Branch `work/cp101-release-readiness`; latest code candidate `da995dfba679663b6f24e2a4d76b7b2f0248d28a`.
-- CP101B cash ledger: exact simulation clearing-account pair/policy; orphan funding ledger and duplicate ledger detection. Earlier cash-chain suite 12/12 passed on candidate 34351b05146a56fbdd576557e82325bad48c9989.
-- CP101D: orphan transfer aggregate deletion is already rejected by `scopedMovementDirectory` with `STOCK_HISTORY_INVALID`; regression asserts fail-closed behavior, no unreachable projection.
-- CP102B: shift close event actor must be operator or an in-scope Manager. Negative tests cover unrelated Teller, out-of-scope Manager; positive test preserves scoped Manager close.
-- CP102C: shift opening event now also requires canonical operator account to remain in the shift's tenant/branch/location scope. Negative test moves operator account to another tenant and expects `SHIFT_MISMATCH`.
-- Baseline run 52273833195 at earlier candidate 379ac133b581ac6f8caca5f96982d724e32b7642 was pending; it predates CP102C. PG run 52273862723 is queued at docs-only candidate 2545e74d8302eb44c537496f3e17d71e497129a2. Latest exact-SHA baseline/PG pending after marker commit.
-- Production/Commercial HOLD; no main merge/deploy, real data/funds, policy invention or demo work.
-- Next: verify exact-SHA CI; then continue stock adjustment actor/scope and shift lifecycle controls.
-- Release gates remain open: 188 manual, 218 UAT, 10 hosting, deployed preview/DB, Windows installer lifecycle, approved financial policy.
+- Branch `work/cp101-release-readiness`; latest source/test candidate `eedccfe543dccb29b70e09292d840227a5abdc56`.
+- CP102B/CP102C: cash chain validates close actor (operator or in-scope Manager) and opening actor's canonical account scope. Negative tests cover unrelated Teller, out-of-scope Manager, and operator account moved to another tenant; positive test preserves in-scope Manager close.
+- CI investigation: baseline 52273961098 at da995dfba679663b6f24e2a4d76b7b2f0248d28a failed 4/42 tests. Root cause: unit fixture used raw `domain.seed()` without `initAuth()`, so canonical `s.accounts` did not exist; production API initializes auth/accounts. This caused both expected actor-scope checks and a historical shift test to report MISMATCH. Corrected test fixture to initialize canonical demo accounts via `initAuth(baseSeed())`; no production guard weakened.
+- CP101D orphan transfer test now passes at that failed run (42 total, 38 pass, 4 fixture failures); earlier CP101D issue resolved.
+- PostgreSQL batch 52274014944 SUCCESS at docs candidate 5f8c2a3dd3abecebde4d82e778e9fe7322b95cde; not latest source. Fresh baseline + PG runs will trigger after this status marker.
+- Cash ledger CP101B/E retains exact simulation clearing account/policy, orphan funding ledger and duplicate ledger checks.
+- Production/Commercial HOLD; no main merge/deploy, real data/funds, policy invention or demo.
+- Next: exact-SHA baseline and PG verification; then continue stock adjustment maker/checker, shift lifecycle and transaction/report integrity.
+- Release gates open: 188 manual, 218 UAT, 10 hosting, deployed preview/DB, Windows installer lifecycle, approved financial policy.
