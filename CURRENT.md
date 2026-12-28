@@ -1,3 +1,11 @@
+# VALORA — CP106 verified; CP107 active
+
+- Exact candidate `b7566a27e621ab57147ea3a5a8d74d0685b9b36f`: Drizzle ORM pinned 0.45.4 with registry-verified integrity; GHSA-gpj5-g38j-94v9 remediated. Final npm audit zero vulnerabilities (zero HIGH/CRITICAL).
+- [Baseline](https://github.com/fpradana/valora/actions/runs/52348296250), [PostgreSQL](https://github.com/fpradana/valora/actions/runs/52348296325), [Security](https://github.com/fpradana/valora/actions/runs/52348296393) all SUCCESS; JSON HTTP, PostgreSQL/browser security and evidence upload PASS.
+- CP107 active: reconcile all 47 SINTA trace requirements against implementation and actual evidence; preserve unresolved policy/manual dispositions.
+- Production/Commercial HOLD; no main merge, deployment, real funds/data or policy invention. Scope frozen.
+
+## Previous evidence
 # VALORA — CP105A/CP105B verified; CP106 active
 
 - Exact candidate `78a7948706aaf5d132e74b39dcd5d43aefe5677b`: 1641/1641 regression, zero failures/skips, build and QA summary PASS. [Baseline](https://github.com/fpradana/valora/actions/runs/52340416608).
