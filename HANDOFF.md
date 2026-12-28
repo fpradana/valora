@@ -1,3 +1,11 @@
+## CP102E — stock count snapshot and maker/checker integrity (corrected CI pending)
+
+- Latest candidate: corrected signed-variance regex and scoped Manager self-review fixture; exact SHA is the current branch head after marker.
+- First baseline 52276383806 FAILED 46/48. Root causes were test-side: over-escaped regex rejected signed/positive digit variance; self-review test attempted Manager count outside location scope. Corrected the regex and set Manager test account/location scope. No production authorization check relaxed.
+- Stock chain validates canonical recorder account/scope; snapshot fingerprint; canonical stock row and denomination identity; physical/reserved and signed variance arithmetic; MATCHED/VARIANCE consistency; independent Manager/Admin review and single decision. Negative tests include forged actors, self-review, duplicate review, variance and metadata tampering.
+- Prior CP102D baseline 52275885962 SUCCESS; CP102D PostgreSQL 52275923397 SUCCESS. CP102E PG 52276415246 SUCCESS at earlier marker before final corrections; new exact-SHA baseline/PG pending.
+- No main merge/deployment, real data/funds, policy invention or demo. Production/Commercial HOLD.
+
 ## CP102E — stock count snapshot and maker/checker integrity (CI pending)
 
 - Branch `work/cp101-release-readiness`; candidate `19b31276079d129210c5cc31d76c60609270bc97`.
