@@ -9,10 +9,10 @@ const amount=v=>typeof v==='string'&&/^(0|[1-9]\d*)$/.test(v);
 const count=v=>Number.isSafeInteger(v)&&v>=0;
 const text=v=>typeof v==='string'&&v.trim().length>0;
 const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
-const envelopePayload=x=>Object.fromEntries(Object.entries(x).filter(([k])=>!['envelope_hash','envelope_version','internal_export'].includes(k)));
+const envelopePayload=x=>Object.fromEntries(Object.entries(x).filter(([k])=>!['envelope_hash','envelope_version',...(x.envelope_version===1?['internal_export']:[])].includes(k)));
 const envelopeHash=x=>createHash('sha256').update(canonicalJson(envelopePayload(x))).digest('hex');
-export function sealReportSnapshot(x){const sealed={...x,envelope_version:1};return {...sealed,envelope_hash:envelopeHash(sealed)};}
-const validEnvelopeSeal=x=>x.envelope_version===undefined&&x.envelope_hash===undefined?true:x.envelope_version===1&&/^[a-f0-9]{64}$/.test(x.envelope_hash||'')&&envelopeHash(x)===x.envelope_hash;
+export function sealReportSnapshot(x){const sealed={...x,envelope_version:2};return {...sealed,envelope_hash:envelopeHash(sealed)};}
+const validEnvelopeSeal=x=>x.envelope_version===undefined&&x.envelope_hash===undefined?true:[1,2].includes(x.envelope_version)&&/^[a-f0-9]{64}$/.test(x.envelope_hash||'')&&envelopeHash(x)===x.envelope_hash;
 
 export function validStoredReport(x){
  if(!obj(x)||!text(x.id)||!text(x.code)||!text(x.label)||x.status!=='INTERNAL_SNAPSHOT'||x.official!=='BLOCKED_POLICY'||typeof x.internal_export!=='boolean'||!obj(x.filter)||!text(x.note)||!Array.isArray(x.columns)||!x.columns.length||!x.columns.every(text)||new Set(x.columns).size!==x.columns.length||!Array.isArray(x.rows)||x.rows.length>10000||!x.rows.every(r=>Array.isArray(r)&&r.length===x.columns.length&&r.every(v=>typeof v==='string'||Number.isSafeInteger(v)))||![2,3,4].includes(x.definition_version))return false;
