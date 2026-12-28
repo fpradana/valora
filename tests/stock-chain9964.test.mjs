@@ -66,3 +66,8 @@ test('CP102E stock count chain rejects altered row variance and missing evidence
  e.data.rows[0].variance='999';
  assert.throws(()=>read(s,M),x=>x.code==='STOCK_HISTORY_INVALID');
 });
+test('CP102E stock count chain binds every row to immutable snapshot fingerprint',()=>{
+ const s=seed(),r=recordCount(s,T,true),e=s.events.find(x=>x.id===r.id);
+ e.data.rows[0].currency='EUR';
+ assert.throws(()=>read(s,M),x=>x.code==='STOCK_HISTORY_INVALID');
+});
