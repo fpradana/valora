@@ -1,3 +1,12 @@
+## CP102B — shift close authorization integrity (CI pending)
+
+- Branch `work/cp101-release-readiness`; candidate `9da16f7ec124fcc6645d6ca722607bd73a204da3`.
+- Cash ledger validation covers exact simulation clearing pairs, simulation-only policy, orphan funding ledger, duplicate ledger entries.
+- CP101D orphan transfer experiment corrected: `scopedMovementDirectory` already rejects transfer events with missing aggregate as `STOCK_HISTORY_INVALID`; unreachable projection removed; tests assert fail-closed for dispatch and receipt.
+- New CP102B finding: chain validator did not verify close-event actor authorization. It now requires the closer to be shift operator or canonical account role Manager, matching `closeScopedShift` permission. Added test mutating close event actor to unrelated Teller and expects `SHIFT_MISMATCH`.
+- Previous baseline run 52273502714 (f7a776f80d5a97d95fbef2842122b0b6d1434425) and PG run 52273536841 (7b396d231803812e8cf846952f709e3463a1e826) are not current code evidence. Latest exact-SHA CI pending after status marker.
+- No main merge/deployment, real data/funds, policy invention or demo. Production/Commercial HOLD.
+
 ## CP101F — fail-closed verification correction (CI pending)
 
 - Branch `work/cp101-release-readiness`; source candidate `f7a776f80d5a97d95fbef2842122b0b6d1434425`.
