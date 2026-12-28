@@ -1,3 +1,12 @@
+## CP101D — cash + inventory integrity hardening (CI pending)
+
+- Branch `work/cp101-release-readiness`; latest source `937add7033e487a8a6d2d6651c27b14a0b0d8922`.
+- CP101B cash validator fix: exact ledger account pair and simulation-only policy checked against existing `finance.mjs` writers; negative tests for tampered funding clearing, BNS/BNB settlement counterpart and altered ledger policy. Earlier exact candidate `d9d126b8f77a029041bef4c1271e0e5ec83bef68`: baseline targeted cash-chain suite/build/HTTP smoke/TypeScript PASS; PostgreSQL matrix run 52272634285 SUCCESS. Full regression run 52272634202 still running at last poll.
+- CP101D inventory finding: orphan transfer lifecycle events were ignored when their `stock_transfers` aggregate was absent. New validator emits `ORPHAN_TRANSFER_EVENT` on each affected stock position for orphan dispatch/receipt events. Client response validator accepts and validates this finding. Regression covers deleted aggregate after dispatch and after receipt.
+- Baseline targeted workflow includes `tests/cash-chain9965.test.mjs` and `tests/stock-chain9964.test.mjs`. A new `[batch-gate]` commit is used to trigger baseline consolidated regression and the disposable PostgreSQL matrix on the latest candidate.
+- No main merge/deployment, production credentials/data/funds, policy invention or demo work. Commercial/Production HOLD.
+- Next: verify exact-SHA CI; remediate any test failure. Then inspect other transfer lifecycle invariants and stock adjustment authorization/audit consistency.
+
 ## CP101B — cash ledger semantic integrity (CI pending)
 
 - Branch `work/cp101-release-readiness`; base CP101A docs branch; candidate `d9d126b8f77a029041bef4c1271e0e5ec83bef68`.
