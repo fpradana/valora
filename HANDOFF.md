@@ -1,3 +1,12 @@
+## CP103 — cross-domain cash/stock transaction reconciliation (next)
+
+- CP102F candidate `350c9e532185f981b4594e0bf68d32759a2a5312`; baseline 52277511721 SUCCESS (targeted tests, build, production HTTP smoke, TypeScript). PostgreSQL gate 52277551430 SUCCESS (cp89/cp91, RBAC74, BANK84) on docs marker 5137eba013d18c7d07703c4f101879854cc9eee8 containing CP102F source.
+- CP102F transfer chain checks canonical maker (Manager/Admin), canonical receiver (Manager/Admin/SuperAdmin), account scope, event branch/location, and separation of maker/receiver; tests forge tenant, branch, role.
+- CP102E baseline 52277230475 PASS (48/48, build, HTTP smoke, TypeScript), PostgreSQL 52277001778 PASS.
+- CP102D stock adjustment actor/evidence verified; CP102B/C shift opener/closer actor/scope guards implemented.
+- Next inspect transaction -> inventory reservation/physical handover -> cash settlement/ledger links and harden only missing invariants with conservation and negative tests.
+- No main merge/deployment, real data/funds, policy invention or demo. Production/Commercial HOLD.
+
 ## CP102F — stock transfer maker/checker integrity (CI pending)
 
 - Branch `work/cp101-release-readiness`; candidate `350c9e532185f981b4594e0bf68d32759a2a5312`.
