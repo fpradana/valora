@@ -1,3 +1,13 @@
+# VALORA — CP104C verified; CP105A active
+
+- Exact candidate `533bfd37be4b54adbab4728eaa2da473c28f5cc2`: 1,641/1,641 regression, zero failures/skips; build, HTTP smoke, TypeScript and QA summary PASS. [Baseline](https://github.com/fpradana/valora/actions/runs/52330246532).
+- PostgreSQL matrix 3/3 PASS. [Gate](https://github.com/fpradana/valora/actions/runs/52330246467).
+- CP104C stale SIPESAT preview rejection and immutable saved snapshot tested using authorized actor; Manager denial retained. Envelope v2 binds stored export capability; current authorization remains separate.
+- CP105A active: actual PostgreSQL races, replay, atomicity and ledger invariants. CP105B recovery follows only after gate.
+- Scope frozen: [PRD](PRD_V1.0.md), [roadmap](ROADMAP_V1.0.md), [acceptance](RELEASE_ACCEPTANCE_V1.0.md), [backlog](BACKLOG_V1.1.md). No new features or demo.
+- Production/Commercial HOLD. No main merge, deployment, real data/funds or policy invention. Open gates: 188 manual, 218 UAT, 10 hosting, deployed preview/DB, Windows lifecycle, approved financial policy.
+
+## Previous verified baseline
 # VALORA — CP104B — immutable report snapshot envelope seal (verified)
 
 - Branch `work/cp101-release-readiness`; exact code/test candidate `539c435ac4226b8a95db17bf58f9c601d10024ff`.
