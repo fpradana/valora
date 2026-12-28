@@ -7,3 +7,22 @@ test('DEV9964 transfer lifecycle conserves physical plus transit; destination sc
 test('DEV9964 duplicate dispatch, missing receipt, unexpected receipt and wrong actor are not reported as reconciled',()=>{for(const variant of ['duplicate','missing','unexpected','actor']){const s=seed(),p=pos(s),t=transfer(s,p);if(variant==='duplicate'){s.events.push({...structuredClone(s.events[0]),id:'duplicate'})}else if(variant==='actor'){s.events[0].actor='wrong'}else{write(s,A,'stock-transfers/'+t.id+'/receive',{evidence:'DEMO'});if(variant==='missing')s.events.pop();else t.status='IN_TRANSIT'}const r=read(s);assert.equal(r.transfers[0].status,'MISMATCH',variant);assert.equal(r.in_transit.length,0);assert.ok(validInventoryChain(r));}});
 test('DEV9964 invalid snapshot fails closed, client rejects forged counts, totals, duplicate rows and malformed balances',()=>{const s=seed(),p=pos(s);transfer(s,p);const r=read(s);assert.ok(validInventoryChain(r));for(const f of [x=>x.in_transit[0].pieces='999',x=>x.positions.push(x.positions[0]),x=>x.positions[0].status='FAKE',x=>x.positions[0].current.reserved='bad',x=>x.transfers[0].pieces='0',x=>x.transfers[0].issues.push('unknown')]){const a=structuredClone(r);f(a);assert.equal(validInventoryChain(a),false)}s.events[0].data.stock_movements[0].after.physical='999';assert.throws(()=>read(s),e=>e.code==='STOCK_HISTORY_INVALID');});
 test('DEV9964 aggregates same denomination by branch, excludes unrelated tenant, validates HTTP scoped read',async()=>{const {mkdtempSync,rmSync}=await import('node:fs');const {tmpdir}=await import('node:os');const {join}=await import('node:path');const dir=mkdtempSync(join(tmpdir(),'valora-chain-'));process.env.VALORA_DATA_DIR=dir;delete process.env.DATABASE_URL;const {dispatch}=await import('../src/api.mjs');const call=(path,method='GET',body,cookie='')=>dispatch(new Request('http://127.0.0.1:3000/api/v1/'+path,{method,headers:{host:'127.0.0.1:3000',origin:'http://127.0.0.1:3000',cookie,'content-type':'application/json','idempotency-key':randomUUID()},...(body===undefined?{}:{body:JSON.stringify(body)})}));try{const login=async username=>{const res=await call('auth/login','POST',{username,password:'ValoraDemo!2026'});assert.equal(res.status,200);return res.headers.get('set-cookie').split(';')[0]};const m=await login('manager-01'),t=await login('teller-01'),o=await login('owner-01');const rows=await(await call('stock','GET',undefined,m)).json();const p=rows.find(x=>x.location===T.location&&x.rate_id==='demo-USD-100-A');for(const [physical,pieces] of [[p.physical,'2'],[String(BigInt(p.physical)-2n),'3']])assert.equal((await call('stock/transfers','POST',{stock_id:p.id,to_location:T2.location,pieces,expected_physical:physical,reason:'QA',evidence:'DEMO'},m)).status,200);const res=await call('stock/reconciliation/chain','GET',undefined,m);assert.equal(res.status,200);const r=await res.json();assert.ok(validInventoryChain(r));assert.equal(r.in_transit[0].pieces,'5');assert.equal(r.transfers.length,2);assert.ok((await(await call('stock/reconciliation/chain','GET',undefined,t)).json()).positions.every(x=>x.location===T.location));assert.equal((await call('stock/reconciliation/chain','GET',undefined,o)).status,403)}finally{rmSync(dir,{recursive:true,force:true})}});
+test('CP101D orphan dispatch/receipt events cannot report a healthy inventory chain after transfer aggregate loss',()=>{
+ const dispatchOnly=seed(),source=pos(dispatchOnly),transferRow=transfer(dispatchOnly,source);
+ dispatchOnly.stock_transfers=dispatchOnly.stock_transfers.filter(x=>x.id!==transferRow.id);
+ const dispatchResult=read(dispatchOnly);
+ assert.equal(result(dispatchOnly,source).status,'MISMATCH');
+ assert.ok(result(dispatchOnly,source).issues.some(x=>x.code==='ORPHAN_TRANSFER_EVENT'));
+ assert.equal(dispatchResult.transfers.length,0);
+
+ const received=seed(),src=pos(received),dst=pos(received,T2),row=transfer(received,src);
+ write(received,A,'stock-transfers/'+row.id+'/receive',{evidence:'DEMO'});
+ received.stock_transfers=received.stock_transfers.filter(x=>x.id!==row.id);
+ const receivedResult=read(received);
+ assert.equal(result(received,src).status,'MISMATCH');
+ assert.equal(result(received,dst).status,'MISMATCH');
+ assert.ok(result(received,src).issues.some(x=>x.code==='ORPHAN_TRANSFER_EVENT'));
+ assert.ok(result(received,dst).issues.some(x=>x.code==='ORPHAN_TRANSFER_EVENT'));
+ assert.equal(receivedResult.transfers.length,0);
+ assert.ok(validInventoryChain(receivedResult));
+});
