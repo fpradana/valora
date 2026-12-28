@@ -1,12 +1,11 @@
-# VALORA — CP102E — stock count snapshot and maker/checker integrity (CI pending)
+# VALORA — CP102E — stock count snapshot and maker/checker integrity (corrected CI pending)
 
-- Branch `work/cp101-release-readiness`; latest source/test candidate `19b31276079d129210c5cc31d76c60609270bc97`.
-- CP102B/C: cash chain validates shift opener canonical account scope and close actor (operator or in-scope Manager). Test fixtures initialize canonical accounts via `initAuth(baseSeed())`.
-- CP102D: stock adjustment chain validates canonical Manager/Admin actor and tenant/branch/location scope plus persisted nonempty reason/evidence. Exact-SHA baseline 52275885962 SUCCESS at `2f5daefcffeb83acb86b413362c87f378cd82c0b`; build, targeted tests, production HTTP smoke and TypeScript all PASS. PostgreSQL gate 52275923397 SUCCESS at docs marker `53fb7857f9870f5e16ebf54bcc562c68216056fa`, which includes CP102D source/tests.
-- CP102E: stock count history now validates recorder account/scope, canonical row identity and denomination metadata, immutable snapshot SHA-256, physical/reserved bounds, signed variance arithmetic, status consistency, and independent Manager/Admin review with single terminal decision. Negative tests cover forged recorder/reviewer, self-review, duplicate review, row variance tampering, and snapshot metadata tampering.
-- CP101D orphan transfer dispatch/receipt aggregate still fails closed; previously verified in regression.
-- Latest CP102E exact-SHA baseline + PostgreSQL matrix pending; no PASS claim yet.
-- Cash ledger CP101B/E retains exact simulation clearing accounts/policy, orphan funding ledger and duplicate ledger checks.
+- Branch `work/cp101-release-readiness`; latest candidate after correction: signed-variance regex and scoped Manager self-review fixture corrected; exact SHA pending after this marker.
+- CP102D exact-SHA baseline 52275885962 SUCCESS at 2f5daefcffeb83acb86b413362c87f378cd82c0b; build, targeted tests, production HTTP smoke and TypeScript PASS. PostgreSQL gate 52275923397 SUCCESS at 53fb7857f9870f5e16ebf54bcc562c68216056fa (includes CP102D).
+- CP102E first baseline 52276383806 FAILED at 19b31276079d129210c5cc31d76c60609270bc97: 46/48 passed. Two test defects identified: signed-variance regex contained an over-escaped digit class; self-review test used unscoped Manager fixture without location. Corrected regex to actual digit class and scoped the Manager fixture to L01. No production guard weakened.
+- CP102E implementation validates stock count recorder canonical account/scope; row identity and denomination metadata; reconstructed snapshot SHA-256; physical/reserved bounds; signed variance arithmetic; status consistency; independent Manager/Admin review and unique terminal decision. Negative tests cover forged recorder/reviewer, self-review, duplicate review, altered variance and snapshot metadata.
+- PostgreSQL gate 52276415246 SUCCESS at 439b36299b150201fff3e121383fb25b433e4448 (docs marker includes then-current CP102E source, but predates the latest two corrections). Fresh exact-SHA baseline + PG pending after marker.
+- CP102D stock adjustment actor/scope/evidence guard remains verified at prior exact-SHA baseline.
 - Production/Commercial HOLD; no main merge/deploy, real data/funds, policy invention or demo.
-- Next: exact-SHA CI; then transfer actor attribution and cross-transaction report integrity.
+- Next: verify corrected CP102E exact-SHA baseline + PG; then CP102F transfer lifecycle integrity and cross-transaction reconciliation.
 - Release gates open: 188 manual, 218 UAT, 10 hosting, deployed preview/DB, Windows installer lifecycle, approved financial policy.
