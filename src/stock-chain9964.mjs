@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {inScope,requireThat} from './domain.mjs';
 import {scopedMovementDirectory} from './operations17.mjs';
 const uint=v=>typeof v==='string'&&/^\d+$/.test(v);
@@ -27,9 +28,11 @@ export function scopedInventoryChain(s,u){
   requireThat(a&&['Teller','Manager','Admin'].includes(a.role)&&inScope(a,e),'STOCK_HISTORY_INVALID','Aktor stock count tidak memiliki akun atau scope yang valid.',409);
   requireThat(typeof d.fingerprint==='string'&&/^[a-f0-9]{64}$/.test(d.fingerprint)&&typeof d.reason==='string'&&d.reason.trim().length>0&&d.reason.length<=200&&Array.isArray(rows)&&rows.length>0&&rows.length<=100,'STOCK_HISTORY_INVALID','Snapshot stock count tidak valid.',409);
   const ids=new Set();
+  const snapshotRows=rows.map(({id,branch,location,currency,face,grade,physical,reserved})=>({id,branch,location,currency,face,grade,physical,reserved}));
+  requireThat(createHash('sha256').update(JSON.stringify(snapshotRows)).digest('hex')===d.fingerprint,'STOCK_HISTORY_INVALID','Fingerprint stock count tidak cocok dengan snapshot.',409);
   for(const row of rows){
    const p=s.stock.find(x=>x.id===row.id&&inScope(u,x)&&x.branch===e.branch&&x.location===e.location);
-   requireThat(p&&!ids.has(row.id)&&uint(row.physical)&&uint(row.reserved)&&uint(row.actual)&&typeof row.variance==='string'&&/^-?(0|[1-9]\\d{0,17})$/.test(row.variance)&&BigInt(row.physical)>=BigInt(row.reserved)&&BigInt(row.actual)-BigInt(row.physical)===BigInt(row.variance),'STOCK_HISTORY_INVALID','Baris stock count tidak valid.',409);
+   requireThat(p&&p.branch===row.branch&&p.location===row.location&&p.currency===row.currency&&p.face===row.face&&p.grade===row.grade&&!ids.has(row.id)&&uint(row.physical)&&uint(row.reserved)&&uint(row.actual)&&typeof row.variance==='string'&&/^-?(0|[1-9]\\d{0,17})$/.test(row.variance)&&BigInt(row.physical)>=BigInt(row.reserved)&&BigInt(row.actual)-BigInt(row.physical)===BigInt(row.variance),'STOCK_HISTORY_INVALID','Baris stock count tidak valid.',409);
    ids.add(row.id);
   }
   requireThat(['MATCHED','VARIANCE'].includes(d.status)&&((rows.some(x=>x.variance!=='0'))===(d.status==='VARIANCE')),'STOCK_HISTORY_INVALID','Status stock count tidak konsisten.',409);
