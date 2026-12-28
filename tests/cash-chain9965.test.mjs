@@ -83,3 +83,11 @@ test('CP102B scoped Manager is an authorized independent shift closer',()=>{
  assert.equal(p(s).status,'CHAIN_MATCH');
  assert.ok(validCashChain(read(s)));
 });
+test('CP102C shift opening requires the canonical operator account to remain in scope',()=>{
+ const s=seed(),sh=open(s);
+ s.accounts[sh.operator].tenant='demo-b';
+ const a=p(s);
+ assert.equal(a.status,'MISMATCH');
+ assert.ok(a.issues.some(x=>x.code==='SHIFT_MISMATCH'));
+ assert.ok(validCashChain(read(s)));
+});
