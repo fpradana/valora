@@ -1,3 +1,12 @@
+## CP103A — cross-domain cash/stock proof actor integrity (CI pending)
+
+- Branch `work/cp101-release-readiness`; candidate `da10c15c465306db1767d3574bcca367c3be946e`.
+- CP103A strengthens `permission-financial-reconciliation-v20.mjs`: the maker must be an active canonical SuperAdmin account in tenant/scope; the operational approver must be an active canonical Manager account in tenant/scope. This closes the gap where `REVIEW_DECISION.actor` only had to be nonempty and different from creator.
+- Tests added for reviewer forged ID, inactive, wrong role, foreign tenant, wrong branch and inactive maker. Full regression + PG matrix pending after batch-gate marker.
+- CP102F baseline 52277511721 SUCCESS (targeted tests, build, HTTP smoke, TypeScript); PG matrix 52277551430 SUCCESS all three jobs. CP102E baseline 52277230475 PASS (48/48, build, HTTP smoke, TypeScript), PG 52277001778 PASS.
+- Cross-domain proof continues to validate workflow, review, settlement, simulation ledger, cash balance, handover and stock movement; it does not authorize accounting posting.
+- No main merge/deployment, real data/funds, policy invention or demo. Production/Commercial HOLD.
+
 ## CP103 — cross-domain cash/stock transaction reconciliation (next)
 
 - CP102F candidate `350c9e532185f981b4594e0bf68d32759a2a5312`; baseline 52277511721 SUCCESS (targeted tests, build, production HTTP smoke, TypeScript). PostgreSQL gate 52277551430 SUCCESS (cp89/cp91, RBAC74, BANK84) on docs marker 5137eba013d18c7d07703c4f101879854cc9eee8 containing CP102F source.
