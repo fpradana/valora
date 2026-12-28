@@ -1,5 +1,6 @@
 // Runs only against a newly created local database containing synthetic data.
 import pg from 'pg';
+import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {mkdirSync, writeFileSync} from 'node:fs';
@@ -24,6 +25,8 @@ const report = {
 };
 let pool;
 let created = false;
+let recoveryDb;
+let recoveryCreated=false;
 let phase = 'setup';
 try {
   if (process.env.VALORA_PG_QA_CONFIRM !== 'CREATE_DISPOSABLE_LOCAL_DATABASE') {
@@ -75,11 +78,28 @@ try {
   if (result.status !== 0 || report.cases.length !== expectedCases || report.cases.some(c => c.status !== 'PASS')) {
     throw Error('Incomplete runtime cases');
   }
+  if(cp91){
+    phase='recovery';
+    recoveryDb='valora_qa'+VERSION.split('.')[1]+'_'+randomBytes(8).toString('hex');
+    await pool.query('CREATE DATABASE '+recoveryDb);
+    recoveryCreated=true;
+    const recoveryUrl=new URL(admin);recoveryUrl.pathname='/'+recoveryDb;
+    const recovery=spawnSync(process.execPath,['scripts/migrate.mjs'],{env:{...env,DATABASE_URL:recoveryUrl.href},timeout:120000});
+    assert.equal(recovery.status,0,'Recovery target migration failed');
+    const rehearsal=spawnSync(process.execPath,['scripts/qa-pg-recovery105.mjs'],{env:{...env,VALORA_CP105_RECOVERY_URL:recoveryUrl.href,VALORA_CP105_CHILD:'ISOLATED_DATABASES_ONLY'},encoding:'utf8',timeout:120000});
+    report.recovery=JSON.parse((rehearsal.stdout||'').trim().split(/\r?\n/).at(-1));
+    assert.equal(rehearsal.status,0,'Recovery rehearsal failed');
+    assert.equal(report.recovery.status,'PASS');
+  }
 } catch (error) {
   report.failure_phase = phase;
   report.error_type = error.name;
   process.exitCode = 1;
 } finally {
+  if(recoveryCreated){
+    try{await pool.query('DROP DATABASE '+recoveryDb);report.recovery_cleanup='PASS';}
+    catch{report.recovery_cleanup='FAIL';report.remaining_recovery_database=recoveryDb;process.exitCode=1;}
+  }
   if (created) {
     try {
       await pool.query('DROP DATABASE ' + db);
