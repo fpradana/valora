@@ -1,3 +1,13 @@
+## CP104A — report snapshot envelope integrity
+
+- Code/test candidate `4d00e8fad73365f1c9794cccc042e4e8458032ea` on `work/cp101-release-readiness`.
+- History listing and detail reads now share snapshot envelope/content validation: canonical label, actor/tenant/scope, status, official policy marker and canonical ISO timestamp.
+- Export authorization remains distinct. Stored flag alone never authorizes; endpoint also checks current role/report catalog. Compliance beta export remains synthetic-only/watermarked.
+- Added tampering tests for label, timestamp, official status, malformed export flag and status; isolation tests for actor, tenant and branch.
+- Build, HTTP smoke, TypeScript and targeted baseline PASS on run 52324454339. Consolidated regression was skipped on that source commit; docs batch-gate requests full regression before acceptance.
+- Previous first full attempt found one expected-code mismatch between integrity failure and EXPORT_BLOCKED. Fixed by separating integrity from policy; test expectation preserved. Final batch regression pending.
+- No main merge/deployment. Production/Commercial HOLD.
+
 ## CP103D — cash-chain actor, review and orphan-ledger integrity (verified)
 
 - Exact code/test candidate `b186f1cd6846106c87bba2a5a4c9dbdf2bafed91` on `work/cp101-release-readiness`.
