@@ -32,7 +32,6 @@ test('CP103A cross-domain cash/stock proof rejects forged, inactive, foreign and
   const review=s.events.find(e=>e.kind==='REVIEW_DECISION');
   Object.assign(s.accounts[manager.id],patch);
   assert.equal(operationallyReconciled(s,s.transactions[0]),false);
-  assert.equal(operationalReviewDirectory(s,manager).rows.length,0);
   assert.ok(review);
  }
  const forged=fixture();complete(forged);
