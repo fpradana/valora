@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';
-import {seed,run,profiles} from '../src/domain.mjs';import {requireLkuOpening} from '../src/beta-report-client9998.mjs';import {encodeState,decodeState} from '../src/state-codec.mjs';
-const [T,T2,M,O,C,A,B]=profiles;
+import {seed as baseSeed,run,profiles} from '../src/domain.mjs';import {initAuth} from '../src/auth.mjs';import {requireLkuOpening} from '../src/beta-report-client9998.mjs';import {encodeState,decodeState} from '../src/state-codec.mjs';
+const [T,T2,M,O,C,A,B]=profiles;const seed=()=>initAuth(baseSeed());
 const read=(s,u=C,month='2026-12')=>run(s,u,'GET','reports/lku-draft',{}, {month,branch:'JKT'});
 const usd=p=>p.opening_evidence.find(r=>r.currency==='USD');
 const write=(s,u,path,b)=>run(s,u,'POST',path,b,{},randomUUID());
