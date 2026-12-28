@@ -158,3 +158,11 @@ test('CP103D orphan settlement ledger cannot disappear when its cash event is mi
  assert.ok(result.issues.some(x=>x.code==='SETTLEMENT_TOTAL_MISMATCH'&&x.reference===tx.id));
  assert.ok(validCashChain(read(s)));
 });
+test('CP103D canonical tenant Admin remains a valid funding and independent variance-review actor',()=>{
+ const s=seed();move(s,'100','DEPOSIT',A,T);
+ assert.equal(p(s).status,'CHAIN_MATCH');
+ const r=recon(s,String(BigInt(cash(s).amount)+25n));
+ write(s,A,'cash/reconciliations/'+r.id+'/review',{synthetic:true,decision:'ACKNOWLEDGED',reason:'Admin review'});
+ assert.equal(p(s).status,'CHAIN_MATCH');
+ assert.ok(validCashChain(read(s)));
+});
