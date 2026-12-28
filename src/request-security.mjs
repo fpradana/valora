@@ -7,8 +7,8 @@ try{decodeURIComponent(url.search.replace(/\+/g,' '));decodeURIComponent(url.pat
 
 // Local simulation only. A browser can send a foreign Host to a loopback server
 // via DNS rebinding; origin checking on mutations alone does not cover reads.
+const local=/^(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?$/i;
 export function localRequestOrigin(url,host){
- const local=/^(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?$/i;
  const deny=()=>{throw new DomainError('ORIGIN_DENIED','Host tidak valid untuk simulasi lokal.',403)};
  if(!['http:','https:'].includes(url.protocol)||url.username||url.password||!local.test(url.host))deny();
  if(host===null||host===undefined)return url.origin;
@@ -17,10 +17,26 @@ export function localRequestOrigin(url,host){
  if(actual.port!==url.port)deny();
  return actual.origin;
 }
+function validPreviewOrigin(value){
+ try{
+  const u=new URL(value),labels=u.hostname.split('.');
+  return u.protocol==='https:'&&u.origin===value&&u.hostname.length<=253&&labels.length>1&&/[a-z]/.test(labels.at(-1))&&labels.every(label=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label));
+ }catch{return false;}
+}
+function previewRequestOrigin(url,headers){
+ const deny=()=>{throw new DomainError('ORIGIN_DENIED','Origin tidak sesuai.',403)};
+ const allowed=(process.env.VALORA_PREVIEW_ORIGINS||'').split(',').map(value=>value.trim());
+ if(process.env.VERCEL_ENV!=='preview'||!allowed.every(validPreviewOrigin)||!allowed.includes(url.origin)||url.protocol!=='https:'||url.username||url.password||headers.get('host')!==url.host)deny();
+ // Forwarded headers cannot select the origin: they may only corroborate the URL and Host.
+ const forwardedHost=headers.get('x-forwarded-host'),forwardedProto=headers.get('x-forwarded-proto');
+ if((forwardedHost!==null&&forwardedHost!==url.host)||(forwardedProto!==null&&forwardedProto!=='https'))deny();
+ return url.origin;
+}
 export function guardLocalRequest(req,url){
- const expected=localRequestOrigin(url,req.headers.get('host'));
+ const preview=process.env.VERCEL_ENV==='preview'&&!local.test(url.host);
+ const expected=preview?previewRequestOrigin(url,req.headers):localRequestOrigin(url,req.headers.get('host'));
  const origin=req.headers.get('origin'),site=req.headers.get('sec-fetch-site');
- if((origin!==null&&origin!==expected)||(site!==null&&site!=='same-origin'&&!(req.method==='GET'&&site==='none')))throw new DomainError('ORIGIN_DENIED','Origin tidak sesuai.',403);
+ if((origin!==null&&origin!==expected)||(site!==null&&site!=='same-origin'&&!(req.method==='GET'&&site==='none'))||(preview&&req.method!=='GET'&&(origin!==expected||site!=='same-origin')))throw new DomainError('ORIGIN_DENIED','Origin tidak sesuai.',403);
 }
 export function guardApiPath(url){
  const p=url.pathname;
