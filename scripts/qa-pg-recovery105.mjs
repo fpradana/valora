@@ -6,7 +6,8 @@ if(process.env.VALORA_CP105_CHILD!=='ISOLATED_DATABASES_ONLY')throw Error('Dispo
 const sourceUrl=localPgUrl(process.env.DATABASE_URL,'qa');
 const targetUrl=localPgUrl(process.env.VALORA_CP105_RECOVERY_URL,'qa');
 assert.notEqual(sourceUrl.pathname,targetUrl.pathname);
-assert.equal(sourceUrl.origin,targetUrl.origin);
+assert.equal(sourceUrl.host,targetUrl.host);
+assert.equal(sourceUrl.username,targetUrl.username);
 const source=new PgStore(sourceUrl.href),target=new PgStore(targetUrl.href);
 try{
  const backup=await source.execute(logicalBackup);
@@ -17,6 +18,11 @@ try{
  const corrupted=structuredClone(backup);
  for(const key of Object.keys(corrupted))delete corrupted[key];
  assert.throws(()=>logicalRestore(corrupted));
+ assert.throws(()=>logicalRestore({...backup,payload:backup.payload+' '}),/Checksum/);
+ assert.throws(()=>logicalRestore({...backup,sha256:'0'.repeat(64)}),/Checksum/);
+ const pristine=await target.execute(transferEvidence);
+ await assert.rejects(async()=>transferToStore(target,logicalRestore({...backup,payload:backup.payload+' '})),/Checksum/);
+ assert.deepEqual(await target.execute(transferEvidence),pristine);
  const actual=await transferToStore(target,restored);
  assert.deepEqual(actual,expected);
  assert.equal((await target.integrity()).status,'PASS');
