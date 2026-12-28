@@ -1,3 +1,13 @@
+# VALORA — CP105 runtime evidence verified; concurrency exit review active
+
+- Candidate `8ccb1acc8361c7db80942fcee08db5d45b4cf3ce`: baseline 1641/1641 PASS, zero failures/skips, build and QA summary PASS. [CI](https://github.com/fpradana/valora/actions/runs/52335214277).
+- PostgreSQL matrix 3/3 PASS; CP91 profile 12/12 including CP105A concurrent idempotent draft and rollback. [CI](https://github.com/fpradana/valora/actions/runs/52335214247).
+- CP105B logical restore rehearsal PASS: 4 transactions, 2 ledger entries, 29 events, checksum match, overwrite and invalid backup denied, migration and both database cleanups PASS, source integrity PASS.
+- Prior billing-blocked runs did not execute; successful rerun after visibility change to public. No production data permitted.
+- CP105A exit review still requires explicit posting-race and late-persistence rollback evidence; do not infer these from draft rollback. CP105B synthetic recovery evidence verified; no production disaster recovery claim.
+- Production/Commercial HOLD. Scope and acceptance unchanged.
+
+## Previous evidence
 # VALORA — CP104C verified; CP105A active
 
 - Exact candidate `533bfd37be4b54adbab4728eaa2da473c28f5cc2`: 1,641/1,641 regression, zero failures/skips; build, HTTP smoke, TypeScript and QA summary PASS. [Baseline](https://github.com/fpradana/valora/actions/runs/52330246532).
