@@ -1,3 +1,11 @@
+## CP101F — fail-closed verification correction (CI pending)
+
+- Branch `work/cp101-release-readiness`; source candidate `f7a776f80d5a97d95fbef2842122b0b6d1434425`.
+- CI failure found in run 52273266974: 37/38 targeted tests passed; CP101D orphan-transfer test failed with `STOCK_HISTORY_INVALID` from `scopedMovementDirectory`. This is existing fail-closed behavior. The attempted position-issue projection was unreachable and has been removed; client schema allowlist restored. Regression now asserts orphan dispatch and receipt aggregates fail closed.
+- CP101B cash-ledger tests pass at prior candidate: exact account pair and simulation policy, altered clearing, BNS/BNB counterpart, orphan funding ledger and duplicate ledger checks.
+- Fresh exact-SHA CI will be triggered by [batch-gate] status commit. No PASS claim until current candidate completes.
+- Production/Commercial HOLD. No main merge/deploy, real data/funds, policy invention, or demo.
+
 ## CP101E — cash + inventory cross-record integrity (CI pending)
 
 - Branch `work/cp101-release-readiness`; latest source candidate `1db9d91c5cee06e7786ed8e3f5fb6addadd3c0ed`.
