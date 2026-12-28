@@ -134,8 +134,8 @@ test('CP103C duplicate variance review cannot satisfy a single reconciliation de
  const s=seed(),r=recon(s,String(BigInt(cash(s).amount)+25n));
  write(s,M,'cash/reconciliations/'+r.id+'/review',{synthetic:true,decision:'ACKNOWLEDGED',reason:'Reviewed variance'});
  const e=s.events.find(x=>x.kind==='CASH_VARIANCE_REVIEWED');
- s.events.push({...structuredClone(e),id:randomUUID()});
- assert.ok(p(s).issues.some(x=>x.code==='REFERENCE_MISMATCH'&&x.reference===e.id));
+ const duplicate={...structuredClone(e),id:randomUUID()};s.events.push(duplicate);
+ assert.ok(p(s).issues.some(x=>x.code==='REFERENCE_MISMATCH'&&x.reference===duplicate.id));
  assert.equal(p(s).status,'MISMATCH');
  assert.ok(validCashChain(read(s)));
 });
