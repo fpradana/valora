@@ -17,7 +17,7 @@ test('CP104A report history and detail reject tampered snapshot envelope metadat
   x=>x.label='Laporan yang dipalsukan',
   x=>x.at='not-a-timestamp',
   x=>x.official='APPROVED',
-  x=>x.internal_export=false,
+  x=>x.internal_export='true',
   x=>x.status='OFFICIAL'
  ]){
   s.report_snapshots[0]=structuredClone(pristine);mutate(s.report_snapshots[0]);
