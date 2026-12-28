@@ -1,5 +1,5 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import {seed,run,profiles} from '../src/domain.mjs';import {validInventoryChain} from '../src/stock-chain-read9964.mjs';import {encodeState,decodeState} from '../src/state-codec.mjs';
-const [T,T2,M,O,C,A,B]=profiles;const read=(s,u=M)=>run(s,u,'GET','stock/reconciliation/chain');const write=(s,u,p,b,k=randomUUID())=>run(s,u,'POST',p,b,{},k);const pos=(s,u=T)=>s.stock.find(p=>p.tenant===u.tenant&&p.branch===u.branch&&p.location===u.location&&p.rate_id===u.tenant+'-USD-100-A');const adjust=(s,p,qty='2')=>write(s,M,'stock/'+p.id+'/adjust',{direction:'ADD',pieces:qty,expected_physical:p.physical,reason:'QA',evidence:'DEMO'});const transfer=(s,p,qty='3')=>write(s,M,'stock/transfers',{stock_id:p.id,to_location:T2.location,pieces:qty,expected_physical:p.physical,reason:'QA',evidence:'DEMO'});const result=(s,p)=>read(s).positions.find(x=>x.id===p.id);
+import test from 'node:test';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import {seed as baseSeed,run,profiles} from '../src/domain.mjs';import {initAuth} from '../src/auth.mjs';import {validInventoryChain} from '../src/stock-chain-read9964.mjs';import {encodeState,decodeState} from '../src/state-codec.mjs';
+const [T,T2,M,O,C,A,B]=profiles;function seed(){return initAuth(baseSeed())}const read=(s,u=M)=>run(s,u,'GET','stock/reconciliation/chain');const write=(s,u,p,b,k=randomUUID())=>run(s,u,'POST',p,b,{},k);const pos=(s,u=T)=>s.stock.find(p=>p.tenant===u.tenant&&p.branch===u.branch&&p.location===u.location&&p.rate_id===u.tenant+'-USD-100-A');const adjust=(s,p,qty='2')=>write(s,M,'stock/'+p.id+'/adjust',{direction:'ADD',pieces:qty,expected_physical:p.physical,reason:'QA',evidence:'DEMO'});const transfer=(s,p,qty='3')=>write(s,M,'stock/transfers',{stock_id:p.id,to_location:T2.location,pieces:qty,expected_physical:p.physical,reason:'QA',evidence:'DEMO'});const result=(s,p)=>read(s).positions.find(x=>x.id===p.id);
 test('DEV9964 fresh state never claims historical verification; chained adjustments preserve canonical order even identical timestamps',()=>{const s=seed(),p=pos(s);assert.equal(result(s,p).status,'NO_HISTORY');adjust(s,p);adjust(s,p,'3');for(const e of s.events)e.at='2026-12-07T00:00:00.000Z';const [a,b]=s.events;a.id='z';b.id='a';const before=structuredClone(s),r=read(s);assert.ok(validInventoryChain(r));assert.equal(result(s,p).status,'CHAIN_MATCH');assert.equal(result(s,p).event_count,2);assert.equal(result(s,p).first.physical,'24');assert.equal(result(s,p).last.physical,'29');assert.deepEqual(s,before);const encoded=encodeState(s);assert.deepEqual(read(decodeState(encoded.rows.reverse(),encoded.meta)),r)});
 test('DEV9964 detects individually valid but discontinuous events and terminal drift separately',()=>{const s=seed(),p=pos(s);adjust(s,p);p.physical='30';adjust(s,p);assert.equal(result(s,p).status,'MISMATCH');assert.deepEqual(result(s,p).issues.map(i=>i.code),['CHAIN_GAP']);p.physical='34';p.reserved='1';assert.deepEqual(result(s,p).issues.map(i=>i.code),['CHAIN_GAP','CURRENT_MISMATCH']);assert.ok(validInventoryChain(read(s)));});
 test('DEV9964 legacy gap never fabricated, unaffected positions remain no history, newer segment still checked',()=>{const s=seed(),p=pos(s);adjust(s,p);adjust(s,p);delete s.events[1].data.stock_movements;assert.equal(result(s,p).status,'PARTIAL');assert.equal(result(s,p).last,null);assert.equal(result(s,p).legacy_count,1);adjust(s,p);assert.equal(result(s,p).status,'PARTIAL');p.physical='35';assert.equal(result(s,p).status,'MISMATCH');assert.ok(read(s).positions.some(x=>x.status==='NO_HISTORY'));});
@@ -16,4 +16,18 @@ test('CP101D missing transfer aggregate fails closed for orphan dispatch and rec
  write(received,A,'stock-transfers/'+row.id+'/receive',{evidence:'DEMO'});
  received.stock_transfers=received.stock_transfers.filter(x=>x.id!==row.id);
  assert.throws(()=>read(received),e=>e.code==='STOCK_HISTORY_INVALID');
+});
+test('CP102D stock adjustment chain rejects Teller attribution and out-of-scope Manager',()=>{
+ const teller=seed(),p1=pos(teller);adjust(teller,p1);
+ const event1=teller.events.find(e=>e.kind==='STOCK_ADJUSTED');event1.actor=T.id;
+ assert.throws(()=>read(teller),e=>e.code==='STOCK_HISTORY_INVALID');
+
+ const foreign=seed(),p2=pos(foreign);adjust(foreign,p2);
+ const event2=foreign.events.find(e=>e.kind==='STOCK_ADJUSTED');foreign.accounts[M.id].tenant='demo-b';
+ assert.throws(()=>read(foreign),e=>e.code==='STOCK_HISTORY_INVALID');
+});
+test('CP102D stock adjustment chain requires persisted reason and evidence',()=>{
+ const s=seed(),p=pos(s);adjust(s,p);
+ const e=s.events.find(x=>x.kind==='STOCK_ADJUSTED');delete e.data.evidence;
+ assert.throws(()=>read(s),x=>x.code==='STOCK_HISTORY_INVALID');
 });
