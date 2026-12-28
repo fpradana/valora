@@ -61,3 +61,12 @@ test('CP101E duplicate cash ledger rows cannot be treated as one valid posting',
  assert.ok(a.issues.some(x=>x.code==='LEDGER_MISMATCH'&&x.reference===event.id));
  assert.ok(validCashChain(read(s)));
 });
+test('CP102B shift chain rejects close event attributed to an unrelated teller',()=>{
+ const s=seed(),sh=open(s);close(s,sh);
+ const closeEvent=s.events.find(e=>e.kind==='SHIFT_CLOSED');
+ closeEvent.actor=T2.id;
+ const a=p(s);
+ assert.equal(a.status,'MISMATCH');
+ assert.ok(a.issues.some(x=>x.code==='SHIFT_MISMATCH'&&x.reference===closeEvent.id));
+ assert.ok(validCashChain(read(s)));
+});
