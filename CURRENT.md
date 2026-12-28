@@ -1,8 +1,8 @@
-# VALORA — CP101A — release blocker audit (development HOLD)
+# VALORA — CP101B — cash ledger semantic integrity (CI pending)
 
-- Branch `work/cp101-release-readiness`; audit base `94eaedbd4809432f16129513e20f8710dc8a905b`; audit doc `docs/CP101A_RELEASE_BLOCKER_AUDIT.md`.
-- Verified exact-SHA baseline Actions run 52257682476 SUCCESS and PostgreSQL batch run 52257682440 SUCCESS. All three legacy matrix jobs (RBAC74, BANK84, CP89–91) passed. These are not full CP100 PostgreSQL runtime coverage; uploaded QA artifacts were not independently downloaded/inspected here.
-- CP100J-B local evidence: 1,611/1,611 unit regression, 859/859 syntax, TypeScript, build and disposable PG19 migration/health/shutdown PASS. Actual Vercel preview/deployed DB connectivity NOT_RUN.
-- Release blockers: 188 manual acceptance 0/188; 103 partial-step reviews; 218 formal UAT NOT_RUN; 10 hosting checks NOT_RUN; Windows installer/lifecycle acceptance incomplete; CP92 remains policy-blocked. CP90 financial contract is a proposal, not approved accounting policy; no final posting/HPP/COA/partial-mixed settlement/correction execution without policy approval.
-- Production/Commercial HOLD. Demo work parked. No main merge, deployment, real data/funds, or policy invention.
-- Next: CP101B trace critical cash/shift/BNS/BNB/stock/ledger workflows end-to-end; choose a policy-independent high-risk defect, then remediate in a bounded branch/checkpoint with negative tests and exact-SHA CI.
+- Branch `work/cp101-release-readiness`; tested candidate `d9d126b8f77a029041bef4c1271e0e5ec83bef68`; CP101A audit: `docs/CP101A_RELEASE_BLOCKER_AUDIT.md`.
+- Fixed `src/cash-chain9965.mjs`: cash-chain validator now checks exact simulation clearing-account pair and `SIMULATION_CLEARING_ONLY` policy for cash deposits/withdrawals and CASH settlement legs. Expected pair comes from existing `finance.mjs` writers; no accounting policy or mutation formula changed.
+- Added CP101B regression in `tests/cash-chain9965.test.mjs` for tampered deposit clearing, BNS/BNB settlement counterpart accounts, and unexpected ledger policy.
+- Baseline workflow now runs cash-chain suite as targeted gate and includes this branch; PostgreSQL batch workflow includes this branch for existing three disposable matrix profiles. Actions runs 52272634202 (baseline), 52272634285 (PostgreSQL), exact candidate SHA, were queued at handoff; results PENDING.
+- No main merge/deploy, no real data/funds, no production config or credentials. Demo parked. CP92/accounting policy, deployed preview, full PG19 matrix, installer and formal acceptance remain blockers.
+- Next: inspect exact-SHA CI and fix any failure. Then audit/extend cash-chain corruption cases and shift/settlement cross-record invariants in another bounded iteration.
