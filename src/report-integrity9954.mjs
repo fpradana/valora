@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 // Validate stored report content using the existing v4 fingerprint contract.
 // JSONB can reorder object keys. Restore the original metric insertion order before hashing.
 import {fingerprintReport15,transactionReport} from './report15.mjs';
