@@ -15,6 +15,7 @@ test('CP104A report history and detail reject tampered snapshot envelope metadat
  assert.equal(get(s,M,path)[0].row_count,pristine.rows.length);
  for(const mutate of [
   x=>x.label='Laporan yang dipalsukan',
+  x=>x.rows[0][4]='1',
   x=>x.at='not-a-timestamp',
   x=>x.official='APPROVED',
   x=>x.internal_export='true',
