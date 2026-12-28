@@ -1,3 +1,13 @@
+## CP102C — shift identity and scope integrity (CI pending)
+
+- Branch `work/cp101-release-readiness`; latest code candidate `da995dfba679663b6f24e2a4d76b7b2f0248d28a`.
+- CP102B: shift close event actor must be the operator or an in-scope Manager. Negative cases cover unrelated Teller and out-of-scope Manager; positive case verifies an in-scope Manager can close.
+- CP102C: shift opening event now verifies canonical operator account remains in event scope (tenant/branch/location), not just that its ID equals the shift.operator field. Test changes operator account tenant and expects `SHIFT_MISMATCH`.
+- CP101D orphan transfer: missing aggregate already fails closed in `scopedMovementDirectory`; tests expect `STOCK_HISTORY_INVALID`.
+- Cash chain retains exact simulation clearing accounts/policy, orphan funding ledger and duplicate ledger validation.
+- Latest code needs exact-SHA baseline + PostgreSQL batch. Earlier baseline 52273833195 predates CP102C; no current-code PASS claim.
+- Production/Commercial HOLD. No main merge/deployment, real data/funds, policy invention or demo.
+
 ## CP102B — shift close authorization integrity (CI pending)
 
 - Branch `work/cp101-release-readiness`; latest source candidate `379ac133b581ac6f8caca5f96982d724e32b7642`.
