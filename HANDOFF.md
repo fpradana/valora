@@ -1,3 +1,13 @@
+## CP103D — cash-chain actor, review and orphan-ledger integrity (verified)
+
+- Exact code/test candidate `b186f1cd6846106c87bba2a5a4c9dbdf2bafed91` on `work/cp101-release-readiness`.
+- CP103B validates canonical active cash event actors, allowed roles and tenant/branch/location scope.
+- CP103C adds independent variance review to the cash chain; validates link, uniqueness, reviewer separation, Manager/Admin role, nonzero discrepancy, decision/reason and chronology.
+- CP103D detects orphan cash settlement ledger entries only when ledger lines touch `CASH_PHYSICAL`; bank-only clearing is excluded intentionally.
+- Exact-SHA baseline 52280895204 PASS: targeted suite 58/58, consolidated regression 1,637/1,637, build, HTTP smoke, TypeScript and QA artifact PASS.
+- PostgreSQL matrix 52280818853 PASS 3/3 (cp89/cp91, RBAC74, BANK84). No CP103B-D database schema/adapter changes.
+- Production/Commercial HOLD. No main merge/deployment, real data/funds, policy invention or demo.
+
 ## CP103D — cash-chain actor, review and orphan-ledger integrity
 
 - Exact candidate `db49237d5e37e43c5ff9dc6dca639714b35905af` on `work/cp101-release-readiness`.
