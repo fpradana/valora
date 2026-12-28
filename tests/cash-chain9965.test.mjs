@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';
-import {seed,run,profiles} from '../src/domain.mjs';import {validCashChain} from '../src/cash-chain-read9965.mjs';import {encodeState,decodeState} from '../src/state-codec.mjs';
+import {seed as baseSeed,run,profiles} from '../src/domain.mjs';import {initAuth} from '../src/auth.mjs';import {validCashChain} from '../src/cash-chain-read9965.mjs';import {encodeState,decodeState} from '../src/state-codec.mjs';
 const [T,T2,M,O,C,A,B]=profiles;
+function seed(){return initAuth(baseSeed())}
 const cash=(s,u=T)=>s.cash.find(x=>x.tenant===u.tenant&&x.branch===u.branch&&x.location===u.location);
 const read=(s,u=M)=>run(s,u,'GET','cash/reconciliation/chain');const p=(s,u=T)=>read(s,M).positions.find(x=>x.branch===u.branch&&x.location===u.location);
 const write=(s,u,path,b,m='POST',k=randomUUID())=>run(s,u,m,path,b,{},k);
