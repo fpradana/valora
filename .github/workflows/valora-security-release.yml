@@ -1,0 +1,57 @@
+name: VALORA security release gate
+on:
+  push:
+    branches: ['work/cp101-release-readiness']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: valora-security-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  security:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[batch-gate]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: synthetic_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      VALORA_PG_QA_CONFIRM: CREATE_DISPOSABLE_LOCAL_DATABASE
+      VALORA_PG_QA_ADMIN_URL: postgresql://postgres:synthetic_ci_only@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run qa:security:json
+      - run: npm run qa:security:pg
+        if: ${{ !cancelled() }}
+      - name: Dependency vulnerability gate
+        if: ${{ !cancelled() }}
+        run: |
+          npm audit --audit-level=high --json > dependency-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            QA_SECURITY_RESULTS/**/SUMMARY.json
+            QA_SECURITY_JSON_RESULTS/**/SUMMARY.json
+            dependency-audit.json
+          if-no-files-found: error
+          retention-days: 14
