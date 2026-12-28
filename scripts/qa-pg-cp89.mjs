@@ -9,7 +9,7 @@ import {VERSION} from '../src/version.mjs';
 import {candidateFingerprint, assertCandidate} from './candidate-source-v20.mjs';
 
 const cp91=process.argv.includes('--cp91');
-const expectedCases=cp91?11:8;
+const expectedCases=cp91?12:8;
 const id = process.env.VALORA_QA_RUN_ID ?? randomBytes(16).toString('hex');
 if (!/^[a-f0-9]{32}$/.test(id)) throw Error('Invalid QA run ID');
 const db = 'valora_qa' + VERSION.split('.')[1] + '_' + randomBytes(8).toString('hex');
