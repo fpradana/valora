@@ -12,7 +12,7 @@ test('DEV73 HTTP origin guard, loopback compatibility, HTTPS cookies and CP100J-
  const dir=mkdtempSync(join(tmpdir(),'valora73-http-'));process.env.VALORA_DATA_DIR=dir;delete process.env.DATABASE_URL;
  const {dispatch}=await import('../src/api.mjs');
  const login=(url,headers={})=>dispatch(new Request(url+'/api/v1/auth/login',{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify({username:T.id,password:process.env.VALORA_DEMO_PASSWORD||'ValoraDemo!2026'})}));
- const saved=Object.fromEntries(['VERCEL_ENV','VALORA_PREVIEW_ORIGINS','VALORA_MODE'].map(key=>[key,process.env[key]]));
+ const saved=Object.fromEntries(['VERCEL_ENV','VERCEL','VALORA_PREVIEW_ORIGINS','VALORA_MODE','VALORA_STORAGE','DATABASE_URL'].map(key=>[key,process.env[key]]));
  const restore=()=>{for(const [key,value] of Object.entries(saved)){if(value===undefined)delete process.env[key];else process.env[key]=value}};
  try{
   for(const site of ['same-site','cross-site','none'])assert.equal((await login('http://127.0.0.1:3000',{'sec-fetch-site':site})).status,403);
@@ -28,12 +28,19 @@ test('DEV73 HTTP origin guard, loopback compatibility, HTTPS cookies and CP100J-
   const health=(url=first,h={host})=>dispatch(new Request(url+'/api/v1/health',{headers:h}));
   const denied=async(response,label)=>{const result=await response;assert.equal(result.status,403,label);assert.equal((await result.json()).code,'ORIGIN_DENIED',label)};
   process.env.VALORA_MODE='simulation';process.env.VERCEL_ENV='preview';process.env.VALORA_PREVIEW_ORIGINS=first+', '+second;
-  assert.equal((await health()).status,200);
-  assert.equal((await health(second,{host:new URL(second).host,'sec-fetch-site':'none'})).status,200);
-  const allowed=await login(first,headers);assert.equal(allowed.status,200);assert.match(allowed.headers.get('set-cookie'),/; Secure/);
-  const previewCookie=allowed.headers.get('set-cookie').split(';')[0];
-  assert.equal((await dispatch(new Request(first+'/api/v1/me',{headers:{host,cookie:previewCookie,'sec-fetch-site':'same-origin'}}))).status,200);
+  const {guardLocalRequest}=await import('../src/request-security.mjs');
+  const validOrigin=(url,h,method='GET')=>assert.doesNotThrow(()=>guardLocalRequest(new Request(url,{method,headers:h}),new URL(url)));
+  validOrigin(first+'/api/v1/health',{host});
+  validOrigin(second+'/api/v1/health',{host:new URL(second).host,'sec-fetch-site':'none'});
+  validOrigin(first+'/api/v1/auth/login',headers,'POST');
+  validOrigin(first+'/api/v1/me',{host,'sec-fetch-site':'same-origin'});
   const beforeDenied=readFileSync(join(dir,'demo-state.json'));
+  const storageDenied=async(response)=>{const result=await response;assert.equal(result.status,503);assert.equal((await result.json()).code,'STORAGE_CONFIGURATION_INVALID')};
+  await storageDenied(health());await storageDenied(login(first,headers));
+  await storageDenied(dispatch(new Request(first+'/api/v1/demo/profiles',{headers:{host}})));
+  process.env.VALORA_STORAGE='postgresql';process.env.DATABASE_URL='postgresql://synthetic:synthetic@db.example.invalid/valora_preview';
+  await storageDenied(health()); // An existing local JSON store cannot serve preview traffic.
+  delete process.env.VALORA_STORAGE;delete process.env.DATABASE_URL;
   for(const [label,url,h] of [
    ['unknown deployment',unknown,{...headers,host:new URL(unknown).host}],
    ['HTTP',first.replace('https:','http:'),headers],
@@ -58,8 +65,12 @@ test('DEV73 HTTP origin guard, loopback compatibility, HTTPS cookies and CP100J-
   }
   assert.deepEqual(readFileSync(join(dir,'demo-state.json')),beforeDenied);
   // Malformed preview configuration must not change the existing loopback contract.
+  process.env.VERCEL_ENV='development';
   assert.equal((await login('http://localhost:3000')).status,200);
-  process.env.VALORA_PREVIEW_ORIGINS=first;process.env.VERCEL_ENV='production';await denied(health(),'production Vercel environment');
+  process.env.DATABASE_URL='postgresql://synthetic@127.0.0.1/valora_dev20_abcdef012345';
+  const localHealth=await health('http://localhost:3000',{});assert.equal(localHealth.status,200);assert.equal((await localHealth.json()).storage,'json-single-process');
+  delete process.env.DATABASE_URL;
+  process.env.VALORA_PREVIEW_ORIGINS=first;process.env.VERCEL_ENV='production';await denied(health(),'production Vercel environment');await storageDenied(health('http://localhost:3000',{}));
   delete process.env.VERCEL_ENV;await denied(health(),'missing preview environment');
   process.env.VERCEL_ENV='preview';process.env.VALORA_MODE='production';const blocked=await health();assert.equal(blocked.status,503);assert.equal((await blocked.json()).code,'DEMO_ONLY');
  }finally{restore();rmSync(dir,{recursive:true,force:true})}

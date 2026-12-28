@@ -1,6 +1,28 @@
 import {VERSION} from './version.mjs';
-// Explicit PostgreSQL selection fails closed; legacy DATABASE_URL remains supported.
+export class RemoteStorageConfigurationError extends Error {
+ constructor(){super('Remote deployment requires explicit preview PostgreSQL storage.');this.name='RemoteStorageConfigurationError'}
+}
+export function remoteDeployment(env=process.env){
+ return env.VERCEL_ENV!=='development'&&(env.VERCEL==='1'||env.VERCEL_ENV!==undefined);
+}
+function validRemoteDatabaseUrl(raw){
+ if(typeof raw!=='string'||!raw||/[\s\x00-\x1f\x7f]/.test(raw))return false;
+ try{
+  const url=new URL(raw);
+  if(!['postgres:','postgresql:'].includes(url.protocol)||!url.hostname||!url.username||url.pathname.length<2||url.pathname.slice(1).includes('/')||url.hash)return false;
+  if(url.port==='0'||!(/^[a-z0-9.-]+$/i.test(url.hostname)||/^\[[a-f0-9:.]+\]$/i.test(url.hostname)))return false;
+  for(const part of [url.username,url.password,url.hostname,url.pathname,url.search])if(/[\x00-\x1f\x7f]/.test(decodeURIComponent(part)))return false;
+  for(const key of ['host','port','user','password','database','dbname'])if(url.searchParams.has(key))return false;
+  return true;
+ }catch{return false}
+}
+// Remote deployment never selects or falls back to filesystem JSON.
+// Local explicit PostgreSQL selection and legacy DATABASE_URL remain supported.
 export function storageMode(env=process.env){
+ if(remoteDeployment(env)){
+  if(env.VERCEL_ENV!=='preview'||env.VALORA_STORAGE!=='postgresql'||!validRemoteDatabaseUrl(env.DATABASE_URL))throw new RemoteStorageConfigurationError();
+  return 'postgresql';
+ }
  const mode=env.VALORA_STORAGE|| (env.DATABASE_URL?'postgresql':'json');
  if(!['postgresql','json'].includes(mode))throw Error('VALORA_STORAGE must be postgresql or json');
  if(mode==='postgresql'&&!env.DATABASE_URL)throw Error('PostgreSQL selected but DATABASE_URL missing; no JSON fallback.');
