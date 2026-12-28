@@ -1,3 +1,11 @@
+## CP102C — shift identity and scope integrity (fresh CI pending)
+
+- Branch `work/cp101-release-readiness`; latest source/test candidate `eedccfe543dccb29b70e09292d840227a5abdc56`.
+- Production validator now checks shift opening actor account scope and closing actor authorization (operator or in-scope Manager). Test fixture previously used bare `domain.seed()` without canonical auth accounts; baseline 52273961098 showed 4 fixture failures because `s.accounts` was undefined. Corrected test helper to call `initAuth(baseSeed())`, matching production state initialization. No production check weakened.
+- CP101D orphan dispatch/receipt aggregate deletion test passed in same run; overall 42 tests, 38 passed, 4 failed due account fixture.
+- PostgreSQL run 52274014944 SUCCESS at older docs-only SHA 5f8c2a3dd3abecebde4d82e778e9fe7322b95cde; not evidence for latest code. Fresh exact-SHA baseline and PG matrix pending.
+- No main merge/deployment, real data/funds, policy invention or demo. Production/Commercial HOLD.
+
 ## CP102C — shift identity and scope integrity (CI pending)
 
 - Branch `work/cp101-release-readiness`; latest code candidate `da995dfba679663b6f24e2a4d76b7b2f0248d28a`.
