@@ -19,3 +19,22 @@ test('DEV9965 corrupt shift, recon and leg evidence; duplicate event fails close
 test('DEV9965 idempotent funding, negative paths and strict scope',()=>{const s=seed(),b={branch:T.branch,location:T.location,expected_idr:cash(s).amount,direction:'DEPOSIT',amount_idr:'100',reason:'QA',evidence:'DEMO'},k=randomUUID();write(s,M,'cash/movements',b,'POST',k);write(s,M,'cash/movements',b,'POST',k);assert.equal(p(s).event_count,1);const before=structuredClone(s);assert.throws(()=>write(s,M,'cash/movements',b),e=>e.code==='STALE_VERSION');assert.throws(()=>move(s,'999999999','WITHDRAW'),e=>e.code==='CASH_SHORT');assert.deepEqual(s,before);move(s,'200','DEPOSIT',M,T2);assert.equal(read(s,T).positions.length,1);assert.equal(read(s,T).positions[0].event_count,1);assert.equal(read(s,T2).positions[0].current_idr,'85000200');assert.equal(read(s,B).positions[0].status,'NO_HISTORY');for(const u of [O,C])assert.throws(()=>read(s,u),e=>e.code==='SCOPE_DENIED');});
 test('DEV9965 response validation rejects forged counts, status, event order, balances, duplicate IDs',()=>{const s=seed();move(s);move(s);const a=read(s);assert.ok(validCashChain(a));for(const f of [r=>r.positions[0].event_count++,r=>r.positions[0].status='NO_HISTORY',r=>r.positions[0].events.reverse(),r=>r.positions[0].current_idr='1',r=>r.positions.push(r.positions[0]),r=>r.positions[0].events[0].delta_idr='bad',r=>r.positions[0].events[1].id=r.positions[0].events[0].id]){const x=structuredClone(a);f(x);assert.equal(validCashChain(x),false)}});
 test('DEV9965 HTTP authorization and actual persisted chain via JSON store',async()=>{const {mkdtempSync,rmSync}=await import('node:fs');const {tmpdir}=await import('node:os');const {join}=await import('node:path');const dir=mkdtempSync(join(tmpdir(),'valora-cash-chain-'));process.env.VALORA_DATA_DIR=dir;delete process.env.DATABASE_URL;const {dispatch}=await import('../src/api.mjs');const call=(path,method='GET',body,cookie='')=>dispatch(new Request('http://127.0.0.1:3000/api/v1/'+path,{method,headers:{host:'127.0.0.1:3000',origin:'http://127.0.0.1:3000',cookie,'content-type':'application/json','idempotency-key':randomUUID()},...(body===undefined?{}:{body:JSON.stringify(body)})}));try{const login=async username=>{const res=await call('auth/login','POST',{username,password:'ValoraDemo!2026'});assert.equal(res.status,200);return res.headers.get('set-cookie').split(';')[0]};const m=await login('manager-01'),t=await login('teller-01'),o=await login('owner-01');const accounts=await(await call('cash/accounts','GET',undefined,m)).json(),c=accounts.find(x=>x.location===T.location);assert.equal((await call('cash/movements','POST',{location:c.location,branch:c.branch,direction:'DEPOSIT',expected_idr:c.amount,amount_idr:'100',reason:'QA',evidence:'DEMO'},m)).status,200);const res=await call('cash/reconciliation/chain','GET',undefined,t);assert.equal(res.status,200);const r=await res.json();assert.ok(validCashChain(r));assert.equal(r.positions.length,1);assert.equal(r.positions[0].current_idr,String(BigInt(c.amount)+100n));assert.equal(r.positions[0].status,'CHAIN_MATCH');assert.equal((await call('cash/reconciliation/chain','GET',undefined,o)).status,403)}finally{rmSync(dir,{recursive:true,force:true})}});
+test('CP101B cash chain rejects incorrect clearing accounts and ledger policy for funding and settlement',()=>{
+ const cases=[
+  {kind:'CASH_DEPOSIT',expected:'INTERNAL_FUNDING_CLEARING',build:s=>move(s),corrupt:l=>{l.lines[1].account='UNAPPROVED_CLEARING'}},
+  {kind:'SETTLEMENT_RECORDED',expected:'FX_SETTLEMENT_CLEARING',build:s=>{let t=submitted(s,'BNS');settle(s,t);},corrupt:l=>{l.lines[1].account='INTERNAL_FUNDING_CLEARING'}},
+  {kind:'SETTLEMENT_RECORDED',expected:'FX_SETTLEMENT_CLEARING',build:s=>{let t=submitted(s,'BNB');settle(s,t);},corrupt:l=>{l.lines[0].account='CASH_PHYSICAL'}}
+ ];
+ for(const c of cases){
+  const s=seed();c.build(s);
+  const event=s.events.find(e=>e.kind===c.kind);
+  const entry=s.ledger_entries.find(x=>x.event_id===event.id);
+  assert.ok(entry.lines.some(x=>x.account===c.expected));
+  c.corrupt(entry);
+  assert.ok(p(s).issues.some(x=>x.code==='LEDGER_MISMATCH'),c.kind);
+  assert.equal(p(s).status,'MISMATCH');
+ }
+ const s=seed();move(s);const event=s.events.find(e=>e.kind==='CASH_DEPOSIT');
+ s.ledger_entries.find(x=>x.event_id===event.id).policy='UNAPPROVED_POLICY';
+ assert.ok(p(s).issues.some(x=>x.code==='LEDGER_MISMATCH'));
+});
