@@ -4,7 +4,7 @@ const uint=x=>typeof x==='string'&&/^(0|[1-9]\d*)$/.test(x);
 const signed=x=>typeof x==='string'&&/^(0|-?[1-9]\d*)$/.test(x);
 const count=x=>Number.isSafeInteger(x)&&x>=0;
 const kinds=['CASH_DEPOSIT','CASH_WITHDRAW','SETTLEMENT_RECORDED','SHIFT_OPENED','SHIFT_CLOSED','CASH_RECONCILED','CASH_RECOUNT_RECORDED'];
-const codes=['REFERENCE_MISMATCH','LEDGER_MISMATCH','INVALID_SNAPSHOT','SHIFT_MISMATCH','RECONCILIATION_MISMATCH','EVENT_ARITHMETIC','CHAIN_GAP','MISSING_MOVEMENT_EVENT','SETTLEMENT_TOTAL_MISMATCH','CURRENT_MISMATCH'];
+const codes=['REFERENCE_MISMATCH','LEDGER_MISMATCH','INVALID_SNAPSHOT','SHIFT_MISMATCH','RECONCILIATION_MISMATCH','EVENT_ARITHMETIC','CHAIN_GAP','MISSING_MOVEMENT_EVENT','ORPHAN_LEDGER_ENTRY','SETTLEMENT_TOTAL_MISMATCH','CURRENT_MISMATCH'];
 const nullable=(v,f)=>v===null||f(v);
 const unique=(xs,f)=>new Set(xs.map(f)).size===xs.length;
 export function validCashChain(d){
