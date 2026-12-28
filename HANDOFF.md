@@ -1,3 +1,12 @@
+## CP102F — stock transfer maker/checker integrity (CI pending)
+
+- Branch `work/cp101-release-readiness`; candidate `350c9e532185f981b4594e0bf68d32759a2a5312`.
+- CP102F transfer chain validates dispatch maker canonical account, Manager/Admin role and scope; receipt validates canonical receiver account, Manager/Admin/SuperAdmin role and event tenant/branch/destination-location scope, plus independent maker/receiver identity.
+- Negative tests forge maker and receiver tenant, branch and role.
+- CP102E exact-SHA baseline 52277230475 SUCCESS at `c30c975f674a6c01a1574c5431fdd4d560f42dfc`: 48/48 targeted tests, build, production HTTP smoke and TypeScript PASS. PostgreSQL 52277001778 SUCCESS at `4e36d7e3f872b064ef5113e119c0c4a9b87e0c0b`, including CP102E implementation; subsequent c30 change is test-only sentinel correction.
+- CP102D baseline 52275885962 SUCCESS. CP102F current baseline + PG pending.
+- No main merge/deployment, real data/funds, policy invention or demo. Production/Commercial HOLD.
+
 ## CP102E — stock count snapshot and maker/checker integrity (corrected CI pending)
 
 - Latest candidate: corrected signed-variance regex and scoped Manager self-review fixture; exact SHA is the current branch head after marker.
