@@ -116,3 +116,26 @@ test('CP103B cash-chain rejects cash funding actor with unauthorized role even w
  const s=seed();move(s);const e=s.events.find(x=>x.kind==='CASH_DEPOSIT');s.accounts[e.actor].role='Teller';
  assert.ok(p(s).issues.some(x=>x.code==='ACTOR_MISMATCH'&&x.reference===e.id));
 });
+test('CP103C cash chain includes independent variance review and validates its decision link',()=>{
+ const s=seed(),r=recon(s,String(BigInt(cash(s).amount)+25n));
+ write(s,M,'cash/reconciliations/'+r.id+'/review',{synthetic:true,decision:'RECOUNT_REQUIRED',reason:'Verify physical count'});
+ const e=s.events.find(x=>x.kind==='CASH_VARIANCE_REVIEWED');
+ assert.ok(e);
+ assert.equal(p(s).status,'CHAIN_MATCH');
+ assert.ok(p(s).events.some(x=>x.id===e.id&&x.kind==='CASH_VARIANCE_REVIEWED'));
+ assert.ok(validCashChain(read(s)));
+ const forged=structuredClone(s);forged.events.find(x=>x.id===e.id).actor=T.id;
+ assert.ok(p(forged).issues.some(x=>x.code==='ACTOR_MISMATCH'||x.code==='RECONCILIATION_MISMATCH'));
+ assert.equal(p(forged).status,'MISMATCH');
+ const badDecision=structuredClone(s);badDecision.events.find(x=>x.id===e.id).data.decision='APPROVE_WITHOUT_REASON';
+ assert.ok(p(badDecision).issues.some(x=>x.code==='RECONCILIATION_MISMATCH'));
+});
+test('CP103C duplicate variance review cannot satisfy a single reconciliation decision',()=>{
+ const s=seed(),r=recon(s,String(BigInt(cash(s).amount)+25n));
+ write(s,M,'cash/reconciliations/'+r.id+'/review',{synthetic:true,decision:'ACKNOWLEDGED',reason:'Reviewed variance'});
+ const e=s.events.find(x=>x.kind==='CASH_VARIANCE_REVIEWED');
+ s.events.push({...structuredClone(e),id:randomUUID()});
+ assert.ok(p(s).issues.some(x=>x.code==='REFERENCE_MISMATCH'&&x.reference===e.id));
+ assert.equal(p(s).status,'MISMATCH');
+ assert.ok(validCashChain(read(s)));
+});
