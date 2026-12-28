@@ -70,5 +70,19 @@ export function scopedInventoryChain(s,u){
   // Group by denomination and grade, never sum face values or currencies as money. Invalid rows excluded explicitly.
   if(t.status==='IN_TRANSIT'&&validQty&&src&&status!=='MISMATCH'){const k=key(t.branch,src.currency,src.face,src.grade);const a=totals.get(k)||{branch:t.branch,currency:src.currency,face:src.face,grade:src.grade,pieces:'0'};a.pieces=String(BigInt(a.pieces)+BigInt(t.pieces));totals.set(k,a);}
  }
+ // Transfer lifecycle events must always resolve to one persisted transfer aggregate.
+ const transferRecords=new Map();
+ for(const t of s.stock_transfers.filter(t=>inScope(u,t)))transferRecords.set(key(t.tenant,t.branch,t.id),t);
+ for(const [transferKey,es] of transfersById){
+  if(transferRecords.has(transferKey))continue;
+  for(const e of es){
+   const movements=Array.isArray(e.data?.stock_movements)?e.data.stock_movements:[];
+   for(const m of movements){const p=states.get(m.stock_id);if(p)p.issues.push({code:'ORPHAN_TRANSFER_EVENT',event_id:e.id,transfer_id:e.data?.transfer_id??null});}
+   if(!movements.length){
+    const scope=byScope.get(key(e.tenant,e.branch,e.location))||[];
+    for(const p of scope){const state=states.get(p.id);state.issues.push({code:'ORPHAN_TRANSFER_EVENT',event_id:e.id,transfer_id:e.data?.transfer_id??null});}
+   }
+  }
+ }
  return {positions:[...states.values()],transfers:transit,in_transit:[...totals.values()],coverage:'RECORDED_EVENTS_ONLY',transfer_scope:u.location?'SOURCE_LOCATION':'SCOPED_BRANCHES'};
 }
