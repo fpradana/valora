@@ -28,6 +28,29 @@ const neg=await call(t,'POST','imports/negative-stock-simulation',{synthetic:tru
 check('negative-stock simulation responds',neg.status<500,neg.status+' '+(neg.body?.code||'simulated'));
 const reports=await call(m,'GET','reports');
 check('reports readable by manager',reports.status===200,reports.status);
+
+// Extended lifecycle: BNB split payment + replay + invalid import
+async function lifecycle(direction,split){
+ let tx=await call(t,'POST','transactions',{direction});let id=tx.body.id,v=tx.body.version;
+ let r=await call(t,'PATCH',`transactions/${id}/customer`,{expected_version:v,customer_id:'demo-c1'});v=r.body.version;
+ r=await call(t,'PUT',`transactions/${id}/lines`,{expected_version:v,lines:[{rate_id:'demo-USD-100-A',pieces:'1'}]});v=r.body.version;const total=BigInt(r.body.total_idr);
+ const legs=split?[{method:'CASH',allocated_idr:String(total/2n)},{method:'BANK',allocated_idr:String(total-total/2n)}]:[{method:'BANK',allocated_idr:String(total)}];
+ r=await call(t,'PUT',`transactions/${id}/payment-plan`,{expected_version:v,legs});v=r.body?.version??v;
+ check(direction+(split?' split':' bank')+' plan',r.status<300,r.status+' '+(r.body?.code||''));
+ r=await call(t,'PATCH',`transactions/${id}/info`,{expected_version:v,source_funds:'Demo',purpose:'Demo',scenario:'NORMAL'});v=r.body?.version??v;
+ r=await call(t,'POST',`transactions/${id}/submit`,{expected_version:v,confirmed_total_idr:String(total)});
+ check(direction+' submit',r.status<300,r.status+' '+(r.body?.workflow||r.body?.code));
+ const replay=await call(t,'POST',`transactions/${id}/submit`,{expected_version:v,confirmed_total_idr:String(total)});
+ check(direction+' replay blocked/no double post',replay.status>=400||replay.body?.workflow==='SUBMITTED',replay.status);
+ return id;
+}
+await lifecycle('BNB',true);
+await lifecycle('BNS',false);
+const badImport=await call(t,'POST','imports/transactions',{synthetic:true,rows:[{direction:'XXX'}]});
+check('invalid import rejected',badImport.status>=400,badImport.status+' '+(badImport.body?.code||''));
+const cust=await call(t,'GET','customers');
+check('customer/KYC directory readable',cust.status===200&&Array.isArray(cust.body),cust.status+' n='+(cust.body?.length));
+
 const failed=results.filter(x=>!x.pass);
 console.log(JSON.stringify({total:results.length,passed:results.length-failed.length,failed:failed.map(f=>f.name)},null,1));
 process.exit(failed.length?1:0);
