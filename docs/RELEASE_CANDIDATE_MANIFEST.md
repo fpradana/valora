@@ -5,18 +5,18 @@
 
 ## Candidate identity
 
-- Commit: `4aaa83647249c95ac8f5b3678d1d09c56ece9757`
+- Commit: `8123d950a41de8e71e4c2511b15ee7c583838e72`
 - Package/runtime version: `0.99.139-ui.22`
 - CP106 verified candidate (historical): `b7566a27e621ab57147ea3a5a8d74d0685b9b36f`
 
 ## Automated evidence (exact candidate above)
 
-- Baseline CI: https://github.com/fpradana/valora/actions/runs/52535267771 — SUCCESS
-- PostgreSQL CI: https://github.com/fpradana/valora/actions/runs/52535267703 — SUCCESS
-- Security CI: https://github.com/fpradana/valora/actions/runs/52535267889 — SUCCESS
-- Windows installer (CP109 lifecycle 25/25) CI: https://github.com/fpradana/valora/actions/runs/52535267526 — SUCCESS
-- Consolidated local regression: 1656/1656 unit tests PASS, 0 skipped; CI above ran on the exact candidate commit.
-- Release-gate targets (scripts/release-gate99.mjs TARGET): unit=1656, browser=261, rich=7, pg=52.
+- Baseline CI: https://github.com/fpradana/valora/actions/runs/52555927262 — SUCCESS
+- PostgreSQL CI: https://github.com/fpradana/valora/actions/runs/52555927397 — SUCCESS
+- Security CI: https://github.com/fpradana/valora/actions/runs/52555927250 — SUCCESS
+- Windows installer (CP109 lifecycle 25/25) CI: https://github.com/fpradana/valora/actions/runs/52555927353 — SUCCESS
+- Consolidated local regression: 1668/1668 unit tests PASS, 0 skipped; CI above ran on the exact candidate commit.
+- Release-gate targets (scripts/release-gate99.mjs TARGET): unit=1668, browser=261, rich=7, pg=52.
 - Dependency audit at CP106: zero vulnerabilities (rerun on final candidate).
 
 ## Acceptance matrix
