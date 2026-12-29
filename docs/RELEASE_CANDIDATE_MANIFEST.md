@@ -5,16 +5,17 @@
 
 ## Candidate identity
 
-- Commit: `a1b8a5a4b1c5c9cc2bc5b6a3d1c6ae70c32f56af`
+- Commit: `4aaa83647249c95ac8f5b3678d1d09c56ece9757`
 - Package/runtime version: `0.99.139-ui.22`
 - CP106 verified candidate (historical): `b7566a27e621ab57147ea3a5a8d74d0685b9b36f`
 
-## Automated evidence (historical, exact candidate above)
+## Automated evidence (exact candidate above)
 
-- Baseline CI: https://github.com/fpradana/valora/actions/runs/52348296250 — SUCCESS
-- PostgreSQL CI: https://github.com/fpradana/valora/actions/runs/52348296325 — SUCCESS
-- Security CI: https://github.com/fpradana/valora/actions/runs/52348296393 — SUCCESS
-- Consolidated local regression on CP107..CP114 batch tree (base `a1b8a5a`): 1656/1656 unit tests PASS, 0 skipped; CI rerun on pushed candidate still required.
+- Baseline CI: https://github.com/fpradana/valora/actions/runs/52535267771 — SUCCESS
+- PostgreSQL CI: https://github.com/fpradana/valora/actions/runs/52535267703 — SUCCESS
+- Security CI: https://github.com/fpradana/valora/actions/runs/52535267889 — SUCCESS
+- Windows installer (CP109 lifecycle 25/25) CI: https://github.com/fpradana/valora/actions/runs/52535267526 — SUCCESS
+- Consolidated local regression: 1656/1656 unit tests PASS, 0 skipped; CI above ran on the exact candidate commit.
 - Release-gate targets (scripts/release-gate99.mjs TARGET): unit=1656, browser=261, rich=7, pg=52.
 - Dependency audit at CP106: zero vulnerabilities (rerun on final candidate).
 
@@ -28,10 +29,10 @@
 
 | Gate | Status | Note |
 |---|---|---|
-| Automated regression + build/typecheck/PG/security on exact candidate | NOT_RUN | CP106 evidence is historical; rerun consolidated gates on final candidate. |
+| Automated regression + build/typecheck/PG/security on exact candidate | PASS | Baseline/PostgreSQL/Security/Windows CI SUCCESS on exact candidate; rerun on any newer candidate. |
 | CP107 SINTA parity (47 requirements) formal acceptance | NOT_RUN | Inventory complete; formal UAT not run. |
 | CP108 premium UI/UX (Classic/Purity/Aura, rubric 95/100) | NOT_RUN | Requires browser evidence against defined rubric. |
-| CP109 Windows installer lifecycle on target | NOT_RUN | Install/upgrade/persistence/backup/uninstall evidence required. |
+| CP109 Windows installer lifecycle on target | PARTIAL | windows-latest lifecycle 25/25 PASS on exact candidate; Authenticode signing/SmartScreen and owner-PC run still open. |
 | CP110 deployed synthetic hosting target | BLOCKED | No authorized target/account/DNS/secrets; see CP110 runbook owner inputs. |
 | CP111 manual acceptance (188 steps) | NOT_RUN | 33 POLICY_BLOCKED need owner APPROVED_SIM_LIMIT (synthetic only) or policy. |
 | CP112 formal UAT (218 scenarios) | NOT_RUN | Automated rehearsal cannot substitute human UAT. |
@@ -41,7 +42,7 @@
 
 ## Decision (CP114)
 
-**NO-GO** — open mandatory gates: automated-regression, cp107-parity, cp108-ui, cp109-windows, cp110-hosting, cp111-manual, cp112-uat, cp112-hosting-checks, policy-approval, owner-authorization.
+**NO-GO** — open mandatory gates: cp107-parity, cp108-ui, cp109-windows, cp110-hosting, cp111-manual, cp112-uat, cp112-hosting-checks, policy-approval, owner-authorization.
 
 No main merge, release tag, or production deployment without explicit owner authorization.
 Deployment/recovery: see `docs/CP110_HOSTING_RUNBOOK.md`. Acceptance detail: `docs/CP111_CP112_RECONCILIATION.md`.
