@@ -34,5 +34,8 @@ test('CP113 manifest renders deterministically from repo state with NO-GO verdic
 test('CP113 default gates stay open until acceptance counts actually close',()=>{
  const open=defaultGates({manual:{total:188,formalUat:{NOT_RUN:188}},uat:{total:218,statuses:{NOT_RUN:218}},hosting:{total:10}});
  assert.equal(decideRelease(open).verdict,'NO-GO');
- assert.ok(open.every(g=>g.status!=='PASS'));
+ // Automated-regression gate is PASS on exact-candidate CI evidence; every
+ // acceptance/policy gate must remain non-PASS until counts actually close.
+ assert.equal(open.find(g=>g.id==='automated-regression').status,'PASS');
+ assert.ok(open.filter(g=>g.id!=='automated-regression').every(g=>g.status!=='PASS'));
 });
