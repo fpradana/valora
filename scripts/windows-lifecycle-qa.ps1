@@ -42,9 +42,17 @@ function Invoke-Silent([string]$Exe, [string]$What) {
 }
 function Start-AndCheckHealth([string]$What) {
   $env:VALORA_PORT = "$Port"; $env:VALORA_NO_BROWSER = '1'
-  $p = Start-Process 'cmd.exe' -ArgumentList '/c', "`"$AppDir\launch-valora.cmd`"" -Wait -PassThru -NoNewWindow
-  Assert ($p.ExitCode -eq 0) "$What launcher exit code 0"
-  $h = Invoke-RestMethod "http://127.0.0.1:$Port/api/v1/health" -TimeoutSec 5
+  # No -Wait: Start-Process -Wait also waits for descendant processes, and the
+  # detached Node server is supposed to keep running. Poll health instead.
+  $p = Start-Process 'cmd.exe' -ArgumentList '/c', "`"$AppDir\launch-valora.cmd`"" -PassThru -NoNewWindow
+  $h = $null
+  for ($i = 0; $i -lt 60 -and -not $h; $i++) {
+    try { $h = Invoke-RestMethod "http://127.0.0.1:$Port/api/v1/health" -TimeoutSec 2 }
+    catch { Start-Sleep -Milliseconds 500 }
+  }
+  Assert ($null -ne $h) "$What health endpoint responds"
+  if (-not $p.HasExited) { $p.WaitForExit(5000) | Out-Null }
+  Assert ($p.HasExited -and $p.ExitCode -eq 0) "$What launcher exit code 0"
   Assert ($h.storage -eq 'json-single-process') "$What health storage=json-single-process"
   Assert ($h.mode -eq 'SIMULATION_ONLY') "$What health mode=SIMULATION_ONLY"
   # Loopback-only: the listening socket must not be on a wildcard address.
