@@ -13,14 +13,14 @@ import {TARGET} from './release-gate99.mjs';
 export const EVIDENCE = Object.freeze({
   cp106Candidate: 'b7566a27e621ab57147ea3a5a8d74d0685b9b36f',
   ci: Object.freeze([
-    ['Baseline', 'https://github.com/fpradana/valora/actions/runs/52535267771'],
-    ['PostgreSQL', 'https://github.com/fpradana/valora/actions/runs/52535267703'],
-    ['Security', 'https://github.com/fpradana/valora/actions/runs/52535267889'],
-    ['Windows installer (CP109 lifecycle 25/25)', 'https://github.com/fpradana/valora/actions/runs/52535267526'],
+    ['Baseline', 'https://github.com/fpradana/valora/actions/runs/52555927262'],
+    ['PostgreSQL', 'https://github.com/fpradana/valora/actions/runs/52555927397'],
+    ['Security', 'https://github.com/fpradana/valora/actions/runs/52555927250'],
+    ['Windows installer (CP109 lifecycle 25/25)', 'https://github.com/fpradana/valora/actions/runs/52555927353'],
   ]),
-  // Exact candidate 4aaa83647249c95ac8f5b3678d1d09c56ece9757 (2026-12-29): all four CI
-  // workflows SUCCESS; consolidated local regression 1656/1656 PASS, 0 skipped.
-  verifiedUnitTests: 1656,
+  // Exact candidate 8123d950a41de8e71e4c2511b15ee7c583838e72 (2026-12-29): all four CI
+  // workflows SUCCESS; consolidated local regression 1668/1668 PASS, 0 skipped.
+  verifiedUnitTests: 1668,
 });
 
 // Statuses that close a mandatory gate for a production GO decision.
