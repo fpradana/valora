@@ -63,9 +63,23 @@ For the exact candidate commit, synthetic data only:
 
 | Theme | Score | Gate |
 |-------|------:|------|
-| Classic | ~82/100 | FAIL (< 95) |
-| Purity | ~80/100 | FAIL (< 95) |
-| Aura | ~78/100 | FAIL (< 95) |
+| Classic | ~88/100 | FAIL (< 95) |
+| Purity | ~86/100 | FAIL (< 95) |
+| Aura | ~84/100 | FAIL (< 95) |
+
+Evidence update 2026-12-29 (scripts/cp108-evidence.mjs, synthetic loopback):
+theme x viewport (375/768/1024/1366/1600) x role (maker/checker/admin/
+restricted) x dashboard/journal/stock/help matrix with labelled screenshots,
+computed WCAG contrast, overflow, focus-tab and touch-target measurement.
+Overflow 0 and page errors 0 in all themes; Classic contrast-fail cells 0.
+Remediation applied: focus-visible outlines, muted/eyebrow/footnote contrast,
+minimum 12px for small/muted/badge text, Purity hero sublabels.
+Remaining deductions: Purity/Aura residual contrast cells (calendar/hero
+labels), sub-12px text still present outside remediated selectors, mobile
+touch targets <40px on dense controls, state captures (loading/error/
+restricted per surface) and keyboard full-flow recordings still NOT_RUN,
+visual identity still partly generic dashboard composition. Scores above are
+evidence-informed estimates, not closure.
 
 Principal deductions (all themes unless noted):
 
