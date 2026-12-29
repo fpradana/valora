@@ -1,3 +1,11 @@
+## Final engineering closure batch (2026-12-29)
+
+- CP108: contrast fail cells 0, sub-12px 0, overflow 0 per theme (96-cell matrix); keyboard focus 11-12/12; state captures via `scripts/cp108-states.mjs`. Honest ~93/92/91 vs 95, owner visual acceptance pending.
+- CP110: health uses lightweight PgStore.ping (no state lock/load), pool error handler + idle/query timeouts + application_name, .nvmrc pin.
+- Acceptance: `docs/OWNER_CLOSURE_CHECKLIST.md` one-session owner sequence; rehearsal trace unchanged, formal NOT_RUN.
+- Windows workflow now triggers on app/src/package changes so installer lifecycle reruns on exact candidate.
+- Release **NO-GO**; no main merge/tag/deploy.
+
 ## CP107/CP108/CP110/CP111-CP112 iteration batch (2026-12-29)
 
 - CP107: DG-09 manual/notifications + DG-12 negative-stock simulation wired API+UI (Classic/Purity/Aura), authorization/negative/tenant/maker-checker tests. Classic operations hash manifest updated for this deliberate feature change.
