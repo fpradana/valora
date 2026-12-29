@@ -1,3 +1,10 @@
+## Owner acceptance phase (2026-12-29)
+
+- CP108 final batch: touch/focus/identity polish; measured contrast/sub-12/overflow 0 all themes; honest ~94/93/92, 95 not claimed, owner visual acceptance pending.
+- QA/UAT package: `docs/OWNER_QA_UAT_PACKAGE.md` + `.csv` (416 rows, order/expected/evidence/reviewer columns). Formal NOT_RUN.
+- Installer artifact from exact candidate run 52555927353: valora-windows-installer 26.6MB.
+- Feature development stopped; owner acceptance phase. Release **NO-GO**.
+
 ## Final engineering closure batch (2026-12-29)
 
 - CP108: contrast fail cells 0, sub-12px 0, overflow 0 per theme (96-cell matrix); keyboard focus 11-12/12; state captures via `scripts/cp108-states.mjs`. Honest ~93/92/91 vs 95, owner visual acceptance pending.
