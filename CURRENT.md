@@ -1,10 +1,10 @@
-# VALORA — CP107–CP114 sprint batch prepared; release NO-GO
+# VALORA — CP107–CP114 sprint pushed; CP109 lifecycle proven; release NO-GO
 
-- Base `a1b8a5a` (CP107 inventory) on `work/cp101-release-readiness`. Batch: CP107 evidence report (47 rows, 622 refs, 0 missing; 18 synthetic-evidence, 14 policy-blocked-official, 47 manual-UAT pending), DG-09 help-manual registry, DG-12 import negative-stock simulation (posting never permitted).
+- Exact candidate `4aaa83647249c95ac8f5b3678d1d09c56ece9757` on `work/cp101-release-readiness` (sprint batch `ce4ea2e` + CP109 fixes). Batch: CP107 evidence report (47 rows, 622 refs, 0 missing; 18 synthetic-evidence, 14 policy-blocked-official, 47 manual-UAT pending), DG-09 help-manual registry, DG-12 import negative-stock simulation (posting never permitted).
 - CP108: rubric defined (`docs/CP108_UI_RUBRIC.md`), honest scores Classic ~82/Purity ~80/Aura ~78 vs 95 gate — NOT closed. Contrast tokens >=4.5:1 (Classic via edition-sheet override, frozen bundle untouched); Purity/Aura mobile KPI amount wrap fixed, screenshot-verified 375/1366, overflow 0.
-- CP109: Inno Setup installer + windows-latest lifecycle workflow prepared (`installer/valora.iss`, `.github/workflows/valora-windows-installer.yml`); NOT proven until CI + owner Windows run. Signing/SmartScreen open.
+- CP109: Inno Setup installer proven on windows-latest at exact candidate: lifecycle QA 25/25 PASS (install/health loopback/backup-restore/upgrade persistence/uninstall preserves data), artifact uploaded. Signing/SmartScreen + owner-PC run open.
 - CP110: hosting runbook only; no target/credentials — BLOCKED on owner. CP111 manual 188/188 NOT_RUN (33 POLICY_BLOCKED need APPROVED_SIM_LIMIT); CP112 UAT 218 + hosting 10 NOT_RUN.
-- Local verification 2026-12-29: regression 1656/1656 PASS 0 skipped, production build PASS, health OK synthetic. CI rerun on pushed candidate required ([batch-gate]).
+- Verification 2026-12-29: local regression 1656/1656 PASS 0 skipped, build PASS; CI on exact candidate all SUCCESS: Baseline 52535267771, PostgreSQL 52535267703, Security 52535267889, Windows 52535267526.
 - CP113 manifest `docs/RELEASE_CANDIDATE_MANIFEST.md`; CP114 decision **NO-GO**. Production/Commercial HOLD; no main merge/tag/deploy without owner authorization.
 
 ## Previous evidence
