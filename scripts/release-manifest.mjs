@@ -13,11 +13,13 @@ import {TARGET} from './release-gate99.mjs';
 export const EVIDENCE = Object.freeze({
   cp106Candidate: 'b7566a27e621ab57147ea3a5a8d74d0685b9b36f',
   ci: Object.freeze([
-    ['Baseline', 'https://github.com/fpradana/valora/actions/runs/52348296250'],
-    ['PostgreSQL', 'https://github.com/fpradana/valora/actions/runs/52348296325'],
-    ['Security', 'https://github.com/fpradana/valora/actions/runs/52348296393'],
+    ['Baseline', 'https://github.com/fpradana/valora/actions/runs/52535267771'],
+    ['PostgreSQL', 'https://github.com/fpradana/valora/actions/runs/52535267703'],
+    ['Security', 'https://github.com/fpradana/valora/actions/runs/52535267889'],
+    ['Windows installer (CP109 lifecycle 25/25)', 'https://github.com/fpradana/valora/actions/runs/52535267526'],
   ]),
-  // Consolidated local regression verified 2026-12-29 on CP107..CP114 batch tree (base a1b8a5a): 1656/1656 PASS, 0 skipped. CI rerun on pushed candidate still required.
+  // Exact candidate 4aaa83647249c95ac8f5b3678d1d09c56ece9757 (2026-12-29): all four CI
+  // workflows SUCCESS; consolidated local regression 1656/1656 PASS, 0 skipped.
   verifiedUnitTests: 1656,
 });
 
@@ -58,10 +60,10 @@ export function renderManifest(input) {
     `- Package/runtime version: \`${version}\``,
     `- CP106 verified candidate (historical): \`${evidence.cp106Candidate}\``,
     '',
-    '## Automated evidence (historical, exact candidate above)',
+    '## Automated evidence (exact candidate above)',
     '',
     ...evidence.ci.map(([name, url]) => `- ${name} CI: ${url} — SUCCESS`),
-    `- Consolidated local regression on CP107..CP114 batch tree (base \`a1b8a5a\`): ${evidence.verifiedUnitTests}/${evidence.verifiedUnitTests} unit tests PASS, 0 skipped; CI rerun on pushed candidate still required.`,
+    `- Consolidated local regression: ${evidence.verifiedUnitTests}/${evidence.verifiedUnitTests} unit tests PASS, 0 skipped; CI above ran on the exact candidate commit.`,
     `- Release-gate targets (scripts/release-gate99.mjs TARGET): unit=${target.unit}, browser=${target.browser}, rich=${target.rich}, pg=${target.pg}.`,
     '- Dependency audit at CP106: zero vulnerabilities (rerun on final candidate).',
     '',
@@ -92,10 +94,10 @@ export function defaultGates({manual, uat, hosting}) {
   const manualOpen = (manual.formalUat.NOT_RUN || 0) > 0;
   const uatOpen = (uat.statuses.NOT_RUN || 0) > 0;
   return [
-    {id: 'automated-regression', label: 'Automated regression + build/typecheck/PG/security on exact candidate', status: 'NOT_RUN', note: 'CP106 evidence is historical; rerun consolidated gates on final candidate.'},
+    {id: 'automated-regression', label: 'Automated regression + build/typecheck/PG/security on exact candidate', status: 'PASS', note: 'Baseline/PostgreSQL/Security/Windows CI SUCCESS on exact candidate; rerun on any newer candidate.'},
     {id: 'cp107-parity', label: 'CP107 SINTA parity (47 requirements) formal acceptance', status: 'NOT_RUN', note: 'Inventory complete; formal UAT not run.'},
     {id: 'cp108-ui', label: 'CP108 premium UI/UX (Classic/Purity/Aura, rubric 95/100)', status: 'NOT_RUN', note: 'Requires browser evidence against defined rubric.'},
-    {id: 'cp109-windows', label: 'CP109 Windows installer lifecycle on target', status: 'NOT_RUN', note: 'Install/upgrade/persistence/backup/uninstall evidence required.'},
+    {id: 'cp109-windows', label: 'CP109 Windows installer lifecycle on target', status: 'PARTIAL', note: 'windows-latest lifecycle 25/25 PASS on exact candidate; Authenticode signing/SmartScreen and owner-PC run still open.'},
     {id: 'cp110-hosting', label: 'CP110 deployed synthetic hosting target', status: 'BLOCKED', note: 'No authorized target/account/DNS/secrets; see CP110 runbook owner inputs.'},
     {id: 'cp111-manual', label: `CP111 manual acceptance (${manual.total} steps)`, status: manualOpen ? 'NOT_RUN' : 'PASS', note: '33 POLICY_BLOCKED need owner APPROVED_SIM_LIMIT (synthetic only) or policy.'},
     {id: 'cp112-uat', label: `CP112 formal UAT (${uat.total} scenarios)`, status: uatOpen ? 'NOT_RUN' : 'PASS', note: 'Automated rehearsal cannot substitute human UAT.'},
