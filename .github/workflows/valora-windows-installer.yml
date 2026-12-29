@@ -12,6 +12,10 @@ on:
       - '.github/workflows/valora-windows-installer.yml'
       - 'scripts/windows-lifecycle-qa.ps1'
       - 'scripts/stage-standalone-cp100f.mjs'
+      - 'app/**'
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
 permissions:
   contents: read
 concurrency:
