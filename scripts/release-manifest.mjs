@@ -13,12 +13,12 @@ import {TARGET} from './release-gate99.mjs';
 export const EVIDENCE = Object.freeze({
   cp106Candidate: 'b7566a27e621ab57147ea3a5a8d74d0685b9b36f',
   ci: Object.freeze([
-    ['Baseline', 'https://github.com/fpradana/valora/actions/runs/52555927262'],
-    ['PostgreSQL', 'https://github.com/fpradana/valora/actions/runs/52555927397'],
-    ['Security', 'https://github.com/fpradana/valora/actions/runs/52555927250'],
-    ['Windows installer (CP109 lifecycle 25/25)', 'https://github.com/fpradana/valora/actions/runs/52555927353'],
+    ['Baseline', 'https://github.com/fpradana/valora/actions/runs/52563991612'],
+    ['PostgreSQL', 'https://github.com/fpradana/valora/actions/runs/52563991586'],
+    ['Security', 'https://github.com/fpradana/valora/actions/runs/52563991631'],
+    ['Windows installer (CP109 lifecycle 25/25)', 'https://github.com/fpradana/valora/actions/runs/52563815549'],
   ]),
-  // Exact candidate 8123d950a41de8e71e4c2511b15ee7c583838e72 (2026-12-29): all four CI
+  // Exact candidate d716e13 (Windows run on app commit 9607d74) (2026-12-29): all four CI
   // workflows SUCCESS; consolidated local regression 1668/1668 PASS, 0 skipped.
   verifiedUnitTests: 1668,
 });
