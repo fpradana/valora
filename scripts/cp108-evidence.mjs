@@ -51,7 +51,7 @@ for(const [user,role] of roles){
         if(cs.backgroundImage&&cs.backgroundImage!=='none')return null; // gradient/image: manual review
         const bg=parse(cs.backgroundColor);
         if(bg)return bg;n=n.parentElement;}return [255,255,255];};
-      let sub12=0,contrastFails=[],smallTargets=0,textEls=0;const sub12Sample=[];
+      let sub12=0,contrastFails=[],smallTargets=0,textEls=0;const sub12Sample=[];const smallSample=[];
       for(const el of document.querySelectorAll('main *')){
        if(!el.getClientRects().length)continue;
        const cs=getComputedStyle(el);
@@ -68,12 +68,12 @@ for(const [user,role] of roles){
        }
        if(el.matches('button,a,input,select,textarea,[role="button"]')){
         const r=el.getBoundingClientRect();
-        if(r.width>0&&r.height>0&&r.height<40&&innerWidth<=768)smallTargets++;
+        if(r.width>0&&r.height>0&&r.height<40&&innerWidth<=768)smallTargets++;if(smallSample.length<20)smallSample.push(el.tagName+'.'+(el.className||'')+' '+Math.round(r.height)+' '+(el.textContent||'').trim().slice(0,20));
        }
       }
       return {overflow:document.documentElement.scrollWidth-innerWidth,
        theme:document.documentElement.dataset.valoraTheme,
-       sub12,sub12Sample,textEls,contrastFails,smallTargets,
+       sub12,sub12Sample,smallSample,textEls,contrastFails,smallTargets,
        heading:document.querySelector('main h1')?.textContent||''};
      });
      await p.screenshot({path:join(out,`${theme}-${width}-${role}-${screen}.png`)});
