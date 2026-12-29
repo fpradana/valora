@@ -13,6 +13,7 @@ function validRemoteDatabaseUrl(raw){
   if(url.port==='0'||!(/^[a-z0-9.-]+$/i.test(url.hostname)||/^\[[a-f0-9:.]+\]$/i.test(url.hostname)))return false;
   for(const part of [url.username,url.password,url.hostname,url.pathname,url.search])if(/[\x00-\x1f\x7f]/.test(decodeURIComponent(part)))return false;
   for(const key of ['host','port','user','password','database','dbname'])if(url.searchParams.has(key))return false;
+  if(!['require','verify-ca','verify-full'].includes(url.searchParams.get('sslmode')))return false;
   return true;
  }catch{return false}
 }
