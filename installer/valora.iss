@@ -176,6 +176,6 @@ begin
   end;
 end;
 
-{ Uninstall removes {app} only. %LOCALAPPDATA%\VALORA-data (state, secrets,
+{ Uninstall removes the app directory only. %LOCALAPPDATA%\VALORA-data (state, secrets,
   backups) is preserved prompt-free; delete it manually to erase data.
   This is deliberate: an uninstaller must never destroy financial records. }
