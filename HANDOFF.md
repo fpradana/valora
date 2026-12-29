@@ -1,3 +1,10 @@
+## CP109 lifecycle proven at exact candidate 4aaa836 (2026-12-29)
+
+- Sprint batch pushed as `ce4ea2e`; CP109 fixes via owner-session web UI: `91122b0` stage symlink materialize, `e6baa1b` workflow trigger path, `9e0cd3c` Inno comment brace nesting, `4aaa836` lifecycle QA no-Wait (Start-Process -Wait waits descendants; poll health).
+- CI exact candidate `4aaa83647249c95ac8f5b3678d1d09c56ece9757` all SUCCESS: Baseline 52535267771, PostgreSQL 52535267703, Security 52535267889, Windows 52535267526 (lifecycle 25/25, artifact 27.9MB).
+- Manifest regenerated for exact candidate: automated-regression gate PASS, cp109-windows PARTIAL (signing/SmartScreen + owner-PC open), decision still **NO-GO**, 9 mandatory gates open.
+- Next iterations: CP107 DG-09/DG-12 UI wiring, CP108 rubric 95/theme browser QA, CP110 code-level readiness, CP111/CP112 automation. No main merge/tag/deploy.
+
 ## CP107–CP114 autonomous sprint batch (2026-12-29, base a1b8a5a)
 
 - CP107: `scripts/cp107-evidence.mjs` + `docs/CP107_RECONCILIATION_REPORT.md` (47/47, 622 refs 0 missing, formal UAT NOT_RUN 47/47; dispositions 18 synthetic-evidence / 14 policy-blocked / 47 manual pending). DG-09 `src/help-manual.mjs`, DG-12 `src/import-negative-stock.mjs` (simulation only). UI wiring for both still open.
