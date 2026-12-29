@@ -21,5 +21,5 @@ import "./editions/v20-admin.css";
 import "./editions/v20-overlay-polish.css";
 import "./editions/v20-surface-polish.css";
 import "./editions/v20-dashboard-polish.css";
-export const metadata: Metadata = { title: 'VALORA / FX — Simulasi', description: 'Workspace KUPVA BB — development sandbox' };
+export const metadata: Metadata = { title: 'VALORA / FX — Simulasi', description: 'Workspace KUPVA BB — development sandbox', robots: { index: false, follow: false } };
 export default function RootLayout({children}:{children:React.ReactNode}) {return <html lang="id"><body>{children}</body></html>}
