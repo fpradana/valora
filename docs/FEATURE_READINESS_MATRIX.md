@@ -55,7 +55,7 @@ E2E journey 2026-12-30 (JSON sandbox, synthetic): logins teller/manager/admin/ot
 | DG-16 | Laporan 14 layar demo: definisi jumlah unik vs baris, kurs aktual/mast | IMPLEMENTED_UNVERIFIED | trace refs in CP107 CSV; formal UAT NOT_RUN |
 
 ## Automated E2E execution (2026-12-30, scripts/functional-e2e.mjs)
-11/11 PASS mutations: BNS draft->customer/KYC->lines (total 1640000)->cash plan->info->submit SUBMITTED; maker self-approve blocked; cross-tenant 404; negative-stock invalid rejected 422; manager reports 200. Automated E2E PASS != formal human acceptance.
+19/19 PASS (extended: BNB split, BNS bank, replay 409 no double-post, invalid import rejected, customer directory) mutations: BNS draft->customer/KYC->lines (total 1640000)->cash plan->info->submit SUBMITTED; maker self-approve blocked; cross-tenant 404; negative-stock invalid rejected 422; manager reports 200. Automated E2E PASS != formal human acceptance.
 ## Journey coverage
 Setup/shift/KYC/BNS/BNB/approval/import/recon/handover/reports/backup: covered by targeted tests + CI PostgreSQL; full human journey NOT_RUN (188+218 package).
 Release NO-GO.
