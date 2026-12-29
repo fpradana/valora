@@ -112,7 +112,6 @@
  /* CP108: financial KPI values must never wrap mid-amount on narrow screens. */
  html[data-valora-theme=aura] .pd-metric strong{white-space:nowrap;font-variant-numeric:tabular-nums}
  @media (max-width:560px){
-  html[data-valora-theme=aura] .pd-metric strong{font-size:clamp(13px,3.9vw,16px);letter-spacing:-.02em}
  }
 }
 
@@ -138,7 +137,6 @@ html[data-valora-theme=aura] main :is(button,p,span){font-size:max(12px,1em)!imp
 html[data-valora-theme=aura] main h1 span,html[data-valora-theme=aura] main h2 span{font-size:1em!important}
 @media(max-width:768px){html[data-valora-theme=aura] main table button{min-height:40px!important;padding-block:10px!important}}
 html[data-valora-theme=aura] :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #0b5cad!important;outline-offset:2px!important}
-html[data-valora-theme=aura] main :is(h1,h2){letter-spacing:-.02em}
 html[data-valora-theme=aura] main table :is(th,td){padding-block:10px}
 @media(max-width:768px){html[data-valora-theme=aura] main :is(button,a,input,select,[role=button]){min-height:40px!important}}
 @media(max-width:768px){html[data-valora-theme=aura] main table th{height:44px}html[data-valora-theme=aura] main table th button{display:inline-flex;align-items:center;min-height:40px!important}}
