@@ -1,10 +1,10 @@
-# VALORA — CP107–CP114 sprint pushed; CP109 lifecycle proven; release NO-GO
+# VALORA — CP107/CP110/CP111-112 iterations done; CP108 evidence; release NO-GO
 
 - Exact candidate `4aaa83647249c95ac8f5b3678d1d09c56ece9757` on `work/cp101-release-readiness` (sprint batch `ce4ea2e` + CP109 fixes). Batch: CP107 evidence report (47 rows, 622 refs, 0 missing; 18 synthetic-evidence, 14 policy-blocked-official, 47 manual-UAT pending), DG-09 help-manual registry, DG-12 import negative-stock simulation (posting never permitted).
-- CP108: rubric defined (`docs/CP108_UI_RUBRIC.md`), honest scores Classic ~82/Purity ~80/Aura ~78 vs 95 gate — NOT closed. Contrast tokens >=4.5:1 (Classic via edition-sheet override, frozen bundle untouched); Purity/Aura mobile KPI amount wrap fixed, screenshot-verified 375/1366, overflow 0.
+- CP107 DG-09/DG-12 wired: role-scoped manual + in-app notifications API/UI, negative-stock simulation API/UI in import workflow (never posts, correction queue, actor/tenant isolation, audit event). CP108 evidence matrix (theme x viewport x role, computed contrast/focus/overflow) + remediation; honest ~88/86/84 vs 95 — NOT closed.
 - CP109: Inno Setup installer proven on windows-latest at exact candidate: lifecycle QA 25/25 PASS (install/health loopback/backup-restore/upgrade persistence/uninstall preserves data), artifact uploaded. Signing/SmartScreen + owner-PC run open.
-- CP110: hosting runbook only; no target/credentials — BLOCKED on owner. CP111 manual 188/188 NOT_RUN (33 POLICY_BLOCKED need APPROVED_SIM_LIMIT); CP112 UAT 218 + hosting 10 NOT_RUN.
-- Verification 2026-12-29: local regression 1656/1656 PASS 0 skipped, build PASS; CI on exact candidate all SUCCESS: Baseline 52535267771, PostgreSQL 52535267703, Security 52535267889, Windows 52535267526.
+- CP110 code readiness: env validation fail-closed remotely (binding/persona/password/origins/QA vars), demo/profiles remote-off, DATABASE_URL TLS required, security/cache headers, robots noindex, error pages. Hosting target still BLOCKED on owner. CP111/CP112 rehearsal trace map 416 rows; formal 188/218/10 still NOT_RUN, no sign-off claimed.
+- Verification: exact candidate 4aaa836 CI all SUCCESS (Baseline 52535267771, PostgreSQL 52535267703, Security 52535267889, Windows 52535267526). Iteration batch local regression 1668/1668 PASS 0 skipped, build PASS; CI rerun on pushed batch required.
 - CP113 manifest `docs/RELEASE_CANDIDATE_MANIFEST.md`; CP114 decision **NO-GO**. Production/Commercial HOLD; no main merge/tag/deploy without owner authorization.
 
 ## Previous evidence

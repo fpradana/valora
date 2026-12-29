@@ -1,3 +1,11 @@
+## CP107/CP108/CP110/CP111-CP112 iteration batch (2026-12-29)
+
+- CP107: DG-09 manual/notifications + DG-12 negative-stock simulation wired API+UI (Classic/Purity/Aura), authorization/negative/tenant/maker-checker tests. Classic operations hash manifest updated for this deliberate feature change.
+- CP108: evidence harness `scripts/cp108-evidence.mjs` matrix + contrast/focus/min-text remediation; honest ~88/86/84, gate 95 NOT met.
+- CP110: env-config fail-closed remote guards, TLS sslmode, headers/robots/error pages, env-check CLI. Target/credentials still owner-blocked.
+- CP111/CP112: rehearsal trace map 416 rows (`scripts/cp111-cp112-rehearsal.mjs`); formal NOT_RUN unchanged, human sign-off null.
+- Local regression 1668/1668 PASS, build PASS. Release **NO-GO**; no main merge/tag/deploy.
+
 ## CP109 lifecycle proven at exact candidate 4aaa836 (2026-12-29)
 
 - Sprint batch pushed as `ce4ea2e`; CP109 fixes via owner-session web UI: `91122b0` stage symlink materialize, `e6baa1b` workflow trigger path, `9e0cd3c` Inno comment brace nesting, `4aaa836` lifecycle QA no-Wait (Start-Process -Wait waits descendants; poll health).
