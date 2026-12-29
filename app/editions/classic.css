@@ -37,3 +37,9 @@
  html[data-valora-theme=classic]:root{--control:#5e6b62;--gold:#7d6438}
  html[data-valora-theme=classic] .v2-shell{--control:#5f6a63;--gold:#7d6438}
 }
+html[data-valora-theme=classic] main :is(small,.badge,.footnote,.label,.v6-eyebrow,.v9939-exchange-code){font-size:12px!important}
+html[data-valora-theme=classic] main svg text{font-size:12px!important}
+html[data-valora-theme=classic] main :is(button,p,strong,b,span){font-size:max(12px,1em)}
+@media(max-width:768px){html[data-valora-theme=classic] :is(button,a,[role=button]){min-height:40px!important}}
+html[data-valora-theme=classic] :focus-visible{outline:3px solid #0b5cad!important;outline-offset:2px}
+@media(max-width:768px){html[data-valora-theme=classic] main table button{min-height:40px!important;padding-block:10px!important}}

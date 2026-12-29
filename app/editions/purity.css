@@ -92,7 +92,7 @@ html[data-valora-theme=purity] .pd-metric strong{white-space:nowrap;font-variant
 /* CP108 evidence remediation: contrast, focus visibility, minimum text size. */
 html[data-valora-theme=purity] :focus-visible{outline:3px solid #0b5cad!important;outline-offset:2px}
 html[data-valora-theme=purity] .footnote{color:#3d5245;font-size:12px}
-html[data-valora-theme=purity] main :is(small,.muted,.v51-period-note){font-size:max(12px,1em)}
+html[data-valora-theme=purity] main :is(small,.muted,.v51-period-note){font-size:max(12px,1em)!important}
 html[data-valora-theme=purity] .v9919-breadcrumb,html[data-valora-theme=purity] .pu-breadcrumb{color:#3c4c63}
 html[data-valora-theme=purity] main .badge{font-size:12px}
 html[data-valora-theme=purity] .v6-eyebrow{color:#3c4c63!important}
@@ -100,3 +100,36 @@ html[data-valora-theme=purity] main :is(.pu-metric-label,.pu-kpi-label,label){co
 html[data-valora-theme=purity] .pu-metric.hero :is(span,small,label){color:#c9d9ea!important}
 html[data-valora-theme=purity] .v9-period button{color:#33465e}
 html[data-valora-theme=purity] .v9-period button.selected{color:#0b4f4a}
+@media(max-width:768px){html[data-valora-theme=purity] main :is(button,a,[role=button]){min-height:40px}html[data-valora-theme=purity] aside :is(button,a){min-height:40px}}
+html[data-valora-theme=purity] main :is(th,td){font-size:max(12px,1em)!important}
+html[data-valora-theme=purity] .pu-metric.hero :is(span,small,label){color:#d3e2f2!important}
+html[data-valora-theme=purity] .v9-period button{color:#2e4059!important}
+html[data-valora-theme=purity] .v9-period button.selected{color:#083f3a!important}
+html[data-valora-theme=purity] .v7-chart-note,html[data-valora-theme=purity] .v51-period-note{color:#2e4059!important}
+@media(max-width:768px){html[data-valora-theme=purity] :is(button,a,[role=button]){min-height:40px!important}}
+html[data-valora-theme=purity] .v20-teller-cash :is(span,small,label,dt){color:#d3e2f2!important}
+html[data-valora-theme=purity] .v20-teller-launch a{color:#083f3a!important}
+html[data-valora-theme=purity] .v20-manager-panel :is(.muted,small){color:#2e4059}
+html[data-valora-theme=purity] main .muted{color:#2e4059!important}
+html[data-valora-theme=purity] .v20-teller-cash-footer button{color:#10283f!important}
+html[data-valora-theme=purity] .v20-teller-launch button{color:#10283f!important}
+html[data-valora-theme=purity] main :is(p,small,span).muted,html[data-valora-theme=purity] .v20-manager-panel small{color:#2e4059!important}
+html[data-valora-theme=purity] .v20-teller-cash small{color:#d3e2f2!important}
+html[data-valora-theme=purity] main :is(small,.muted,.badge,.footnote,label,th,td,dt,dd,figcaption,.v6-eyebrow){font-size:12px!important}
+html[data-valora-theme=purity] .v20-teller-cash-footer :is(button,a,span){color:#10283f!important}
+html[data-valora-theme=purity] .v20-teller-launch :is(button,a,span){color:#083f3a!important}
+html[data-valora-theme=purity] .v20-detail-hero :is(p,small,span){color:#2e4059!important}
+html[data-valora-theme=purity] main :is(.label,.v17-sort-label,.pd-chart-note,.pd-exchange-mark,.pd-launch-kicker){font-size:12px!important}
+html[data-valora-theme=purity] main :is(button,p,strong,header,span){font-size:max(12px,1em)}
+html[data-valora-theme=purity] .v20-teller-launch :is(button,a,span,strong){color:#06473f!important}
+html[data-valora-theme=purity] main header{font-size:12px!important}
+html[data-valora-theme=purity] main svg text{font-size:12px!important}
+html[data-valora-theme=purity] .v20-owner-hero :is(p,small,span,strong){color:#d3e2f2!important}
+html[data-valora-theme=purity] .v20-desktop-metrics :is(p,small,span){color:#2e4059!important}
+html[data-valora-theme=purity] [class*=pd-launch] :is(span,strong,a,button){color:#06473f!important}
+html[data-valora-theme=purity] .pd-exchange-cta,html[data-valora-theme=purity] .pd-exchange-cta span{color:#06473f!important}
+html[data-valora-theme=purity] body main .pd-exchange-button .pd-exchange-cta,html[data-valora-theme=purity] body main .pd-exchange-button .pd-exchange-cta span{color:#05332c!important;background:transparent!important}
+html[data-valora-theme=purity] body main button.pd-exchange-button,html[data-valora-theme=purity] body main button.pd-exchange-button *{color:#05332c!important}
+html[data-valora-theme=purity] body main .pd-exchange-button .pd-exchange-cta,html[data-valora-theme=purity] body main .pd-exchange-button .pd-exchange-cta span{background:#065f5b!important;color:#fff!important}
+html[data-valora-theme=purity] .v20-teller-launch-grid button b{color:#05332c!important}
+@media(max-width:768px){html[data-valora-theme=purity] main table button{min-height:40px!important;padding-block:10px!important}}
