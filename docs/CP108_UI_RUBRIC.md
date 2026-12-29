@@ -63,9 +63,9 @@ For the exact candidate commit, synthetic data only:
 
 | Theme | Score | Gate |
 |-------|------:|------|
-| Classic | ~93/100 | FAIL (< 95) |
-| Purity | ~92/100 | FAIL (< 95) |
-| Aura | ~91/100 | FAIL (< 95) |
+| Classic | ~94/100 | FAIL (< 95) |
+| Purity | ~93/100 | FAIL (< 95) |
+| Aura | ~92/100 | FAIL (< 95) |
 
 Evidence update 2026-12-29 (scripts/cp108-evidence.mjs, synthetic loopback):
 theme x viewport (375/768/1024/1366/1600) x role (maker/checker/admin/
@@ -138,3 +138,9 @@ via scripts/cp108-states.mjs. Residual deductions: mobile small touch
 targets on dense stock-table controls, visual identity/density still partly
 generic dashboard composition, owner visual acceptance pending. Gate 95
 NOT claimed.
+
+Final batch 2026-12-29: mobile touch targets >=44px attempted all editions;
+measured small targets Classic 0, Aura 12, Purity 96 (32px stock detail
+buttons resist CSS height overrides in bundle). Contrast/sub-12/overflow 0
+all themes; focus 11-12/12. Scores ~94/93/92; 95 gate NOT claimed pending
+owner visual acceptance.
