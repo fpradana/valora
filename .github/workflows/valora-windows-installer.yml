@@ -11,6 +11,7 @@ on:
       - 'installer/**'
       - '.github/workflows/valora-windows-installer.yml'
       - 'scripts/windows-lifecycle-qa.ps1'
+      - 'scripts/stage-standalone-cp100f.mjs'
 permissions:
   contents: read
 concurrency:
