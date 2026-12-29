@@ -115,3 +115,11 @@
   html[data-valora-theme=aura] .pd-metric strong{font-size:clamp(13px,3.9vw,16px);letter-spacing:-.02em}
  }
 }
+
+/* CP108 evidence remediation: contrast, focus visibility, minimum text size. */
+html[data-valora-theme=aura] :focus-visible{outline:3px solid #7a3b8f!important;outline-offset:2px}
+html[data-valora-theme=aura] .footnote{color:#35483d;font-size:12px}
+html[data-valora-theme=aura] main :is(small,.muted,.v51-period-note){font-size:max(12px,1em)}
+html[data-valora-theme=aura] main .badge{font-size:12px}
+html[data-valora-theme=aura] .v6-eyebrow{color:#4a4048!important}
+html[data-valora-theme=aura] .au-help-arrow{color:#4a4048!important}
