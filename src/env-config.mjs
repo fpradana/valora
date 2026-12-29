@@ -15,7 +15,7 @@ export function validateEnv(env=process.env){
  const problems=[];
  const remote=remoteDeployment(env);
  for(const name of ['VALORA_MFA_KEY_HEX','VALORA_MFA_LEGACY_KEY_HEX'])
-  if(env[name]!==undefined&&!/^[0-9a-fA-F]{64}$/.test(env[name]))
+  if(env[name]&&!/^[0-9a-fA-F]{64}$/.test(env[name]))
    problems.push(`${name} must be a 32-byte hex key`);
  if(remote){
   if(env.VALORA_SESSION_BINDING_MODE!=='required')
