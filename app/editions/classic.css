@@ -30,3 +30,10 @@
  html[data-valora-theme=classic] .v2-shell.v9-collapsed .sidebar .v9-collapse {margin-inline:auto;justify-content:center}
  html[data-valora-theme=classic] .v2-shell.v9-collapsed .sidebar .pu-shell-brand20 {flex-wrap:wrap;justify-content:center}
 }
+
+@media screen{
+ /* CP108 contrast: frozen Classic bundle tokens overridden here (bundle untouched).
+    --control/--gold darkened to >=4.5:1 on paper/canvas; see docs/CP108_UI_RUBRIC.md. */
+ html[data-valora-theme=classic]:root{--control:#5e6b62;--gold:#7d6438}
+ html[data-valora-theme=classic] .v2-shell{--control:#5f6a63;--gold:#7d6438}
+}

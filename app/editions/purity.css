@@ -82,3 +82,9 @@ html[data-valora-theme=purity] .pu-chart .pu-volume-bars {display:none}
  html[data-valora-theme=purity] .pd28-dashboard[data-role=teller] .pu-chart .pu-volume-bars {display:inline}
  html[data-valora-theme=purity] .pd28-dashboard[data-role=teller] .pu-chart .pu-volume-lines {display:none}
 }
+
+/* CP108: financial KPI values must never wrap mid-amount on narrow screens. */
+html[data-valora-theme=purity] .pd-metric strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media screen and (max-width:560px){
+ html[data-valora-theme=purity] .pd-metric strong{font-size:clamp(13px,3.9vw,16px);letter-spacing:-.02em}
+}

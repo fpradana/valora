@@ -1,0 +1,88 @@
+name: VALORA Windows installer (CP109)
+# Per-user Inno Setup installer + full lifecycle proof on windows-latest:
+# silent install -> launch/health -> backup/restore smoke -> upgrade
+# reinstall -> data persistence -> silent uninstall -> data preserved.
+# Synthetic data only. No signing (owner step, see docs/CP109_WINDOWS_INSTALLER.md).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/cp101-release-readiness']
+    paths:
+      - 'installer/**'
+      - '.github/workflows/valora-windows-installer.yml'
+      - 'scripts/windows-lifecycle-qa.ps1'
+permissions:
+  contents: read
+concurrency:
+  group: valora-windows-installer-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      VALORA_STANDALONE: '1'
+      NODE_LTS_VERSION: '22.14.0'
+      QA_PORT: '3217'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build standalone
+        run: npm run build
+      - name: Stage standalone + bundle pinned Node LTS
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'valora-stage'
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          node scripts/stage-standalone-cp100f.mjs stage (Join-Path $stage 'app') (Join-Path $env:RUNNER_TEMP 'stage-manifest.json')
+          if ($LASTEXITCODE -ne 0) { throw 'staging failed' }
+          $zip = "node-v$env:NODE_LTS_VERSION-win-x64.zip"
+          Invoke-WebRequest "https://nodejs.org/dist/v$env:NODE_LTS_VERSION/$zip" -OutFile (Join-Path $env:RUNNER_TEMP $zip)
+          Invoke-WebRequest "https://nodejs.org/dist/v$env:NODE_LTS_VERSION/SHASUMS256.txt" -OutFile (Join-Path $env:RUNNER_TEMP 'SHASUMS256.txt')
+          $expected = ((Get-Content (Join-Path $env:RUNNER_TEMP 'SHASUMS256.txt') | Select-String $zip) -split '\s+')[0]
+          $actual = (Get-FileHash (Join-Path $env:RUNNER_TEMP $zip) -Algorithm SHA256).Hash.ToLower()
+          if ($actual -ne $expected) { throw "Node zip SHA256 mismatch: $actual != $expected" }
+          Expand-Archive (Join-Path $env:RUNNER_TEMP $zip) -DestinationPath (Join-Path $env:RUNNER_TEMP 'node-dist')
+          New-Item -ItemType Directory -Force (Join-Path $stage 'runtime') | Out-Null
+          Copy-Item (Join-Path $env:RUNNER_TEMP "node-dist\node-v$env:NODE_LTS_VERSION-win-x64\node.exe") (Join-Path $stage 'runtime\node.exe')
+          "STAGE_DIR=$stage" >> $env:GITHUB_ENV
+          & (Join-Path $stage 'runtime\node.exe') --version
+      - name: Compile installer (Inno Setup)
+        run: |
+          $iscc = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'choco innosetup failed' }
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          }
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          $version = ($pkg.version -split '-')[0]
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { $version = '0.0.0' }
+          & $iscc "/DStageDir=$env:STAGE_DIR" "/DAppVersion=$version" installer\valora.iss
+          if ($LASTEXITCODE -ne 0) { throw 'ISCC failed' }
+          $setup = Get-ChildItem installer\output\VALORA-Setup-*.exe | Select-Object -First 1
+          "SETUP_EXE=$($setup.FullName)" >> $env:GITHUB_ENV
+          Write-Host "Installer: $($setup.FullName) ($($setup.Length) bytes)"
+      - name: Lifecycle QA (install, health, backup/restore, upgrade, uninstall)
+        run: |
+          ./scripts/windows-lifecycle-qa.ps1 -InstallerPath $env:SETUP_EXE -Port ([int]$env:QA_PORT)
+      - name: Upload installer artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: valora-windows-installer
+          path: |
+            installer/output/VALORA-Setup-*.exe
+          if-no-files-found: warn

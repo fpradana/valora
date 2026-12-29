@@ -1,3 +1,10 @@
+## CP107–CP114 autonomous sprint batch (2026-12-29, base a1b8a5a)
+
+- CP107: `scripts/cp107-evidence.mjs` + `docs/CP107_RECONCILIATION_REPORT.md` (47/47, 622 refs 0 missing, formal UAT NOT_RUN 47/47; dispositions 18 synthetic-evidence / 14 policy-blocked / 47 manual pending). DG-09 `src/help-manual.mjs`, DG-12 `src/import-negative-stock.mjs` (simulation only). UI wiring for both still open.
+- CP108: rubric + honest 82/80/78 vs 95, contrast token fix, mobile KPI wrap fix screenshot-verified. Not closed: fork/token/evidence-matrix work remains.
+- CP109: Inno installer + windows-latest lifecycle CI prepared, unproven until CI/owner run. CP110 runbook only, target BLOCKED. CP111 188 NOT_RUN, CP112 218+10 NOT_RUN (`docs/CP111_CP112_RECONCILIATION.md`).
+- CP113 manifest generated; CP114 **NO-GO**. Local 1656/1656 PASS, build PASS. Next: push [batch-gate], verify Baseline/PG/Security/Windows CI, owner decisions (policy, APPROVED_SIM_LIMIT, hosting target, signing, manual/UAT signoff).
+
 ## CP104B — immutable report snapshot envelope seal (verified)
 
 - Exact code/test candidate `539c435ac4226b8a95db17bf58f9c601d10024ff` on `work/cp101-release-readiness`.

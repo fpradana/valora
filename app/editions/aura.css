@@ -107,3 +107,11 @@
  html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .sidebar .au-shell-bottom20 button{max-width:100%}
  html[data-valora-theme=aura] .edition-shell-aura.v9-collapsed .sidebar .au-account20{flex-wrap:wrap;justify-content:center}
 }
+
+@media screen{
+ /* CP108: financial KPI values must never wrap mid-amount on narrow screens. */
+ html[data-valora-theme=aura] .pd-metric strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+ @media (max-width:560px){
+  html[data-valora-theme=aura] .pd-metric strong{font-size:clamp(13px,3.9vw,16px);letter-spacing:-.02em}
+ }
+}

@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {samePermissionSnapshot} from './qa-rbac-evidence50.mjs';
 import {VERSION} from '../src/version.mjs';
 import {candidateFingerprint,assertCandidate} from './candidate-source-v20.mjs';
-export const TARGET=Object.freeze({unit:1611,browser:261,rich:7,pg:52});
+export const TARGET=Object.freeze({unit:1656,browser:261,rich:7,pg:52});
 // A package/runtime mismatch would invalidate the version attached to every QA report.
 export function assertBuildIdentity(packageVersion=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version){
  if(packageVersion!==VERSION)throw Error('Package/runtime version mismatch: '+packageVersion+' vs '+VERSION);

@@ -1,3 +1,13 @@
+# VALORA — CP107–CP114 sprint batch prepared; release NO-GO
+
+- Base `a1b8a5a` (CP107 inventory) on `work/cp101-release-readiness`. Batch: CP107 evidence report (47 rows, 622 refs, 0 missing; 18 synthetic-evidence, 14 policy-blocked-official, 47 manual-UAT pending), DG-09 help-manual registry, DG-12 import negative-stock simulation (posting never permitted).
+- CP108: rubric defined (`docs/CP108_UI_RUBRIC.md`), honest scores Classic ~82/Purity ~80/Aura ~78 vs 95 gate — NOT closed. Contrast tokens >=4.5:1 (Classic via edition-sheet override, frozen bundle untouched); Purity/Aura mobile KPI amount wrap fixed, screenshot-verified 375/1366, overflow 0.
+- CP109: Inno Setup installer + windows-latest lifecycle workflow prepared (`installer/valora.iss`, `.github/workflows/valora-windows-installer.yml`); NOT proven until CI + owner Windows run. Signing/SmartScreen open.
+- CP110: hosting runbook only; no target/credentials — BLOCKED on owner. CP111 manual 188/188 NOT_RUN (33 POLICY_BLOCKED need APPROVED_SIM_LIMIT); CP112 UAT 218 + hosting 10 NOT_RUN.
+- Local verification 2026-12-29: regression 1656/1656 PASS 0 skipped, production build PASS, health OK synthetic. CI rerun on pushed candidate required ([batch-gate]).
+- CP113 manifest `docs/RELEASE_CANDIDATE_MANIFEST.md`; CP114 decision **NO-GO**. Production/Commercial HOLD; no main merge/tag/deploy without owner authorization.
+
+## Previous evidence
 # VALORA — CP106 verified; CP107 active
 
 - Exact candidate `b7566a27e621ab57147ea3a5a8d74d0685b9b36f`: Drizzle ORM pinned 0.45.4 with registry-verified integrity; GHSA-gpj5-g38j-94v9 remediated. Final npm audit zero vulnerabilities (zero HIGH/CRITICAL).
