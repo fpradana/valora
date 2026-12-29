@@ -1,5 +1,5 @@
 // Engineering-only standalone staging; use a new output directory outside the source checkout.
-import {cpSync,existsSync,lstatSync,mkdirSync,readdirSync,readFileSync,realpathSync,symlinkSync,writeFileSync} from 'node:fs';
+import {cpSync,existsSync,lstatSync,mkdirSync,readdirSync,readFileSync,realpathSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {dirname,isAbsolute,join,relative,resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -36,6 +36,13 @@ if(command==='stage'){
  cpSync(raw,target,{recursive:true,dereference:true,errorOnExist:true,force:false});
  cpSync(join(root,'.next','static'),join(target,'.next','static'),{recursive:true,errorOnExist:true,force:false});
  cpSync(join(root,'public'),join(target,'public'),{recursive:true,errorOnExist:true,force:false});
+ // cpSync preserves some links as absolute paths into the build tree (e.g.
+ // Next .next/node_modules/pg-<hash>); materialize every staged link so the
+ // runtime artifact is portable and contains no link into the source checkout.
+ const materialize=dir=>{for(const name of readdirSync(dir)){const path=join(dir,name),stat=lstatSync(path);
+  if(stat.isSymbolicLink()){const resolved=realpathSync(path);rmSync(path,{recursive:true,force:true});cpSync(resolved,path,{recursive:true,dereference:true});}
+  else if(stat.isDirectory())materialize(path);}};
+ materialize(target);
  console.log(JSON.stringify({rawFiles:rawInventory.files.length,materializedLinks:rawInventory.links}));
  // Next's default route cache is mutable. Keep it on the data volume without replacing its cache handler.
  if(cacheTarget){const link=join(target,'.next','server','route-cache');if(existsSync(link)||existsSync(cacheTarget))throw Error('Use a fresh route cache directory');mkdirSync(cacheTarget);symlinkSync(cacheTarget,link,'junction');}
