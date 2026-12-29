@@ -51,7 +51,7 @@ for(const [user,role] of roles){
         if(cs.backgroundImage&&cs.backgroundImage!=='none')return null; // gradient/image: manual review
         const bg=parse(cs.backgroundColor);
         if(bg)return bg;n=n.parentElement;}return [255,255,255];};
-      let sub12=0,contrastFails=[],smallTargets=0,textEls=0;
+      let sub12=0,contrastFails=[],smallTargets=0,textEls=0;const sub12Sample=[];
       for(const el of document.querySelectorAll('main *')){
        if(!el.getClientRects().length)continue;
        const cs=getComputedStyle(el);
@@ -59,7 +59,7 @@ for(const [user,role] of roles){
        if(own&&cs.visibility!=='hidden'&&cs.display!=='none'){
         textEls++;
         const fs=parseFloat(cs.fontSize);
-        if(fs<12)sub12++;
+        if(fs<12){sub12++;if(sub12Sample.length<40)sub12Sample.push(el.tagName+'.'+(el.className||'')+' '+fs);}
         const fg=parse(cs.color);
         const bg=bgOf(el);if(fg&&bg){const ratio=(Math.max(lum(fg),lum(bg))+0.05)/(Math.min(lum(fg),lum(bg))+0.05);
          const need=fs>=24||(fs>=18.66&&parseInt(cs.fontWeight)>=700)?3:4.5;
@@ -73,7 +73,7 @@ for(const [user,role] of roles){
       }
       return {overflow:document.documentElement.scrollWidth-innerWidth,
        theme:document.documentElement.dataset.valoraTheme,
-       sub12,textEls,contrastFails,smallTargets,
+       sub12,sub12Sample,textEls,contrastFails,smallTargets,
        heading:document.querySelector('main h1')?.textContent||''};
      });
      await p.screenshot({path:join(out,`${theme}-${width}-${role}-${screen}.png`)});
