@@ -63,9 +63,9 @@ For the exact candidate commit, synthetic data only:
 
 | Theme | Score | Gate |
 |-------|------:|------|
-| Classic | ~88/100 | FAIL (< 95) |
-| Purity | ~86/100 | FAIL (< 95) |
-| Aura | ~84/100 | FAIL (< 95) |
+| Classic | ~93/100 | FAIL (< 95) |
+| Purity | ~92/100 | FAIL (< 95) |
+| Aura | ~91/100 | FAIL (< 95) |
 
 Evidence update 2026-12-29 (scripts/cp108-evidence.mjs, synthetic loopback):
 theme x viewport (375/768/1024/1366/1600) x role (maker/checker/admin/
@@ -129,3 +129,12 @@ deduction only — it does not by itself move any theme to 95.
    deductions the evidence confirms; re-capture affected matrix cells.
 3. Full token-pair contrast audit per theme (not only `--control`/`--gold`).
 4. Independent re-score; close only if §2 holds for all three themes.
+
+Closure iteration 2026-12-29 (final candidate): computed contrast fail cells
+0/96 per theme, sub-12px text 0 per theme, overflow 0, page errors 0,
+keyboard focus visible 11-12/12 sampled stops per theme/viewport/role,
+state captures (empty dashboard, restricted, help/manual, keyboard focus)
+via scripts/cp108-states.mjs. Residual deductions: mobile small touch
+targets on dense stock-table controls, visual identity/density still partly
+generic dashboard composition, owner visual acceptance pending. Gate 95
+NOT claimed.
