@@ -59,3 +59,5 @@ E2E journey 2026-12-30 (JSON sandbox, synthetic): logins teller/manager/admin/ot
 ## Journey coverage
 Setup/shift/KYC/BNS/BNB/approval/import/recon/handover/reports/backup: covered by targeted tests + CI PostgreSQL; full human journey NOT_RUN (188+218 package).
 Release NO-GO.
+
+Final closure 2026-12-30: 4 complete journeys, E2E 41/41, harness wired into Baseline CI. Shift closure safeguard SHIFT_PENDING verified; clean-fixture handover/closure, 14-report individual, recovery restore remain open evidence gaps. Formal NOT_RUN. NO-GO.
