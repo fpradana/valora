@@ -120,3 +120,5 @@ console.log(JSON.stringify({total:results.length,passed:results.length-failed.le
 process.exit(failed.length?1:0);
 
 // CI batch-gate execution marker
+
+// shift lifecycle evidence 2026-12-30
