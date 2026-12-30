@@ -51,6 +51,34 @@ check('invalid import rejected',badImport.status>=400,badImport.status+' '+(badI
 const cust=await call(t,'GET','customers');
 check('customer/KYC directory readable',cust.status===200&&Array.isArray(cust.body),cust.status+' n='+(cust.body?.length));
 
+
+// Complete vertical lifecycle: approve -> settle -> invoice -> duplicate settle
+async function fullJourney(direction,split){
+ const cashBefore=(await call(t,'GET','dashboard')).body.cash_idr;
+ let tx=await call(t,'POST','transactions',{direction});let id=tx.body.id,v=tx.body.version;
+ let r=await call(t,'PATCH',`transactions/${id}/customer`,{expected_version:v,customer_id:'demo-c1'});v=r.body.version;
+ r=await call(t,'PUT',`transactions/${id}/lines`,{expected_version:v,lines:[{rate_id:'demo-USD-100-A',pieces:'1'}]});v=r.body.version;const total=r.body.total_idr;
+ const legs=split?[{method:'CASH',allocated_idr:String(BigInt(total)/2n)},{method:'BANK',allocated_idr:String(BigInt(total)-BigInt(total)/2n)}]:[{method:'CASH',allocated_idr:total}];
+ r=await call(t,'PUT',`transactions/${id}/payment-plan`,{expected_version:v,legs});v=r.body.version;const legIds=(r.body.legs||[]).map(l=>l.id);
+ r=await call(t,'PATCH',`transactions/${id}/info`,{expected_version:v,source_funds:'Demo',purpose:'Demo',scenario:'NORMAL'});v=r.body.version;
+ r=await call(t,'POST',`transactions/${id}/submit`,{expected_version:v,confirmed_total_idr:total});v=r.body.version;
+ check(direction+' submitted for review',r.body.workflow==='SUBMITTED',r.body.workflow+' review='+r.body.review);
+ const appr=await call(m,'POST',`transactions/${id}/review`,{expected_version:v,decision:'APPROVE',reason:'QA checker'});
+ check(direction+' checker approve or NOT_REQUIRED blocked',appr.status<300||appr.body?.code==='REVIEW_BLOCKED',appr.status+' '+(appr.body?.review||appr.body?.code));v=appr.body?.version??v;
+ let settled=null;
+ for(let i=0;i<legs.length;i++){const amt=legs[i].allocated_idr;
+  settled=await call(t,'POST',`transactions/${id}/legs/${legIds[i]}/settlements`,{expected_version:v,amount_idr:amt,cash_received_idr:amt,change_idr:'0',evidence:'SIM'});
+  check(direction+' settle leg '+(i+1),settled.status<300,settled.status+' '+(settled.body?.payment||settled.body?.code));v=settled.body?.version??v;}
+ const dup=await call(t,'POST',`transactions/${id}/legs/${legIds[0]}/settlements`,{expected_version:v,amount_idr:legs[0].allocated_idr,cash_received_idr:legs[0].allocated_idr,change_idr:'0',evidence:'SIM'});
+ check(direction+' duplicate settlement no double post',dup.status>=400,dup.status+' '+(dup.body?.code||''));
+ const reload=await call(m,'GET',`transactions/${id}`);
+ check(direction+' persistence+invoice after reload',reload.status===200&&!!reload.body.invoice_no,'invoice='+(reload.body?.invoice_no||'none')+' payment='+reload.body?.payment);
+ const cashAfter=(await call(t,'GET','dashboard')).body.cash_idr;
+ console.log('JOURNEY',direction,split?'split':'cash','cash',cashBefore,'->',cashAfter,'total',total);
+}
+await fullJourney('BNS',false);
+await fullJourney('BNB',true);
+
 const failed=results.filter(x=>!x.pass);
 console.log(JSON.stringify({total:results.length,passed:results.length-failed.length,failed:failed.map(f=>f.name)},null,1));
 process.exit(failed.length?1:0);
