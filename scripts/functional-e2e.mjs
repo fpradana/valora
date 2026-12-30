@@ -79,6 +79,34 @@ async function fullJourney(direction,split){
 await fullJourney('BNS',false);
 await fullJourney('BNB',true);
 
+
+// BNS bank + REVIEW checker approve/reject journeys
+async function reviewJourney(decision){
+ let tx=await call(t,'POST','transactions',{direction:'BNS'});let id=tx.body.id,v=tx.body.version;
+ let r=await call(t,'PATCH',`transactions/${id}/customer`,{expected_version:v,customer_id:'demo-c1'});v=r.body.version;
+ r=await call(t,'PUT',`transactions/${id}/lines`,{expected_version:v,lines:[{rate_id:'demo-USD-100-A',pieces:'1'}]});v=r.body.version;const total=r.body.total_idr;
+ r=await call(t,'PUT',`transactions/${id}/payment-plan`,{expected_version:v,legs:[{method:'BANK',allocated_idr:total}]});v=r.body.version;const legId=r.body.legs[0].id;
+ r=await call(t,'PATCH',`transactions/${id}/info`,{expected_version:v,source_funds:'Demo',purpose:'Demo',scenario:'REVIEW'});v=r.body.version;
+ r=await call(t,'PUT',`transactions/${id}/documents`,{expected_version:v,synthetic:true,complete:true});v=r.body?.version??v;
+ check('REVIEW docs checklist',r.status<300,r.status+' '+(r.body?.documents||r.body?.code));
+ r=await call(t,'POST',`transactions/${id}/submit`,{expected_version:v,confirmed_total_idr:total});v=r.body.version;
+ check('REVIEW submit PENDING',r.body.review==='PENDING',r.body.workflow+'/'+r.body.review);
+ const dec=await call(m,'POST',`transactions/${id}/review`,{expected_version:v,decision,reason:'QA checker '+decision});
+ check('checker '+decision,dec.status<300,dec.status+' '+(dec.body?.review||dec.body?.code));v=dec.body?.version??v;
+ if(decision==='APPROVE'){
+  const st=await call(t,'POST',`transactions/${id}/legs/${legId}/settlements`,{expected_version:v,amount_idr:total,cash_received_idr:total,change_idr:'0',evidence:'SIM'});
+  check('REVIEW approved settlement',st.status<300,st.status+' '+(st.body?.payment||st.body?.code));
+  const reload=await call(m,'GET',`transactions/${id}`);
+  check('REVIEW invoice persistence',!!reload.body.invoice_no,'invoice='+reload.body.invoice_no);
+ }else{
+  const reload=await call(m,'GET',`transactions/${id}`);
+  check('REVIEW rejected state',reload.body.workflow==='REJECTED',reload.body.workflow+'/'+reload.body.review);
+ }
+ console.log('JOURNEY REVIEW',decision,'complete');
+}
+await reviewJourney('APPROVE');
+await reviewJourney('REJECT');
+
 const failed=results.filter(x=>!x.pass);
 console.log(JSON.stringify({total:results.length,passed:results.length-failed.length,failed:failed.map(f=>f.name)},null,1));
 process.exit(failed.length?1:0);
