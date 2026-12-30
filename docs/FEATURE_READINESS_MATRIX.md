@@ -61,3 +61,5 @@ Setup/shift/KYC/BNS/BNB/approval/import/recon/handover/reports/backup: covered b
 Release NO-GO.
 
 Final closure 2026-12-30: 4 complete journeys, E2E 41/41, harness wired into Baseline CI. Shift closure safeguard SHIFT_PENDING verified; clean-fixture handover/closure, 14-report individual, recovery restore remain open evidence gaps. Formal NOT_RUN. NO-GO.
+
+Shift lifecycle 2026-12-30 fresh fixture: open OPEN, duplicate 409 SHIFT_OPEN, close CLOSED, reclose 409 SHIFT_CLOSED immutability, persistence verified. Reports/recovery: CP97/CP104C/CP105B historical evidence reused; individual 14-report + PG restore not re-executed locally (disposable PG required, CI PostgreSQL gate covers). NO-GO.
