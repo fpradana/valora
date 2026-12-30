@@ -33,3 +33,5 @@ export function validateEnv(env=process.env){
  if(problems.length)throw new EnvConfigurationError(problems);
  return {remote,ok:true};
 }
+
+// owner acceptance candidate marker
