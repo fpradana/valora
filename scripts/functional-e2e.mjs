@@ -118,3 +118,5 @@ check('shift state readable',shifts.status===200,shifts.status);
 const failed=results.filter(x=>!x.pass);
 console.log(JSON.stringify({total:results.length,passed:results.length-failed.length,failed:failed.map(f=>f.name)},null,1));
 process.exit(failed.length?1:0);
+
+// CI batch-gate execution marker
