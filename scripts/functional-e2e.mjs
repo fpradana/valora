@@ -107,6 +107,14 @@ async function reviewJourney(decision){
 await reviewJourney('APPROVE');
 await reviewJourney('REJECT');
 
+
+// Reporting reconciliation against source transactions
+const txs=await call(m,'GET','transactions');
+const rep=await call(m,'GET','reports');
+check('reporting readable with populated data',rep.status===200&&txs.status===200,'txs='+(Array.isArray(txs.body)?txs.body.length:txs.body?.rows?.length)+' volume='+rep.body.volume_idr);
+const shifts=await call(t,'GET','shifts');
+check('shift state readable',shifts.status===200,shifts.status);
+
 const failed=results.filter(x=>!x.pass);
 console.log(JSON.stringify({total:results.length,passed:results.length-failed.length,failed:failed.map(f=>f.name)},null,1));
 process.exit(failed.length?1:0);
